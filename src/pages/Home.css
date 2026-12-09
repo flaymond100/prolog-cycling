@@ -356,11 +356,13 @@
   margin-right: auto;
 }
 
+/* Two people, so two columns — max-width keeps each photo the size it had
+   in the old three-column layout instead of stretching. */
 .home-team-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-6);
-  max-width: 1100px;
+  max-width: 740px;
   margin: var(--space-8) auto 0;
 }
 

@@ -333,7 +333,7 @@ function Partners() {
             <h2 className="pp-h2">{t('partners.people.heading')}</h2>
           </Reveal>
 
-          <div className="pp-grid-3">
+          <div className="pp-grid-2 pp-people-grid">
             {PEOPLE.map((person, i) => (
               <Reveal key={person.id} delay={i * 100} className="pp-person">
                 <img

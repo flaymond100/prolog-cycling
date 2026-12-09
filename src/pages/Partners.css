@@ -640,6 +640,13 @@
 }
 
 /* People */
+/* Two-column, but no wider than two of the old three columns, so the
+   portraits don't grow when the grid has fewer people in it. Left-aligned
+   to sit under the section's left-aligned heading. */
+.pp-people-grid {
+  max-width: 66%;
+}
+
 .pp-person {
   display: flex;
   flex-direction: column;
@@ -723,6 +730,10 @@
 
   .pp-roadmap {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pp-people-grid {
+    max-width: none;
   }
 }
 
