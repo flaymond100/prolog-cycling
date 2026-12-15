@@ -1,0 +1,365 @@
+/* Full-bleed bands, like the other redesigned pages. */
+.page-our-partners {
+  --op-gutter: clamp(16px, 4vw, 56px);
+
+  display: flex;
+  flex-direction: column;
+  margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-7));
+  color: var(--color-ink);
+}
+
+.op-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.op-band {
+  padding: 80px var(--op-gutter);
+}
+
+.op-h2 {
+  margin: 0;
+  font: 400 clamp(26px, 3.4vw, 46px) / 1.08 var(--font-hero);
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.op-h2--small {
+  font-size: clamp(24px, 2.4vw, 34px);
+}
+
+.op-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.page-our-partners ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Intro ---------- */
+.op-band--intro {
+  background: var(--color-surface);
+  padding-bottom: 72px;
+}
+
+.op-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.op-intro h1 {
+  margin: 0;
+  max-width: 1150px;
+  font: italic 900 clamp(34px, 5.2vw, 74px) / 1 var(--font-hero);
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+
+.op-intro p {
+  max-width: 620px;
+  font: 400 20px/1.5 var(--font-body);
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Main sponsor ---------- */
+.op-band--sponsor {
+  background: var(--color-surface);
+  padding-top: 0;
+}
+
+.op-sponsor {
+  display: flex;
+  flex-wrap: wrap;
+  border: 2px solid var(--color-black);
+  background: var(--color-white);
+}
+
+.op-sponsor__logo {
+  flex: 1 1 460px;
+  min-height: 340px;
+  box-sizing: border-box;
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid var(--color-black);
+}
+
+.op-sponsor__logo img {
+  display: block;
+  width: 78%;
+  height: auto;
+}
+
+.op-sponsor__text {
+  flex: 1 1 460px;
+  box-sizing: border-box;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.op-sponsor__text p {
+  max-width: 620px;
+  font: 400 18px/1.5 var(--font-body);
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Kit ---------- */
+.op-band--kit {
+  background: var(--color-espresso);
+  color: var(--color-white);
+  padding-bottom: 88px;
+}
+
+.op-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.op-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.op-head p {
+  max-width: 620px;
+  font: 400 18px/1.5 var(--font-body);
+  color: var(--color-on-dark-muted);
+}
+
+.op-kit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.op-kit__drawings {
+  flex: 1.7 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.op-kit__piece {
+  position: relative;
+}
+
+.op-kit__piece img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.op-kit__piece--helmet {
+  align-self: center;
+  width: 46%;
+}
+
+.op-kit__jersey {
+  display: grid;
+  grid-template-columns: 865fr 705fr;
+  gap: 2%;
+  align-items: end;
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.op-kit__mark {
+  position: absolute;
+  box-sizing: border-box;
+  border: 3px solid var(--color-deep-blue);
+  box-shadow: 0 0 0 3px var(--color-gold);
+  animation: op-mark-in 0.25s ease;
+}
+
+@keyframes op-mark-in {
+  from {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.op-list {
+  flex: 1 1 380px;
+  border-top: 1px solid var(--color-border-dark);
+}
+
+.op-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) 20px;
+  width: 100%;
+  min-height: 80px;
+  box-sizing: border-box;
+  padding: 9px var(--space-4);
+  border: 0;
+  border-bottom: 1px solid var(--color-border-dark);
+  background: transparent;
+  color: var(--color-white);
+  text-align: left;
+  font: 400 16px/1.35 var(--font-body);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.op-list__item:hover {
+  background: var(--color-espresso-raised);
+}
+
+.op-list__item.is-on {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+.op-list__logo {
+  flex: 0 0 132px;
+  height: 60px;
+  box-sizing: border-box;
+  padding: var(--space-2);
+  background: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.op-list__logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.op-list__text {
+  flex: 1 1 150px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.op-list__name {
+  font: 600 18px/1.3 var(--font-body);
+}
+
+.op-list__placement {
+  flex: 0 1 auto;
+  margin-left: auto;
+  font: 500 16px/1.3 var(--font-body);
+  text-align: right;
+}
+
+@media (min-width: 721px) {
+  .op-list__item {
+    flex-wrap: nowrap;
+  }
+
+  .op-list__text {
+    min-width: 0;
+  }
+}
+
+/* ---------- Join ---------- */
+.op-band--gold {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+.op-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.op-cta__text {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.op-cta__text p {
+  max-width: 640px;
+  font: 400 19px/1.5 var(--font-body);
+  color: var(--color-espresso);
+  text-wrap: pretty;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  .op-band {
+    padding: 56px var(--space-4);
+  }
+
+  .op-band--intro {
+    padding-bottom: var(--space-6);
+  }
+
+  .op-band--sponsor {
+    padding-top: 0;
+  }
+
+  .op-intro p {
+    font-size: 18px;
+  }
+
+  .op-sponsor__logo {
+    min-height: 0;
+    padding: var(--space-6);
+    border-right: 0;
+    border-bottom: 2px solid var(--color-black);
+  }
+
+  .op-sponsor__text {
+    padding: var(--space-5);
+  }
+
+  .op-kit__piece--helmet {
+    width: 70%;
+  }
+
+  .op-list__logo {
+    flex-basis: 104px;
+    height: 52px;
+  }
+
+  .op-list__placement {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-left: 124px;
+    font-size: 15px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-kit__mark {
+    animation: none;
+  }
+
+  .op-list__item {
+    transition: none;
+  }
+}

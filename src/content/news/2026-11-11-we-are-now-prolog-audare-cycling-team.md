@@ -24,4 +24,4 @@ We are not building for one season. Our roadmap runs from the Frauen-Bundesliga 
 
 Thank you, Audare, for being there from the start.
 
-If you would like to join us on the way, you can [partner with us](/en/partners).
+If you would like to join us on the way, you can [partner with us](/en/partners/join).

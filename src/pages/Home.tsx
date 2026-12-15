@@ -261,7 +261,7 @@ function Home() {
             <h2 className="home-h2">{t('home.jerseyHeading')}</h2>
             <p>{t('home.jerseyText')}</p>
           </div>
-          <Link to={to('/partners')} className="btn btn--dark">
+          <Link to={to('/partners/join')} className="btn btn--dark">
             {t('home.becomePartner')}
           </Link>
         </div>

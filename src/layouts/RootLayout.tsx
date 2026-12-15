@@ -122,7 +122,7 @@ function RootLayout({ lang }: RootLayoutProps) {
           </nav>
 
           <div className="header-right">
-            <Link to={to('/partners')} className="btn btn--gold header-cta" onClick={closeMenu}>
+            <Link to={to('/partners/join')} className="btn btn--gold header-cta" onClick={closeMenu}>
               {t('nav.partnerWithUs')}
             </Link>
             <NavLink to={to('/contacts')} className="icon-box contact-box" aria-label={t('nav.contactUs')} onClick={closeMenu}>
@@ -142,7 +142,7 @@ function RootLayout({ lang }: RootLayoutProps) {
           ))}
         </nav>
         <div className="site-menu__actions">
-          <Link to={to('/partners')} className="btn btn--gold" onClick={closeMenu}>
+          <Link to={to('/partners/join')} className="btn btn--gold" onClick={closeMenu}>
             {t('nav.partnerWithUs')}
           </Link>
           <a href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer" className="btn btn--outline" onClick={closeMenu}>
@@ -193,7 +193,8 @@ function RootLayout({ lang }: RootLayoutProps) {
 
             <div className="site-footer__col">
               <h2>{t('footer.partnersHeading')}</h2>
-              <Link to={to('/partners')}>{t('footer.becomePartner')}</Link>
+              <Link to={to('/partners')}>{t('footer.ourPartners')}</Link>
+              <Link to={to('/partners/join')}>{t('footer.becomePartner')}</Link>
             </div>
 
             {(PAGE_READY.imprint || PAGE_READY.privacy) && (

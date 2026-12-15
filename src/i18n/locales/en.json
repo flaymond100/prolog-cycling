@@ -30,7 +30,8 @@
     "legalHeading": "Legal",
     "imprint": "Imprint",
     "privacy": "Privacy",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "ourPartners": "Our partners"
   },
   "languageSwitcher": {
     "label": "Language"
@@ -66,6 +67,10 @@
     "races": {
       "title": "Race calendar 2027",
       "description": "Where Prolog Audare Cycling Team races in 2027: nine starts in Germany and Czechia, from the Bundesliga to the Black Forest."
+    },
+    "ourPartners": {
+      "title": "Our partners",
+      "description": "The brands behind Prolog Audare Cycling Team: Audare, our main sponsor, and the partners on our 2027 kit."
     }
   },
   "home": {
@@ -457,5 +462,23 @@
     "listHeading": "Every start",
     "listIntro": "Provisional calendar. Results and race reports land on the same line after the finish.",
     "addToCalendar": "Add to my calendar"
+  },
+  "ourPartners": {
+    "title": "They backed us before the first race",
+    "intro": "No results yet, no trophies. A plan, the people behind it, and {{brands}} brands that said yes.",
+    "sponsorHeading": "Audare is in our name",
+    "sponsorText": "Main sponsor since November 2026 and with us from day one. [One line from Audare: what they do and why women's cycling.]",
+    "visitSponsor": "Visit Audare",
+    "readStory": "Read the story",
+    "kitHeading": "Find them on the kit",
+    "kitIntro": "Pick a partner to see where they ride with us.",
+    "helmetAlt": "Team helmet by Limar",
+    "frontAlt": "Team jersey, front",
+    "backAlt": "Team jersey, back",
+    "selectedNote": "{{name}}: {{placement}}",
+    "joinHeading": "There's still room on the jersey",
+    "joinText": "We contract on media delivered, not on exposure hoped for. The partner page has the roadmap, the tiers and what we report every month.",
+    "seeOptions": "See partnership options",
+    "talkToSimon": "Talk to Simon"
   }
 }

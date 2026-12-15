@@ -2,6 +2,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import RootLayout from './layouts/RootLayout'
 import Home from './pages/Home'
 import Partners from './pages/Partners'
+import OurPartners from './pages/OurPartners'
 import Team from './pages/Team'
 import Rider from './pages/Rider'
 import Races from './pages/Races'
@@ -32,7 +33,8 @@ function languageRoutes(lang: SupportedLanguage) {
       <Route path="team" element={<Team />} />
       <Route path="team/:slug" element={<Rider />} />
       <Route path="races" element={<Races />} />
-      <Route path="partners" element={<Partners />} />
+      <Route path="partners" element={<OurPartners />} />
+      <Route path="partners/join" element={<Partners />} />
       <Route path="news" element={<News />} />
       <Route path="news/:slug" element={<NewsArticle />} />
       <Route path="contacts" element={<Contacts />} />
@@ -48,6 +50,7 @@ function App() {
       <Route path="/team" element={<LanguageRedirect path="/team" />} />
       <Route path="/races" element={<LanguageRedirect path="/races" />} />
       <Route path="/partners" element={<LanguageRedirect path="/partners" />} />
+      <Route path="/partners/join" element={<LanguageRedirect path="/partners/join" />} />
       <Route path="/contacts" element={<LanguageRedirect path="/contacts" />} />
       <Route path="/news" element={<LanguageRedirect path="/news" />} />
 
