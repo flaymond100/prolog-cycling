@@ -71,6 +71,18 @@
     "ourPartners": {
       "title": "Our partners",
       "description": "The brands behind Prolog Audare Cycling Team: Audare, our main sponsor, and the partners on our 2027 kit."
+    },
+    "join": {
+      "title": "Join the waiting list",
+      "description": "The 2027 squad is full. Join the Prolog Audare Cycling Team waiting list, the first place we look for 2028."
+    },
+    "imprint": {
+      "title": "Imprint",
+      "description": "Legal notice (Impressum) for prolog-cycling.com."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "How prolog-cycling.com handles personal data, and your rights."
     }
   },
   "home": {
@@ -480,5 +492,31 @@
     "joinText": "We contract on media delivered, not on exposure hoped for. The partner page has the roadmap, the tiers and what we report every month.",
     "seeOptions": "See partnership options",
     "talkToSimon": "Talk to Simon"
+  },
+  "join": {
+    "titleLine1": "Join the",
+    "titleLine2": "waiting list",
+    "intro": "The 2027 squad is full. The waiting list is open, and it's the first place we look for 2028.",
+    "formButton": "Open the sign-up form",
+    "opensNewTab": "(opens in a new tab)",
+    "meetSquad": "Meet the 2027 squad",
+    "formNote": "The sign-up form is a Google Form and opens in a new tab.",
+    "stepsHeading": "How it works",
+    "steps": [
+      {
+        "title": "Sign up",
+        "body": "Fill in the form and tell us about yourself and your riding."
+      },
+      {
+        "title": "Stay on the list",
+        "body": "When we plan the 2028 squad, the waiting list is the first place we look."
+      },
+      {
+        "title": "Picked on data",
+        "body": "Riders come in through open recruitment, not connections. Selection is based on data and test results."
+      }
+    ],
+    "whoHeading": "Who it's for",
+    "whoText": "Women riders of every level. No experience required, just the drive to race."
   }
 }

@@ -3,6 +3,8 @@ import RootLayout from './layouts/RootLayout'
 import Home from './pages/Home'
 import Partners from './pages/Partners'
 import OurPartners from './pages/OurPartners'
+import Join from './pages/Join'
+import Legal from './pages/Legal'
 import Team from './pages/Team'
 import Rider from './pages/Rider'
 import Races from './pages/Races'
@@ -38,6 +40,9 @@ function languageRoutes(lang: SupportedLanguage) {
       <Route path="news" element={<News />} />
       <Route path="news/:slug" element={<NewsArticle />} />
       <Route path="contacts" element={<Contacts />} />
+      <Route path="join" element={<Join />} />
+      <Route path="imprint" element={<Legal doc="imprint" />} />
+      <Route path="privacy" element={<Legal doc="privacy" />} />
       <Route path="*" element={<NotFound />} />
     </Route>
   )
@@ -52,6 +57,9 @@ function App() {
       <Route path="/partners" element={<LanguageRedirect path="/partners" />} />
       <Route path="/partners/join" element={<LanguageRedirect path="/partners/join" />} />
       <Route path="/contacts" element={<LanguageRedirect path="/contacts" />} />
+      <Route path="/join" element={<LanguageRedirect path="/join" />} />
+      <Route path="/imprint" element={<LanguageRedirect path="/imprint" />} />
+      <Route path="/privacy" element={<LanguageRedirect path="/privacy" />} />
       <Route path="/news" element={<LanguageRedirect path="/news" />} />
 
       {languageRoutes('en')}

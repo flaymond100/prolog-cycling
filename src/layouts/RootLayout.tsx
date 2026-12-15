@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import i18n, { type SupportedLanguage } from '../i18n/config'
 import { localizedPath } from '../i18n/routing'
-import { CONTACT_EMAIL, INSTAGRAM_URL, JOIN_FORM_URL, PAGE_READY } from '../data/site'
+import { CONTACT_EMAIL, INSTAGRAM_URL, PAGE_READY } from '../data/site'
 import { MAIN_SPONSOR } from '../data/partners'
 import './RootLayout.css'
 
@@ -145,9 +145,9 @@ function RootLayout({ lang }: RootLayoutProps) {
           <Link to={to('/partners/join')} className="btn btn--gold" onClick={closeMenu}>
             {t('nav.partnerWithUs')}
           </Link>
-          <a href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer" className="btn btn--outline" onClick={closeMenu}>
+          <Link to={to('/join')} className="btn" onClick={closeMenu}>
             {t('nav.waitingList')}
-          </a>
+          </Link>
         </div>
         <div className="site-menu__sponsor">
           <span className="site-menu__sponsor-label">{t('nav.mainSponsor')}</span>
@@ -177,9 +177,7 @@ function RootLayout({ lang }: RootLayoutProps) {
               {PAGE_READY.team && <Link to={to('/team')}>{t('footer.riders')}</Link>}
               {PAGE_READY.team && <Link to={to('/team#staff')}>{t('footer.staff')}</Link>}
               {PAGE_READY.races && <Link to={to('/races')}>{t('footer.raceCalendar')}</Link>}
-              <a href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer">
-                {t('footer.waitingList')}
-              </a>
+              <Link to={to('/join')}>{t('footer.waitingList')}</Link>
             </div>
 
             <div className="site-footer__col">

@@ -14,6 +14,6 @@ export const PAGE_READY = {
   team: true,
   races: true,
   riderProfiles: true,
-  imprint: false,
-  privacy: false,
+  imprint: true,
+  privacy: true,
 } as const

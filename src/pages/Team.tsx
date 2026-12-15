@@ -7,7 +7,7 @@ import Reveal from '../components/Reveal'
 import PartnerBand from '../components/PartnerBand'
 import { RIDERS, seasonAgeRange } from '../data/riders'
 import { STAFF, STAFF_GROUPS } from '../data/staff'
-import { JOIN_FORM_URL, PAGE_READY } from '../data/site'
+import { PAGE_READY } from '../data/site'
 import './Team.css'
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
@@ -147,9 +147,9 @@ function Team() {
             <h2 className="team-h2 team-h2--small">{t('team.joinHeading')}</h2>
             <p>{t('team.joinText')}</p>
           </div>
-          <a href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer" className="btn btn--dark">
+          <Link to={localizedPath(lang, '/join')} className="btn btn--dark">
             {t('team.joinButton')}
-          </a>
+          </Link>
         </div>
       </section>
 
