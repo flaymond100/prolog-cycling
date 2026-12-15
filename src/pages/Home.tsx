@@ -5,11 +5,11 @@ import { localizedPath } from '../i18n/routing'
 import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import NewsCard from '../components/NewsCard'
+import PartnerBand from '../components/PartnerBand'
 import { NEWS } from '../data/news'
-import { RIDERS } from '../data/riders'
+import { RIDERS, riderName } from '../data/riders'
 import { RACES, RACE_COUNT } from '../data/races'
 import { STAFF } from '../data/staff'
-import { MAIN_SPONSOR, PARTNERS } from '../data/partners'
 import { INSTAGRAM_URL, PAGE_READY } from '../data/site'
 import './Home.css'
 
@@ -61,7 +61,7 @@ function Home() {
                   aria-hidden="true"
                 >
                   {rider.number}
-                  {isOn && ` ${rider.name}`}
+                  {isOn && ` ${riderName(rider)}`}
                 </span>
               </Fragment>
             )
@@ -105,7 +105,7 @@ function Home() {
                     )}
                   </span>
                   <span className="home-rider__number">{rider.number}</span>
-                  <span className="home-rider__name">{rider.name}</span>
+                  <span className="home-rider__name">{riderName(rider)}</span>
                 </button>
               </li>
             )
@@ -113,22 +113,7 @@ function Home() {
         </ul>
       </section>
 
-      {/* ---------- Partner logos ---------- */}
-      <section className="home-partners" aria-label={t('home.partnersLabel')}>
-        <div className="home-wrap home-partners__frame">
-          <Link to={to('/partners')} className="home-partners__main">
-            <span>{t('home.mainSponsor')}</span>
-            <img src={asset(MAIN_SPONSOR.logo)} alt={MAIN_SPONSOR.name} style={{ height: MAIN_SPONSOR.height }} />
-          </Link>
-          <ul className="home-partners__grid">
-            {PARTNERS.map((partner) => (
-              <li key={partner.name}>
-                <img src={asset(partner.logo)} alt={partner.name} style={{ height: partner.height }} loading="lazy" />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <PartnerBand />
 
       {/* ---------- Races ---------- */}
       <section className="home-band home-band--espresso">

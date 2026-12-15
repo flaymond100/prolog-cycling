@@ -55,6 +55,10 @@
     "notFound": {
       "title": "Page Not Found",
       "description": "The page you're looking for doesn't exist."
+    },
+    "team": {
+      "title": "Team",
+      "description": "Meet Prolog Audare Cycling Team: the twelve riders of our first season in 2027, and the staff behind them."
     }
   },
   "home": {
@@ -65,8 +69,6 @@
     "heroPhotoAlt": "Nine of our riders at the kick-off in Leipzig",
     "ridersLabel": "All 12 riders",
     "photoToCome": "Photo to come",
-    "partnersLabel": "Our partners",
-    "mainSponsor": "Main sponsor",
     "racesHeading": "Where we race in 2027",
     "allRaces": "All {{count}} races",
     "dataHeading": "A data-driven cycling team",
@@ -384,5 +386,47 @@
     "heading": "404",
     "text": "Page not found.",
     "backHome": "Back to home"
+  },
+  "partnerBand": {
+    "label": "Our partners",
+    "mainSponsor": "Main sponsor"
+  },
+  "team": {
+    "heroPhotoAlt": "The whole team at the kick-off in Leipzig",
+    "titleLine1": "The 2027",
+    "titleLine2": "squad",
+    "stats": [
+      {
+        "value": "12",
+        "label": "riders"
+      },
+      {
+        "value": "18–32",
+        "label": "years old"
+      },
+      {
+        "value": "2027",
+        "label": "first season"
+      }
+    ],
+    "onThisPage": "On this page",
+    "tabs": {
+      "riders": "Riders",
+      "staff": "Staff"
+    },
+    "ridersHeading": "The start list",
+    "ridersIntro": "A prologue sends riders down the ramp one at a time. This is ours, in start order.",
+    "photoToCome": "Photo to come",
+    "joinHeading": "Picked on data. Not on connections.",
+    "joinText": "The 2027 squad is full. The waiting list is open, and it's the first place we look for 2028.",
+    "joinButton": "Join the waiting list",
+    "staffHeading": "The people behind them",
+    "groups": {
+      "directors": "Sports directors",
+      "partnerships": "Partnerships",
+      "social": "Social media team",
+      "medical": "Medical"
+    },
+    "portrait": "Portrait"
   }
 }

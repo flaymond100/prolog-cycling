@@ -11,7 +11,7 @@ export const CONTACT_EMAIL = 'info@prolog-cycling.com'
  * route in App.tsx.
  */
 export const PAGE_READY = {
-  team: false,
+  team: true,
   races: false,
   riderProfiles: false,
   imprint: false,

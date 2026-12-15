@@ -247,69 +247,6 @@
   font: 500 15px/1.2 var(--font-body);
 }
 
-/* ---------- Partner logos ---------- */
-.home-partners {
-  background: var(--color-surface);
-  padding: var(--space-6) var(--home-gutter);
-}
-
-.home-partners__frame {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  border: 2px solid var(--color-black);
-  background: var(--color-black);
-}
-
-.home-partners__main {
-  flex: 1 1 220px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-3);
-  padding: 18px var(--space-5);
-  box-sizing: border-box;
-  background: var(--color-espresso);
-  color: var(--color-gold);
-  font: 500 14px/1.2 var(--font-body);
-  text-decoration: none;
-}
-
-.home-partners__main:hover {
-  color: var(--color-gold);
-}
-
-.home-partners__main img {
-  display: block;
-  align-self: flex-start;
-  width: auto;
-}
-
-.home-partners__grid {
-  flex: 999 1 300px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
-  background: var(--color-white);
-}
-
-.home-partners__grid li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 96px;
-  padding: var(--space-4) var(--space-3);
-  box-sizing: border-box;
-  background: var(--color-white);
-  box-shadow: 0 0 0 1px var(--color-black);
-}
-
-.home-partners__grid img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-}
-
 /* ---------- Races ---------- */
 .home-races {
   display: grid;
@@ -636,22 +573,6 @@ behold-widget {
 
   .home-rider__name {
     padding: 9px var(--space-2) 11px;
-  }
-
-  .home-partners {
-    padding: var(--space-5) var(--space-4);
-  }
-
-  .home-partners__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .home-partners__grid li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .home-partners__grid li {
-    min-height: 76px;
   }
 
   .home-band {

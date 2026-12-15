@@ -43,7 +43,7 @@ function RootLayout({ lang }: RootLayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const linkClass = ({ isActive }: { isActive: boolean }) => (isActive ? 'active' : '')
   const closeMenu = () => setMenuOpen(false)
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const isFirstRender = useRef(true)
   const to = (path: string) => localizedPath(lang, path)
 
@@ -68,8 +68,11 @@ function RootLayout({ lang }: RootLayoutProps) {
   }, [])
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    // Land on #section links (e.g. /team#staff); otherwise start at the top.
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)))
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   useEffect(() => {
     // The gtag.js snippet's own 'config' call only fires once, on the
