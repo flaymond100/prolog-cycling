@@ -58,16 +58,19 @@
     },
     "team": {
       "title": "Team",
-      "description": "Meet Prolog Audare Cycling Team: the twelve riders of our first season in 2027, and the staff behind them."
+      "description": "Meet Prolog Audare Cycling Team: the eleven riders of our first season in 2027, and the staff behind them."
+    },
+    "rider": {
+      "description": "{{name}} rides for Prolog Audare Cycling Team in our first season, 2027."
     }
   },
   "home": {
-    "heroTitleLine1": "Twelve riders.",
+    "heroTitleLine1": "Eleven riders.",
     "heroTitleLine2": "Season one.",
     "heroText": "A new name in the women's peloton, built differently from day one.",
-    "heroHint": "Point at a rider or pick her name",
+    "heroHint": "Pick a name to meet her",
     "heroPhotoAlt": "Nine of our riders at the kick-off in Leipzig",
-    "ridersLabel": "All 12 riders",
+    "ridersLabel": "All {{count}} riders",
     "photoToCome": "Photo to come",
     "racesHeading": "Where we race in 2027",
     "allRaces": "All {{count}} races",
@@ -128,7 +131,8 @@
     "jerseyText": "Seven brands and one main sponsor are in before the first race. See who they are and where you could fit.",
     "becomePartner": "Become a partner",
     "instagramHeading": "@prologcycling",
-    "followUs": "Follow us"
+    "followUs": "Follow us",
+    "heroHintPhoto": "Point at a rider or pick her name"
   },
   "partners": {
     "hero": {
@@ -395,27 +399,13 @@
     "heroPhotoAlt": "The whole team at the kick-off in Leipzig",
     "titleLine1": "The 2027",
     "titleLine2": "squad",
-    "stats": [
-      {
-        "value": "12",
-        "label": "riders"
-      },
-      {
-        "value": "18–32",
-        "label": "years old"
-      },
-      {
-        "value": "2027",
-        "label": "first season"
-      }
-    ],
     "onThisPage": "On this page",
     "tabs": {
       "riders": "Riders",
       "staff": "Staff"
     },
     "ridersHeading": "The start list",
-    "ridersIntro": "A prologue sends riders down the ramp one at a time. This is ours, in start order.",
+    "ridersIntro": "A prologue sends riders down the ramp one at a time. This is ours.",
     "photoToCome": "Photo to come",
     "joinHeading": "Picked on data. Not on connections.",
     "joinText": "The 2027 squad is full. The waiting list is open, and it's the first place we look for 2028.",
@@ -427,6 +417,29 @@
       "social": "Social media team",
       "medical": "Medical"
     },
-    "portrait": "Portrait"
+    "portrait": "Portrait",
+    "statRiders": "riders",
+    "statAges": "years old in 2027",
+    "statSeason": "first season"
+  },
+  "rider": {
+    "back": "Back to the start list",
+    "photoAlt": "{{name}} in the team sweater",
+    "photoToCome": "Photo to come",
+    "livesIn": "Lives in",
+    "born": "Born",
+    "ridesAs": "Rides as",
+    "offTheBike": "Off the bike",
+    "instagram": "Instagram",
+    "storyHeading": "Her story",
+    "questions": {
+      "bike": "How did you end up on a bike?",
+      "week": "What does a training week look like around work?",
+      "goals": "What do you want from 2027?"
+    },
+    "teamPhotoAlt": "The whole team at the kick-off in Leipzig",
+    "squadHeading": "The whole squad",
+    "seeStartList": "See the start list",
+    "squadLabel": "All {{count}} riders"
   }
 }

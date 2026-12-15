@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useLangT } from '../i18n/useLangT'
+import { localizedPath } from '../i18n/routing'
 import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import PartnerBand from '../components/PartnerBand'
-import { RIDERS } from '../data/riders'
+import { RIDERS, seasonAgeRange } from '../data/riders'
 import { STAFF, STAFF_GROUPS } from '../data/staff'
-import { JOIN_FORM_URL } from '../data/site'
+import { JOIN_FORM_URL, PAGE_READY } from '../data/site'
 import './Team.css'
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
@@ -37,7 +39,11 @@ function useCurrentSection(): Section {
 function Team() {
   const { t, lang } = useLangT()
   const current = useCurrentSection()
-  const stats = t('team.stats', { returnObjects: true }) as { value: string; label: string }[]
+  const stats = [
+    { value: String(RIDERS.length), label: t('team.statRiders') },
+    { value: seasonAgeRange(), label: t('team.statAges') },
+    { value: '2027', label: t('team.statSeason') },
+  ]
 
   return (
     <div className="page-team">
@@ -91,37 +97,45 @@ function Team() {
             <h2 className="team-h2">{t('team.ridersHeading')}</h2>
             <p>{t('team.ridersIntro')}</p>
           </div>
-          {/* Cards become links to /team/:slug once rider profiles exist
-              (PAGE_READY.riderProfiles). No performance numbers on these. */}
+          {/* No performance numbers on these cards or the profiles. */}
           <ul className="team-riders">
-            {RIDERS.map((rider, i) => (
-              <li key={rider.number}>
-                <Reveal delay={(i % 4) * 80} className={`team-rider${i % 2 ? ' team-rider--alt' : ''}`}>
+            {RIDERS.map((rider, i) => {
+              const content = (
+                <>
                   <span className="team-rider__photo">
                     {rider.photo ? (
                       <img src={asset(rider.photo)} alt="" loading="lazy" />
                     ) : (
                       <span className="team-slot">{t('team.photoToCome')}</span>
                     )}
-                    <span className="team-rider__number" aria-hidden="true">
-                      {rider.number}
-                    </span>
                   </span>
                   <span className="team-rider__body">
                     <h3 className="team-rider__name">
-                      <span className="visually-hidden">{rider.number} </span>
                       {rider.first}
                       <br />
                       <span>{rider.surname}</span>
                     </h3>
                     <span className="team-rider__meta">
-                      {rider.hometown}
+                      {rider.city}
                       <span className="team-rider__speciality">, {rider.speciality}</span>
                     </span>
                   </span>
-                </Reveal>
-              </li>
-            ))}
+                </>
+              )
+              return (
+                <li key={rider.slug}>
+                  <Reveal delay={(i % 4) * 80} className="team-rider-wrap">
+                    {PAGE_READY.riderProfiles ? (
+                      <Link to={localizedPath(lang, `/team/${rider.slug}`)} className={`team-rider${i % 2 ? ' team-rider--alt' : ''}`}>
+                        {content}
+                      </Link>
+                    ) : (
+                      <div className={`team-rider${i % 2 ? ' team-rider--alt' : ''}`}>{content}</div>
+                    )}
+                  </Reveal>
+                </li>
+              )
+            })}
           </ul>
         </div>
       </section>

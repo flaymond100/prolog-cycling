@@ -204,7 +204,7 @@
   color: var(--color-gold);
 }
 
-/* Name strip: one row of twelve on wide screens. */
+/* Name strip: the whole squad in one row on wide screens. */
 .home-riders {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(88px, 30%), 1fr));
@@ -215,7 +215,7 @@
 .home-rider {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   width: 100%;
   height: 100%;
   min-height: 72px;
@@ -226,7 +226,7 @@
   box-shadow: 0 0 0 1px var(--color-border-dark);
   color: var(--color-white);
   text-align: left;
-  cursor: pointer;
+  text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -239,11 +239,18 @@
   display: none;
 }
 
-.home-rider__number {
-  font: italic 900 20px/1 var(--font-hero);
+.home-rider:hover,
+.home-rider:focus-visible {
+  background: var(--color-gold);
+  color: var(--color-espresso);
 }
 
-.home-rider__name {
+.home-rider__first {
+  font: italic 900 13px/1.15 var(--font-hero);
+  text-transform: uppercase;
+}
+
+.home-rider__surname {
   font: 500 15px/1.2 var(--font-body);
 }
 
@@ -562,17 +569,13 @@ behold-widget {
     object-position: 50% 0;
   }
 
-  .home-rider__number {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    font-size: 18px;
-    color: var(--color-gold);
-    z-index: 1;
+  .home-rider__first {
+    padding: 9px var(--space-2) 0;
+    font-size: 13px;
   }
 
-  .home-rider__name {
-    padding: 9px var(--space-2) 11px;
+  .home-rider__surname {
+    padding: 2px var(--space-2) 11px;
   }
 
   .home-band {

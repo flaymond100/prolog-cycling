@@ -13,7 +13,7 @@ export const CONTACT_EMAIL = 'info@prolog-cycling.com'
 export const PAGE_READY = {
   team: true,
   races: false,
-  riderProfiles: false,
+  riderProfiles: true,
   imprint: false,
   privacy: false,
 } as const

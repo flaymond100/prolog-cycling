@@ -1,0 +1,389 @@
+/* Full-bleed bands, like Home and Team: cancel .site-content's padding. */
+.page-rider {
+  --rider-gutter: clamp(16px, 4vw, 56px);
+
+  display: flex;
+  flex-direction: column;
+  margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-7));
+  color: var(--color-ink);
+}
+
+.rider-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rider-h2 {
+  margin: 0;
+  font: 400 clamp(26px, 3.4vw, 46px) / 1.08 var(--font-hero);
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.page-rider ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rider-band {
+  padding: 80px var(--rider-gutter);
+}
+
+/* Branded stand-in where a photo is still missing. */
+.rider-slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--space-4);
+  box-sizing: border-box;
+  background: url('/brand/mark-texture.png') no-repeat 60% 58% / 78%;
+  background-blend-mode: soft-light;
+  opacity: 0.9;
+  color: var(--color-on-dark-muted);
+  font: 400 14px/1.3 var(--font-body);
+}
+
+/* ---------- Hero ---------- */
+.rider-hero {
+  background: linear-gradient(160deg, var(--color-deep-blue) 0%, var(--color-deep-blue) 42%, var(--color-espresso) 100%);
+  color: var(--color-white);
+  padding: 0 var(--rider-gutter);
+}
+
+.rider-hero__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0 var(--space-6);
+}
+
+.rider-hero__text {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: var(--space-7) 0 var(--space-8);
+}
+
+.rider-hero__back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  font: 600 16px/1 var(--font-body);
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+.rider-hero__back::before {
+  content: '←';
+  margin-right: var(--space-2);
+}
+
+.rider-hero__back:hover {
+  color: var(--color-white);
+}
+
+.rider-hero__name {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rider-hero h1 {
+  margin: 0;
+  font: italic 900 clamp(38px, 5.4vw, 78px) / 0.98 var(--font-hero);
+  text-transform: uppercase;
+  color: var(--color-white);
+  overflow-wrap: anywhere;
+}
+
+.rider-hero h1 span {
+  color: var(--color-gold);
+}
+
+.rider-hero__quote {
+  max-width: 560px;
+  font: italic 400 clamp(18px, 1.7vw, 24px) / 1.4 var(--font-hero);
+  color: var(--color-white);
+}
+
+.rider-hero__photo {
+  position: relative;
+  flex: 1 1 400px;
+  align-self: flex-end;
+  aspect-ratio: 4 / 5;
+  max-height: 640px;
+  margin-top: var(--space-5);
+}
+
+.rider-hero__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent);
+  mask-image: linear-gradient(90deg, #000 84%, transparent);
+}
+
+/* ---------- Facts ---------- */
+.rider-facts-band {
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-black);
+  padding: 0 var(--rider-gutter);
+}
+
+.rider-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 45%), 1fr));
+  margin-block: 0;
+}
+
+.rider-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 20px 20px 0;
+}
+
+.rider-facts dt {
+  font: 400 16px/1.3 var(--font-body);
+  color: var(--color-ink-muted);
+}
+
+.rider-facts dd {
+  margin: 0;
+  font: 400 20px/1.25 var(--font-hero);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.rider-facts dd a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Her story ---------- */
+.rider-band--story {
+  background: var(--color-surface);
+}
+
+.rider-story {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.rider-story__text {
+  flex: 1 1 480px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.rider-story__qa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rider-story__qa h3 {
+  margin: 0;
+  font: 600 20px/1.4 var(--font-body);
+  color: var(--color-ink);
+}
+
+.rider-story__qa p {
+  max-width: 620px;
+  font: 400 18px/1.5 var(--font-body);
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+
+.rider-story__photo {
+  position: relative;
+  flex: 1 1 400px;
+  min-height: 460px;
+  border: 2px solid var(--color-black);
+  overflow: hidden;
+}
+
+.rider-story__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+/* ---------- The whole squad ---------- */
+.rider-band--squad {
+  background: var(--color-espresso);
+  color: var(--color-white);
+  padding-top: 72px;
+}
+
+.rider-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.rider-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.rider-squad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 30%), 1fr));
+  gap: 1px;
+}
+
+.rider-squad__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  min-height: 72px;
+  box-sizing: border-box;
+  padding: var(--space-3) 10px;
+  background: var(--color-espresso);
+  box-shadow: 0 0 0 1px var(--color-border-dark);
+  color: var(--color-white);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rider-squad__item:hover,
+.rider-squad__item.is-current {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+.rider-squad__first {
+  font: italic 900 13px/1.15 var(--font-hero);
+  text-transform: uppercase;
+}
+
+.rider-squad__surname {
+  font: 500 15px/1.2 var(--font-body);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  .rider-hero {
+    padding: 0;
+    background: var(--color-espresso);
+  }
+
+  .rider-hero__inner {
+    flex-direction: column-reverse;
+  }
+
+  .rider-hero__photo {
+    flex: none;
+    width: 100%;
+    margin: 0;
+    background: linear-gradient(160deg, var(--color-deep-blue) 0%, var(--color-deep-blue) 42%, var(--color-espresso) 100%);
+  }
+
+  .rider-hero__photo img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .rider-hero__text {
+    flex: none;
+    gap: var(--space-4);
+    padding: 22px var(--space-4) var(--space-5);
+    border-top: 2px solid var(--color-gold);
+  }
+
+  .rider-hero__back {
+    order: 2;
+  }
+
+  .rider-hero__name {
+    gap: 14px;
+  }
+
+  .rider-hero h1 {
+    font-size: 37px;
+  }
+
+  .rider-hero__quote {
+    font-size: 17px;
+  }
+
+  .rider-facts-band {
+    padding: var(--space-2) var(--space-4) 0;
+    border-bottom: 0;
+  }
+
+  .rider-facts {
+    display: block;
+  }
+
+  .rider-facts div {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .rider-facts dd {
+    font: 600 16px/1.3 var(--font-body);
+    text-align: right;
+  }
+
+  .rider-band {
+    padding: 28px var(--space-4) 56px;
+  }
+
+  .rider-story__text {
+    gap: var(--space-5);
+  }
+
+  .rider-h2 {
+    font-size: 24px;
+  }
+
+  .rider-story__qa h3 {
+    font-size: 18px;
+  }
+
+  .rider-story__qa p {
+    font-size: 17px;
+  }
+
+  .rider-story__photo {
+    min-height: 260px;
+  }
+
+  .rider-band--squad {
+    padding-top: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rider-squad__item {
+    transition: none;
+  }
+}

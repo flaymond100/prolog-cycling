@@ -3,6 +3,7 @@ import RootLayout from './layouts/RootLayout'
 import Home from './pages/Home'
 import Partners from './pages/Partners'
 import Team from './pages/Team'
+import Rider from './pages/Rider'
 import News from './pages/News'
 import NewsArticle from './pages/NewsArticle'
 import Contacts from './pages/Contacts'
@@ -28,6 +29,7 @@ function languageRoutes(lang: SupportedLanguage) {
     <Route path={`/${lang}`} element={<RootLayout lang={lang} />}>
       <Route index element={<Home />} />
       <Route path="team" element={<Team />} />
+      <Route path="team/:slug" element={<Rider />} />
       <Route path="partners" element={<Partners />} />
       <Route path="news" element={<News />} />
       <Route path="news/:slug" element={<NewsArticle />} />

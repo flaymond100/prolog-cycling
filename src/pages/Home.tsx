@@ -22,8 +22,9 @@ const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 function Home() {
   const { t, lang } = useLangT()
   const to = (path: string) => localizedPath(lang, path)
-  // The rider picked in the name strip or pointed at in the group photo.
+  // The rider hovered or focused in the name strip or pointed at in the group photo.
   const [activeRider, setActiveRider] = useState<string | null>(null)
+  const spotted = RIDERS.filter((rider) => rider.hotspot)
   const latestNews = NEWS.slice(0, 3)
   const dataPoints = t('home.data', { returnObjects: true }) as { title: string; body: string }[]
   const roadmap = t('home.roadmap', { returnObjects: true }) as { year: string; stage: string; text: string }[]
@@ -32,7 +33,7 @@ function Home() {
     <div className="page-home">
       <Seo title={t('seo.home.title')} description={t('seo.home.description')} lang={lang} />
 
-      {/* ---------- Hero: group photo + all twelve riders ---------- */}
+      {/* ---------- Hero: group photo + the whole squad ---------- */}
       <section className="home-hero">
         <div className="home-hero__photo">
           <img
@@ -43,25 +44,25 @@ function Home() {
             fetchPriority="high"
           />
           <div className="home-hero__fade" aria-hidden="true" />
-          {/* Pointer-only extras: the name strip below is the accessible way in. */}
-          {RIDERS.map((rider) => {
-            if (!rider.hotspot) return null
-            const isOn = activeRider === rider.number
+          {/* Pointer-only extras over riders whose spot in the photo is
+              confirmed (see riders.ts); the name strip is the accessible way in. */}
+          {spotted.map((rider) => {
+            const isOn = activeRider === rider.slug
+            const spot = rider.hotspot!
             return (
-              <Fragment key={rider.number}>
+              <Fragment key={rider.slug}>
                 <span
-                  className={`home-hero__hotspot${rider.hotspot.front ? ' home-hero__hotspot--front' : ''}`}
-                  style={{ left: `${rider.hotspot.area.left}%`, top: `${rider.hotspot.area.top}%` }}
-                  onMouseEnter={() => setActiveRider(rider.number)}
+                  className={`home-hero__hotspot${spot.front ? ' home-hero__hotspot--front' : ''}`}
+                  style={{ left: `${spot.area.left}%`, top: `${spot.area.top}%` }}
+                  onMouseEnter={() => setActiveRider(rider.slug)}
                   aria-hidden="true"
                 />
                 <span
                   className={`home-hero__tag${isOn ? ' is-on' : ''}`}
-                  style={{ left: `${rider.hotspot.label.left}%`, top: `${rider.hotspot.label.top}%` }}
+                  style={{ left: `${spot.label.left}%`, top: `${spot.label.top}%` }}
                   aria-hidden="true"
                 >
-                  {rider.number}
-                  {isOn && ` ${riderName(rider)}`}
+                  {isOn ? riderName(rider) : rider.first}
                 </span>
               </Fragment>
             )
@@ -77,36 +78,41 @@ function Home() {
             </h1>
             <div className="home-hero__text">
               <p>{t('home.heroText')}</p>
-              <p className="home-hero__hint">{t('home.heroHint')}</p>
+              <p className="home-hero__hint">{t(spotted.length ? 'home.heroHintPhoto' : 'home.heroHint')}</p>
             </div>
           </div>
         </div>
 
-        {/* Toggle buttons for now; they become links once rider profiles exist
-            (PAGE_READY.riderProfiles). */}
-        <ul className="home-riders" aria-label={t('home.ridersLabel')}>
+        <ul className="home-riders" aria-label={t('home.ridersLabel', { count: RIDERS.length })}>
           {RIDERS.map((rider, i) => {
-            const isOn = activeRider === rider.number
+            const isOn = activeRider === rider.slug
+            const content = (
+              <>
+                <span className="home-rider__photo" aria-hidden="true">
+                  {rider.photo ? (
+                    <img src={asset(rider.photo)} alt="" loading="lazy" />
+                  ) : (
+                    <span className="home-slot">{t('home.photoToCome')}</span>
+                  )}
+                </span>
+                <span className="home-rider__first">{rider.first}</span>
+                <span className="home-rider__surname">{rider.surname}</span>
+              </>
+            )
+            const className = `home-rider${isOn ? ' is-on' : ''}${i % 2 ? ' home-rider--alt' : ''}`
+            const highlight = {
+              onMouseEnter: () => setActiveRider(rider.slug),
+              onFocus: () => setActiveRider(rider.slug),
+            }
             return (
-              <li key={rider.number}>
-                <button
-                  type="button"
-                  className={`home-rider${isOn ? ' is-on' : ''}${i % 2 ? ' home-rider--alt' : ''}`}
-                  aria-pressed={isOn}
-                  onMouseEnter={() => setActiveRider(rider.number)}
-                  onFocus={() => setActiveRider(rider.number)}
-                  onClick={() => setActiveRider(rider.number)}
-                >
-                  <span className="home-rider__photo" aria-hidden="true">
-                    {rider.photo ? (
-                      <img src={asset(rider.photo)} alt="" loading="lazy" />
-                    ) : (
-                      <span className="home-slot">{t('home.photoToCome')}</span>
-                    )}
-                  </span>
-                  <span className="home-rider__number">{rider.number}</span>
-                  <span className="home-rider__name">{riderName(rider)}</span>
-                </button>
+              <li key={rider.slug}>
+                {PAGE_READY.riderProfiles ? (
+                  <Link to={to(`/team/${rider.slug}`)} className={className} {...highlight}>
+                    {content}
+                  </Link>
+                ) : (
+                  <span className={className}>{content}</span>
+                )}
               </li>
             )
           })}
