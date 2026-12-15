@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Partners from './pages/Partners'
 import Team from './pages/Team'
 import Rider from './pages/Rider'
+import Races from './pages/Races'
 import News from './pages/News'
 import NewsArticle from './pages/NewsArticle'
 import Contacts from './pages/Contacts'
@@ -30,6 +31,7 @@ function languageRoutes(lang: SupportedLanguage) {
       <Route index element={<Home />} />
       <Route path="team" element={<Team />} />
       <Route path="team/:slug" element={<Rider />} />
+      <Route path="races" element={<Races />} />
       <Route path="partners" element={<Partners />} />
       <Route path="news" element={<News />} />
       <Route path="news/:slug" element={<NewsArticle />} />
@@ -44,6 +46,7 @@ function App() {
     <Routes>
       <Route path="/" element={<LanguageRedirect path="/" />} />
       <Route path="/team" element={<LanguageRedirect path="/team" />} />
+      <Route path="/races" element={<LanguageRedirect path="/races" />} />
       <Route path="/partners" element={<LanguageRedirect path="/partners" />} />
       <Route path="/contacts" element={<LanguageRedirect path="/contacts" />} />
       <Route path="/news" element={<LanguageRedirect path="/news" />} />

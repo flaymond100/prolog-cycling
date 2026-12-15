@@ -8,7 +8,7 @@ import NewsCard from '../components/NewsCard'
 import PartnerBand from '../components/PartnerBand'
 import { NEWS } from '../data/news'
 import { RIDERS, riderName } from '../data/riders'
-import { RACES, RACE_COUNT } from '../data/races'
+import { RACES, upcomingRaces } from '../data/races'
 import { STAFF } from '../data/staff'
 import { INSTAGRAM_URL, PAGE_READY } from '../data/site'
 import './Home.css'
@@ -26,6 +26,7 @@ function Home() {
   const [activeRider, setActiveRider] = useState<string | null>(null)
   const spotted = RIDERS.filter((rider) => rider.hotspot)
   const latestNews = NEWS.slice(0, 3)
+  const nextRaces = upcomingRaces().slice(0, 4)
   const dataPoints = t('home.data', { returnObjects: true }) as { title: string; body: string }[]
   const roadmap = t('home.roadmap', { returnObjects: true }) as { year: string; stage: string; text: string }[]
 
@@ -121,35 +122,51 @@ function Home() {
 
       <PartnerBand />
 
-      {/* ---------- Races ---------- */}
-      <section className="home-band home-band--espresso">
-        <div className="home-wrap home-stack">
-          <div className="home-head">
-            <h2 className="home-h2">{t('home.racesHeading')}</h2>
-            {PAGE_READY.races && (
-              <Link to={to('/races')} className="btn btn--gold">
-                {t('home.allRaces', { count: RACE_COUNT })}
-              </Link>
-            )}
+      {/* ---------- Races: the next four (hidden once the season is over) ---------- */}
+      {nextRaces.length > 0 && (
+        <section className="home-band home-band--espresso">
+          <div className="home-wrap home-stack">
+            <div className="home-head">
+              <h2 className="home-h2">{t('home.racesHeading')}</h2>
+              {PAGE_READY.races && (
+                <Link to={to('/races')} className="btn btn--gold">
+                  {t('home.allRaces', { count: RACES.length })}
+                </Link>
+              )}
+            </div>
+            <ul className="home-races">
+              {nextRaces.map((race, i) => {
+                const content = (
+                  <>
+                    <span className="home-race__date">
+                      <span className="home-race__day">{race.day}</span>
+                      <span className="home-race__month">{race.month}</span>
+                    </span>
+                    <span className="home-race__where">
+                      <span className="home-race__name">{race.name}</span>
+                      <span className="home-race__place">{race.place}</span>
+                    </span>
+                  </>
+                )
+                const className = `home-race${i === 0 ? ' home-race--next' : ''}`
+                return (
+                  <li key={race.slug}>
+                    <Reveal delay={i * 100} className="home-race-wrap">
+                      {PAGE_READY.races ? (
+                        <Link to={to(`/races?race=${race.slug}`)} className={className}>
+                          {content}
+                        </Link>
+                      ) : (
+                        <div className={className}>{content}</div>
+                      )}
+                    </Reveal>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
-          <ul className="home-races">
-            {RACES.map((race, i) => (
-              <li key={race.name}>
-                <Reveal delay={i * 100} className={`home-race${i === 0 ? ' home-race--next' : ''}`}>
-                  <span className="home-race__date">
-                    <span className="home-race__day">{race.day}</span>
-                    <span className="home-race__month">{race.month}</span>
-                  </span>
-                  <span className="home-race__where">
-                    <span className="home-race__name">{race.name}</span>
-                    <span className="home-race__place">{race.place}</span>
-                  </span>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ---------- How the team works ---------- */}
       <section className="home-band home-band--blue">

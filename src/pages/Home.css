@@ -261,6 +261,10 @@
   gap: var(--space-3);
 }
 
+.home-race-wrap {
+  height: 100%;
+}
+
 .home-race {
   display: flex;
   flex-direction: column;
@@ -272,6 +276,18 @@
   padding: var(--space-5);
   background: var(--color-espresso-raised);
   color: var(--color-white);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.home-race:hover {
+  color: var(--color-white);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+a.home-race--next:hover {
+  color: var(--color-espresso);
 }
 
 .home-race--next {
@@ -604,7 +620,12 @@ behold-widget {
   }
 
   .home-rider,
-  .home-hero__tag {
+  .home-hero__tag,
+  .home-race {
     transition: none;
+  }
+
+  a.home-race:hover {
+    transform: none;
   }
 }

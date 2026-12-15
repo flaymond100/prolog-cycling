@@ -62,6 +62,10 @@
     },
     "rider": {
       "description": "{{name}} rides for Prolog Audare Cycling Team in our first season, 2027."
+    },
+    "races": {
+      "title": "Race calendar 2027",
+      "description": "Where Prolog Audare Cycling Team races in 2027: nine starts in Germany and Czechia, from the Bundesliga to the Black Forest."
     }
   },
   "home": {
@@ -441,5 +445,17 @@
     "squadHeading": "The whole squad",
     "seeStartList": "See the start list",
     "squadLabel": "All {{count}} riders"
+  },
+  "races": {
+    "title": "Race calendar 2027",
+    "previous": "Previous race",
+    "next": "Next race",
+    "daysToGo_one": "{{count}} day to go",
+    "daysToGo_other": "{{count}} days to go",
+    "raceDay": "Race day",
+    "finished": "Finished",
+    "listHeading": "Every start",
+    "listIntro": "Provisional calendar. Results and race reports land on the same line after the finish.",
+    "addToCalendar": "Add to my calendar"
   }
 }
