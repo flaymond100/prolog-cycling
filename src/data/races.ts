@@ -180,5 +180,25 @@ export function racesIcs(): string {
     ]),
     'END:VCALENDAR',
   ]
-  return lines.join('\r\n') + '\r\n'
+  return lines.map(fold).join('\r\n') + '\r\n'
+}
+
+/** RFC 5545: lines over 75 bytes continue on the next line after a space. */
+function fold(line: string): string {
+  const encoder = new TextEncoder()
+  const parts: string[] = []
+  let current = ''
+  let bytes = 0
+  for (const char of line) {
+    const size = encoder.encode(char).length
+    if (bytes + size > (parts.length ? 74 : 75)) {
+      parts.push(current)
+      current = ''
+      bytes = 0
+    }
+    current += char
+    bytes += size
+  }
+  parts.push(current)
+  return parts.join('\r\n ')
 }
