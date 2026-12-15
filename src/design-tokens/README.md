@@ -31,8 +31,16 @@ These are **high-fidelity design references** (colors, type, spacing are final c
 | `--color-primary` | #000000 | links, CTAs |
 | `--color-primary-deep` | #4D4D4D | link/nav hover |
 | `--color-bold-bg` | #000000 | bold hero background (alternate style) |
+| `--color-gold` | #E2BB7A | Champagne Gold: CTAs, accents on dark bands |
+| `--color-deep-blue` | #00284D | Deep Blue: contrasting band (Home "data-driven", roadmap 2032) |
+| `--color-espresso` | #241A12 | Espresso: dark bands, footer, hero |
+| `--color-espresso-raised` | #33261B | cards sitting on espresso |
+| `--color-on-dark-muted` | #D9D2C7 | secondary text on espresso / deep blue |
+| `--color-border-dark` | #5B4E42 | hairlines on espresso |
+| `--color-rider-alt` | #C9BFAD | alternate rider tile tint |
+| `--color-gold-100` / `-200` / `-400` | #F1E2C3 / #EDD6A8 / #D3A45C | roadmap gold ramp around `--color-gold` |
 
-Palette stays to these values — don't introduce color accents; use opacity/gray mixes of `--color-ink` if an in-between tint is ever needed.
+Palette stays to these values — don't introduce new accents; add a token here (and in `tokens.css` / `tokens.json`) before using a new shade.
 
 ## Typography
 - Hero, headings, italic display moments: **PP Monument Extended** (`--font-hero`, `--font-display`).

@@ -1,202 +1,277 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLangT } from '../i18n/useLangT'
 import { localizedPath } from '../i18n/routing'
 import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
-import ContactForm from '../components/ContactForm'
 import NewsCard from '../components/NewsCard'
-import { PEOPLE } from '../data/people'
 import { NEWS } from '../data/news'
+import { RIDERS } from '../data/riders'
+import { RACES, RACE_COUNT } from '../data/races'
+import { STAFF } from '../data/staff'
+import { MAIN_SPONSOR, PARTNERS } from '../data/partners'
+import { INSTAGRAM_URL, PAGE_READY } from '../data/site'
 import './Home.css'
-
-const JOIN_FORM_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSd_qNpqO2Tuz-VpnB4NPq-oOti9teQuLl2HicjRsHMk8XBEJg/viewform?fbzx=-4112900210892274421&pli=1'
-
-const MISSION_IDS = ['developmentFirst', 'dataOverGuesswork', 'differentStructure'] as const
-
-const INSTAGRAM_URL = 'https://www.instagram.com/prologcycling/'
 
 // From behold.so — connect @prologcycling there, create a 6-post feed, and
 // swap this for the feed ID it gives you (Home is the only place it's used).
 const BEHOLD_FEED_ID = 'FsioMwXSYgqlkWABzfyU'
 
-const ROADMAP: { year: string; current?: boolean; final?: boolean }[] = [
-  { year: '2027', current: true },
-  { year: '2028' },
-  { year: '2029' },
-  { year: '2030' },
-  { year: '2032', final: true },
-]
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 function Home() {
   const { t, lang } = useLangT()
-  const [openStep, setOpenStep] = useState<string | null>('2027')
+  const to = (path: string) => localizedPath(lang, path)
+  // The rider picked in the name strip or pointed at in the group photo.
+  const [activeRider, setActiveRider] = useState<string | null>(null)
   const latestNews = NEWS.slice(0, 3)
+  const dataPoints = t('home.data', { returnObjects: true }) as { title: string; body: string }[]
+  const roadmap = t('home.roadmap', { returnObjects: true }) as { year: string; stage: string; text: string }[]
 
   return (
-    <section className="page page-home">
+    <div className="page-home">
       <Seo title={t('seo.home.title')} description={t('seo.home.description')} lang={lang} />
-      <div className="home-hero home-block">
-        {/* Entrance choreography (opacity + delay) lives on .home-hero
-            itself, timed against page load — a scroll-linked animation on
-            the same element would fight it over `opacity`. The exit
-            blur/fade on scroll lives on this inner wrapper instead, so the
-            two never touch the same property on the same element. */}
-        <div className="home-hero-inner scroll-fade">
-          {/* The logo is the visual headline, but crawlers need real text —
-              this h1 carries the page's actual topic, hidden accessibly. */}
-          <h1 className="visually-hidden">{t('home.hiddenTitle')}</h1>
-          <img className="hero-logo" src={`${import.meta.env.BASE_URL}Prolog_Audare_Logo_Vertical_Print_Espresso.svg`} alt="Prolog Cycling" />
-          <p className="hero-text">{t('home.heroText')}</p>
-          <a href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer" className="cta-button">
-            {t('home.joinTeam')} <span className="cta-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </div>
 
-      <div className="home-block home-media-block scroll-fade">
-        <span className="kicker-tag kicker-tag--gold">{t('home.whatWeAreKicker')}</span>
-        <h2 className="home-media-heading">{t('home.raisingLevel')}</h2>
-        <p className="home-media-text">{t('home.mediaText')}</p>
-        <div className="home-mission-grid">
-          {MISSION_IDS.map((id, i) => (
-            <Reveal key={id} delay={i * 100} className="home-mission-item">
-              <h3>{t(`home.mission.${id}.title`)}</h3>
-              <p>{t(`home.mission.${id}.body`)}</p>
-            </Reveal>
-          ))}
+      {/* ---------- Hero: group photo + all twelve riders ---------- */}
+      <section className="home-hero">
+        <div className="home-hero__photo">
+          <img
+            src={asset('home/kickoff-group.webp')}
+            alt={t('home.heroPhotoAlt')}
+            width={2080}
+            height={1203}
+            fetchPriority="high"
+          />
+          <div className="home-hero__fade" aria-hidden="true" />
+          {/* Pointer-only extras: the name strip below is the accessible way in. */}
+          {RIDERS.map((rider) => {
+            if (!rider.hotspot) return null
+            const isOn = activeRider === rider.number
+            return (
+              <Fragment key={rider.number}>
+                <span
+                  className={`home-hero__hotspot${rider.hotspot.front ? ' home-hero__hotspot--front' : ''}`}
+                  style={{ left: `${rider.hotspot.area.left}%`, top: `${rider.hotspot.area.top}%` }}
+                  onMouseEnter={() => setActiveRider(rider.number)}
+                  aria-hidden="true"
+                />
+                <span
+                  className={`home-hero__tag${isOn ? ' is-on' : ''}`}
+                  style={{ left: `${rider.hotspot.label.left}%`, top: `${rider.hotspot.label.top}%` }}
+                  aria-hidden="true"
+                >
+                  {rider.number}
+                  {isOn && ` ${rider.name}`}
+                </span>
+              </Fragment>
+            )
+          })}
         </div>
-      </div>
 
-      {/* Hidden entirely while there are no posts in src/content/news/. */}
-      {latestNews.length > 0 && (
-        <div className="home-block home-news scroll-fade">
-          <span className="kicker-tag">{t('home.newsKicker')}</span>
-          <h2>{t('home.newsHeading')}</h2>
-          <div className="news-grid home-news-grid">
-            {latestNews.map((post, i) => (
-              <Reveal key={post.slug} delay={i * 100}>
-                <NewsCard post={post} lang={lang} readMoreLabel={t('news.readMore')} />
+        <div className="home-hero__copy">
+          <div className="home-wrap home-hero__copy-inner">
+            <h1 className="home-hero__title">
+              {t('home.heroTitleLine1')}
+              <br />
+              <span>{t('home.heroTitleLine2')}</span>
+            </h1>
+            <div className="home-hero__text">
+              <p>{t('home.heroText')}</p>
+              <p className="home-hero__hint">{t('home.heroHint')}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Toggle buttons for now; they become links once rider profiles exist
+            (PAGE_READY.riderProfiles). */}
+        <ul className="home-riders" aria-label={t('home.ridersLabel')}>
+          {RIDERS.map((rider, i) => {
+            const isOn = activeRider === rider.number
+            return (
+              <li key={rider.number}>
+                <button
+                  type="button"
+                  className={`home-rider${isOn ? ' is-on' : ''}${i % 2 ? ' home-rider--alt' : ''}`}
+                  aria-pressed={isOn}
+                  onMouseEnter={() => setActiveRider(rider.number)}
+                  onFocus={() => setActiveRider(rider.number)}
+                  onClick={() => setActiveRider(rider.number)}
+                >
+                  <span className="home-rider__photo" aria-hidden="true">
+                    {rider.photo ? (
+                      <img src={asset(rider.photo)} alt="" loading="lazy" />
+                    ) : (
+                      <span className="home-slot">{t('home.photoToCome')}</span>
+                    )}
+                  </span>
+                  <span className="home-rider__number">{rider.number}</span>
+                  <span className="home-rider__name">{rider.name}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
+      {/* ---------- Partner logos ---------- */}
+      <section className="home-partners" aria-label={t('home.partnersLabel')}>
+        <div className="home-wrap home-partners__frame">
+          <Link to={to('/partners')} className="home-partners__main">
+            <span>{t('home.mainSponsor')}</span>
+            <img src={asset(MAIN_SPONSOR.logo)} alt={MAIN_SPONSOR.name} style={{ height: MAIN_SPONSOR.height }} />
+          </Link>
+          <ul className="home-partners__grid">
+            {PARTNERS.map((partner) => (
+              <li key={partner.name}>
+                <img src={asset(partner.logo)} alt={partner.name} style={{ height: partner.height }} loading="lazy" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- Races ---------- */}
+      <section className="home-band home-band--espresso">
+        <div className="home-wrap home-stack">
+          <div className="home-head">
+            <h2 className="home-h2">{t('home.racesHeading')}</h2>
+            {PAGE_READY.races && (
+              <Link to={to('/races')} className="btn btn--gold">
+                {t('home.allRaces', { count: RACE_COUNT })}
+              </Link>
+            )}
+          </div>
+          <ul className="home-races">
+            {RACES.map((race, i) => (
+              <li key={race.name}>
+                <Reveal delay={i * 100} className={`home-race${i === 0 ? ' home-race--next' : ''}`}>
+                  <span className="home-race__date">
+                    <span className="home-race__day">{race.day}</span>
+                    <span className="home-race__month">{race.month}</span>
+                  </span>
+                  <span className="home-race__where">
+                    <span className="home-race__name">{race.name}</span>
+                    <span className="home-race__place">{race.place}</span>
+                  </span>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- How the team works ---------- */}
+      <section className="home-band home-band--blue">
+        <div className="home-wrap home-stack">
+          <h2 className="home-h2">{t('home.dataHeading')}</h2>
+          <div className="home-data">
+            {dataPoints.map((point, i) => (
+              <Reveal key={point.title} delay={i * 100} className="home-data__item">
+                <h3>{point.title}</h3>
+                <p>{point.body}</p>
               </Reveal>
             ))}
           </div>
-          <Link to={localizedPath(lang, '/news')} className="cta-button">
-            {t('home.seeAllNews')} <span className="cta-arrow" aria-hidden="true">&rarr;</span>
-          </Link>
         </div>
+      </section>
+
+      {/* ---------- Staff ---------- */}
+      <section className="home-band home-band--alt">
+        <div className="home-wrap home-stack">
+          <div className="home-head">
+            <h2 className="home-h2">{t('home.staffHeading')}</h2>
+            {PAGE_READY.team && (
+              <Link to={to('/team#staff')} className="btn">
+                {t('home.meetStaff')}
+              </Link>
+            )}
+          </div>
+          <ul className="home-staff">
+            {STAFF.map((person, i) => (
+              <li key={`${person.name}-${i}`}>
+                <Reveal delay={i * 80} className="home-person">
+                  <span className="home-person__photo">
+                    {person.photo ? (
+                      <img src={asset(person.photo)} alt="" loading="lazy" />
+                    ) : (
+                      <span className="home-slot">{t('home.portrait')}</span>
+                    )}
+                  </span>
+                  <span className="home-person__name">{person.name}</span>
+                  <span className="home-person__role">{person.role}</span>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- News (hidden while there are no posts) ---------- */}
+      {latestNews.length > 0 && (
+        <section className="home-band home-band--news" id="news">
+          <div className="home-wrap home-stack">
+            <div className="home-head">
+              <h2 className="home-h2">{t('home.newsHeading')}</h2>
+              <Link to={to('/news')} className="btn">
+                {t('home.allNews')}
+              </Link>
+            </div>
+            <div className="home-news">
+              {latestNews.map((post, i) => (
+                <Reveal key={post.slug} delay={i * 100}>
+                  <NewsCard post={post} lang={lang} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
       )}
 
-      <div className="home-block home-team scroll-fade">
-        <span className="kicker-tag">{t('home.teamKicker')}</span>
-        <h2>{t('home.teamHeading')}</h2>
-        <div className="home-team-grid">
-          {PEOPLE.map((person, i) => (
-            <Reveal key={person.id} delay={i * 100} className="home-person">
-              <img
-                className="home-person-avatar"
-                src={`${import.meta.env.BASE_URL}${person.photo}`}
-                alt={person.name}
-              />
-              <h3>{person.name}</h3>
-              <span className="home-person-role">{t(`partners.people.${person.id}.role`)}</span>
-            </Reveal>
-          ))}
+      {/* ---------- Roadmap ---------- */}
+      <section className="home-band home-band--roadmap">
+        <div className="home-wrap home-stack">
+          <h2 className="home-h2">{t('home.roadmapHeading')}</h2>
+          <Reveal>
+            <ol className="home-roadmap">
+              {roadmap.map((step, i) => (
+                <li key={step.year} className={`home-roadmap__step home-roadmap__step--${i + 1}`}>
+                  <span className="home-roadmap__year">{step.year}</span>
+                  <span className="home-roadmap__stage">{step.stage}</span>
+                  <span className="home-roadmap__text">{step.text}</span>
+                  {i === 0 && <span className="home-roadmap__now">{t('home.weAreHere')}</span>}
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </div>
-      </div>
+      </section>
 
-      <div className="home-block home-block--center roadmap-teaser scroll-fade">
-        <span className="kicker-tag">{t('home.roadmapKicker')}</span>
-        <h2>{t('home.roadmapHeading')}</h2>
-        <p>
-          {t('home.roadmapIntro')} <span className="roadmap-teaser-hint">{t('home.roadmapHint')}</span>
-        </p>
+      {/* ---------- Partner call to action ---------- */}
+      <section className="home-band home-band--gold">
+        <div className="home-wrap home-cta">
+          <div className="home-cta__text">
+            <h2 className="home-h2">{t('home.jerseyHeading')}</h2>
+            <p>{t('home.jerseyText')}</p>
+          </div>
+          <Link to={to('/partners')} className="btn btn--dark">
+            {t('home.becomePartner')}
+          </Link>
+        </div>
+      </section>
 
-        <Reveal className="timeline">
-          <span className="timeline-line" aria-hidden="true" />
-          {ROADMAP.map((step, i) => {
-            const isOpen = openStep === step.year
-            const points = t(`home.roadmap.${step.year}.points`, { returnObjects: true }) as string[]
-            return (
-              <Reveal
-                key={step.year}
-                delay={i * 140}
-                className={`timeline-step${step.final ? ' timeline-step--final' : ''}${step.current ? ' timeline-step--current' : ''}${isOpen ? ' is-open' : ''}`}
-              >
-                <span className="timeline-badge">{String(i + 1).padStart(2, '0')}</span>
-                <div className="timeline-content">
-                  {step.current && (
-                    <span className="timeline-now">
-                      <span className="timeline-now-dot" aria-hidden="true" />
-                      {t('home.weAreHere')}
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    className="timeline-trigger"
-                    onClick={() => setOpenStep(isOpen ? null : step.year)}
-                    aria-expanded={isOpen}
-                    aria-controls={`timeline-panel-${step.year}`}
-                  >
-                    <h3 className="timeline-stage">
-                      {step.year} · {t(`home.roadmap.${step.year}.stage`)}
-                    </h3>
-                    <span className="timeline-toggle" aria-hidden="true" />
-                  </button>
-                  <ul className="timeline-points">
-                    {points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                  <div className="timeline-panel" id={`timeline-panel-${step.year}`}>
-                    <div className="timeline-panel-inner">
-                      <p>{t(`home.roadmap.${step.year}.detail`)}</p>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            )
-          })}
-        </Reveal>
-
-        <Link to={localizedPath(lang, '/partners')} className="cta-button">
-          {t('home.partnerWithUs')} <span className="cta-arrow" aria-hidden="true">&rarr;</span>
-        </Link>
-      </div>
-
-      <div className="home-block home-block--center home-instagram scroll-fade">
-        <span className="kicker-tag">{t('home.instagramKicker')}</span>
-        <h2>{t('home.instagramHeading')}</h2>
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="instagram-link">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2" />
-            <circle cx="12" cy="12" r="4" />
-            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-          </svg>
-          @prologcycling
-        </a>
-        <behold-widget feed-id={BEHOLD_FEED_ID} />
-      </div>
-
-      <div className="home-block home-block--center home-contact scroll-fade" id="contact">
-        <span className="kicker-tag">{t('home.contactKicker')}</span>
-        <h2>{t('home.contactHeading')}</h2>
-        <p>{t('home.contactIntro')}</p>
-        <ContactForm className="home-contact-form" />
-      </div>
-
-      {/* <div className="home-block join-cta scroll-fade">
-        <span className="kicker-tag">Join Us</span>
-        <h2>Sign up to ride with us</h2>
-        <p>
-          We're recruiting women riders of every level for the next season. No
-          experience required, just the drive to race. Sign up and we'll be in touch.
-        </p>
-        <a href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer" className="cta-button">
-          Join the team <span className="cta-arrow" aria-hidden="true">&rarr;</span>
-        </a>
-      </div> */}
-    </section>
+      {/* ---------- Instagram ---------- */}
+      <section className="home-band home-band--instagram" id="instagram">
+        <div className="home-wrap home-stack">
+          <div className="home-head">
+            <h2 className="home-h2 home-h2--handle">{t('home.instagramHeading')}</h2>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn">
+              {t('home.followUs')}
+            </a>
+          </div>
+          <behold-widget feed-id={BEHOLD_FEED_ID} />
+        </div>
+      </section>
+    </div>
   )
 }
 

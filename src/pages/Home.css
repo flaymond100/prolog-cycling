@@ -1,153 +1,546 @@
+/* Home is a stack of full-bleed bands, so it cancels .site-content's padding
+   (same approach as Partners.css) and each band re-applies its own. */
 .page-home {
+  --home-gutter: clamp(16px, 4vw, 56px);
+
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-7));
+  color: var(--color-ink);
 }
 
-.kicker-tag {
-  display: inline-block;
-  background: var(--color-ink);
-  padding: var(--space-1) var(--space-3);
-  font: var(--text-eyebrow);
-  letter-spacing: 0.14em;
+.home-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.home-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.home-h2 {
+  margin: 0;
+  font: 400 clamp(26px, 3.4vw, 46px) / 1.08 var(--font-hero);
   text-transform: uppercase;
-  color: var(--color-surface);
+  text-wrap: balance;
+  color: inherit;
 }
 
-.kicker-tag--gold {
+/* The Instagram handle is lowercase by nature. */
+.home-h2--handle {
+  text-transform: none;
+}
+
+.page-home ul,
+.page-home ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Branded stand-in where a photo is still missing. */
+.home-slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--space-4);
+  box-sizing: border-box;
+  background: var(--color-espresso) url('/brand/mark-texture.png') no-repeat 60% 58% / 78%;
+  background-blend-mode: soft-light;
+  color: var(--color-on-dark-muted);
+  font: 400 14px/1.3 var(--font-body);
+}
+
+/* ---------- Bands ---------- */
+.home-band {
+  padding: 80px var(--home-gutter);
+}
+
+.home-band--espresso {
+  background: var(--color-espresso);
+  color: var(--color-white);
+}
+
+.home-band--blue {
+  background: var(--color-deep-blue);
+  color: var(--color-white);
+}
+
+.home-band--alt {
+  background: var(--color-surface-alt);
+  padding-block: 72px;
+}
+
+.home-band--news {
+  background: var(--color-surface);
+  padding-block: 88px;
+}
+
+.home-band--roadmap {
+  background: var(--color-surface);
+  padding-block: 0 88px;
+}
+
+.home-band--gold {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+  padding-block: 72px;
+}
+
+.home-band--instagram {
+  background: var(--color-surface);
+  padding-block: 72px;
+}
+
+/* ---------- Hero ---------- */
+.home-hero {
+  position: relative;
+  background: var(--color-espresso);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.home-hero__photo {
+  position: relative;
+}
+
+.home-hero__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2080 / 1203;
+  object-fit: cover;
+}
+
+.home-hero__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--color-espresso) 96%, transparent) 93%);
+}
+
+.home-hero__hotspot {
+  position: absolute;
+  width: 12.8%;
+  height: 30%;
+  z-index: 2;
+}
+
+.home-hero__hotspot--front {
+  z-index: 3;
+}
+
+.home-hero__tag {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  padding: 0.38em 0.62em;
+  background: var(--color-espresso);
+  color: var(--color-white);
+  font: italic 900 clamp(10px, 1.1vw, 18px) / 1 var(--font-hero);
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.home-hero__tag.is-on {
   background: var(--color-gold);
   color: var(--color-espresso);
 }
 
-.home-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: var(--space-9) 0 var(--space-8);
-}
-
-/* Same layout the direct children used to get from .home-hero, now one
-   level in (see the JSX comment on home-hero-inner for why it's split). */
-.home-hero-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-/* The SVG's viewBox is cropped tight to the artwork, so the width here is
-   the lockup's real width — capped so it doesn't swamp wide screens. */
-.hero-logo {
-  width: min(80%, 480px);
-  overflow: hidden;
+/* The headline sits over the bottom of the photo; it lets the pointer through
+   so the hotspots underneath keep working. */
+.home-hero__copy {
   position: relative;
-  margin: 14px;
-  opacity: 0;
-  animation: hero-logo-in 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 5;
+  margin-top: clamp(-150px, -9.6vw, 0px);
+  padding: 0 var(--home-gutter) 36px;
+  pointer-events: none;
 }
 
-.hero-logo img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 110%;
-  aspect-ratio: 1 / 1;
-  height: auto;
-  max-width: none;
-  transform: translate(-50%, -50%);
-  animation: hero-logo-float 4s ease-in-out 3s infinite;
+.home-hero__copy-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5) 48px;
 }
 
-.hero-text {
-  max-width: 620px;
-  font-size: clamp(16px, 1.6vw, 20px);
-  opacity: 0;
-  animation: hero-fade-up ease 2s forwards;
-}
-
-/* Logo rises up from below into place, then the text + button follow. */
-@keyframes hero-logo-in {
-  from {
-    opacity: 0;
-    transform: translateY(70px) scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Base transform stays translate(-50%, -50%) — required for the crop —
-   with a small vertical drift layered on top for a gentle idle float. */
-@keyframes hero-logo-float {
-  0%,
-  100% {
-    transform: translate(-50%, -50%);
-  }
-  50% {
-    transform: translate(-50%, calc(-50% - 6px));
-  }
-}
-
-@keyframes hero-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.cta-button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-5);
-  padding: var(--space-3) var(--space-5);
-  border: 2px solid var(--color-border-strong);
-  background: var(--color-ink);
-  color: var(--color-white);
-  font: 600 14px var(--font-body);
-  letter-spacing: 0.04em;
+.home-hero__title {
+  flex: 1 1 620px;
+  margin: 0;
+  font: italic 900 clamp(28px, 4.9vw, 70px) / 0.98 var(--font-hero);
   text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.home-hero__title span {
+  color: var(--color-gold);
+}
+
+.home-hero__text {
+  flex: 0 1 330px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font: 400 18px/1.45 var(--font-body);
+}
+
+.home-hero__hint {
+  font: 600 17px/1.4 var(--font-body);
+  color: var(--color-gold);
+}
+
+/* Name strip: one row of twelve on wide screens. */
+.home-riders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(88px, 30%), 1fr));
+  gap: 1px;
+  position: relative;
+}
+
+.home-rider {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 72px;
+  box-sizing: border-box;
+  padding: var(--space-3) 10px;
+  border: 0;
+  background: var(--color-espresso);
+  box-shadow: 0 0 0 1px var(--color-border-dark);
+  color: var(--color-white);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.home-rider.is-on {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+.home-rider__photo {
+  display: none;
+}
+
+.home-rider__number {
+  font: italic 900 20px/1 var(--font-hero);
+}
+
+.home-rider__name {
+  font: 500 15px/1.2 var(--font-body);
+}
+
+/* ---------- Partner logos ---------- */
+.home-partners {
+  background: var(--color-surface);
+  padding: var(--space-6) var(--home-gutter);
+}
+
+.home-partners__frame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  border: 2px solid var(--color-black);
+  background: var(--color-black);
+}
+
+.home-partners__main {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: 18px var(--space-5);
+  box-sizing: border-box;
+  background: var(--color-espresso);
+  color: var(--color-gold);
+  font: 500 14px/1.2 var(--font-body);
   text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease, ease, box-shadow 0.2s ease;
 }
 
-.cta-button:hover {
+.home-partners__main:hover {
+  color: var(--color-gold);
+}
+
+.home-partners__main img {
+  display: block;
+  align-self: flex-start;
+  width: auto;
+}
+
+.home-partners__grid {
+  flex: 999 1 300px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
   background: var(--color-white);
-  color: var(--color-ink);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
 }
 
-.home-hero .cta-button {
-  opacity: 0;
-  animation: hero-fade-up ease 3.1s forwards;
+.home-partners__grid li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  padding: var(--space-4) var(--space-3);
+  box-sizing: border-box;
+  background: var(--color-white);
+  box-shadow: 0 0 0 1px var(--color-black);
 }
 
-/* Small continuous nudge on the arrow to invite a click. */
-.cta-arrow {
-  display: inline-block;
-  animation: cta-arrow-nudge 0.8s ease-in-out 3.5s infinite;
+.home-partners__grid img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
-@keyframes cta-arrow-nudge {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(4px);
-  }
+/* ---------- Races ---------- */
+.home-races {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-3);
 }
 
-/* Scroll-reveal primitive (Reveal component) — everything below the hero
-   uses this instead of animating on mount, so it only plays once it's
-   actually in view. */
+.home-race {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 44px;
+  height: 100%;
+  min-height: 300px;
+  box-sizing: border-box;
+  padding: var(--space-5);
+  background: var(--color-espresso-raised);
+  color: var(--color-white);
+}
+
+.home-race--next {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+.home-race__date,
+.home-race__where {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-race__date {
+  gap: var(--space-2);
+}
+
+.home-race__where {
+  gap: 6px;
+}
+
+.home-race__day {
+  font: italic 900 clamp(40px, 3.4vw, 48px) / 0.9 var(--font-hero);
+  white-space: nowrap;
+}
+
+.home-race__month {
+  font: 400 22px/1.1 var(--font-hero);
+}
+
+.home-race__name {
+  font: 600 20px/1.3 var(--font-body);
+}
+
+.home-race__place {
+  font: 400 16px/1.4 var(--font-body);
+  color: var(--color-on-dark-muted);
+}
+
+.home-race--next .home-race__place {
+  color: var(--color-espresso);
+}
+
+/* ---------- Data-driven ---------- */
+.home-data {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-6);
+}
+
+.home-data__item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 2px solid var(--color-gold);
+}
+
+.home-data__item h3 {
+  margin: 0;
+  font: 600 21px/1.3 var(--font-body);
+  color: var(--color-white);
+}
+
+.home-data__item p {
+  font: 400 18px/1.5 var(--font-body);
+  color: var(--color-on-dark-muted);
+}
+
+/* ---------- Staff ---------- */
+.home-staff {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 45%), 1fr));
+  gap: 20px;
+}
+
+.home-person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.home-person__photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--color-black);
+  overflow: hidden;
+}
+
+.home-person__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.home-person__name {
+  font: 400 16px/1.25 var(--font-hero);
+}
+
+.home-person__role {
+  margin-top: calc(-1 * var(--space-2));
+  font: 400 16px/1.35 var(--font-body);
+  color: var(--color-ink-muted);
+}
+
+/* ---------- News ---------- */
+.home-news {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+/* ---------- Roadmap: bars rise towards 2032 ---------- */
+.home-roadmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.home-roadmap__step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 190px;
+  padding: var(--space-5) 20px;
+  color: var(--color-espresso);
+}
+
+.home-roadmap__step--1 {
+  background: var(--color-gold-100);
+}
+
+.home-roadmap__step--2 {
+  min-height: 228px;
+  background: var(--color-gold-200);
+}
+
+.home-roadmap__step--3 {
+  min-height: 266px;
+  background: var(--color-gold);
+}
+
+.home-roadmap__step--4 {
+  min-height: 304px;
+  background: var(--color-gold-400);
+}
+
+.home-roadmap__step--5 {
+  min-height: 342px;
+  background: var(--color-deep-blue);
+  color: var(--color-white);
+}
+
+.home-roadmap__year {
+  font: italic 900 28px/1 var(--font-hero);
+}
+
+.home-roadmap__step--5 .home-roadmap__year {
+  color: var(--color-gold);
+}
+
+.home-roadmap__stage {
+  font: 600 19px/1.3 var(--font-body);
+}
+
+.home-roadmap__text {
+  font: 400 16px/1.45 var(--font-body);
+}
+
+.home-roadmap__now {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 6px var(--space-3);
+  background: var(--color-espresso);
+  color: var(--color-gold);
+  font: 600 15px/1.2 var(--font-body);
+}
+
+/* ---------- Partner call to action ---------- */
+.home-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.home-cta__text {
+  flex: 1 1 480px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.home-cta__text p {
+  max-width: 620px;
+  font: 400 19px/1.5 var(--font-body);
+  color: var(--color-espresso);
+  text-wrap: pretty;
+}
+
+/* ---------- Instagram ---------- */
+behold-widget {
+  display: block;
+}
+
+/* ---------- Scroll reveal (Reveal component) ---------- */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -159,540 +552,135 @@
   transform: none;
 }
 
-/* Scroll-driven blur/fade — a block is fully visible the moment any part
-   of it is on screen (so it never sits there half-blurred at rest), then
-   blurs and fades out only once it starts scrolling past the top. CSS-only
-   (animation-timeline ties progress straight to scroll position, no JS
-   scroll listener); on browsers without support the base rule below just
-   leaves it fully visible, so nothing breaks. */
-.scroll-fade {
-  opacity: 1;
-  filter: blur(0);
-}
-
-@supports (animation-timeline: view()) {
-  @media not (prefers-reduced-motion: reduce) {
-    .scroll-fade {
-      animation: scroll-fade-blur linear both;
-      animation-timeline: view();
-      animation-range: exit;
-    }
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  /* Photo crops to a band; the hotspots and number tags give way to the
+     portrait grid below. */
+  .home-hero__photo img {
+    height: 262px;
+    aspect-ratio: auto;
+    object-position: 52% 40%;
   }
-}
 
-@keyframes scroll-fade-blur {
-  /* Held flat through the first ~55% of the exit range: on tall blocks
-     (most sections once stacked to a single column on mobile) "exit"
-     starts as soon as the block stops fully covering the viewport, which
-     can be while half the screen is still that block. Delaying the ramp
-     keeps it fully visible until it's mostly scrolled past instead. */
-  0%,
-  55% {
-    opacity: 1;
-    filter: blur(0);
+  .home-hero__fade {
+    background: linear-gradient(180deg, transparent 62%, var(--color-espresso) 100%);
   }
-  100% {
-    opacity: 0;
-    filter: blur(10px);
+
+  .home-hero__hotspot,
+  .home-hero__tag {
+    display: none;
   }
-}
 
-.home-block + .home-block {
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--color-border);
-}
-
-.home-block.join-cta {
-  text-align: center;
-  padding: var(--space-8) var(--space-6);
-  border: 2px solid var(--color-border-strong);
-  background: var(--color-surface-alt);
-}
-
-.join-cta .kicker-tag {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.join-cta p {
-  max-width: 480px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.home-block--center {
-  text-align: center;
-  max-width: 560px;
-  margin: 0 auto;
-}
-
-.home-block--center .kicker-tag {
-  margin-bottom: var(--space-3);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.home-block .kicker-tag {
-  margin-bottom: var(--space-3);
-  display: block;
-  width: fit-content;
-}
-
-.home-contact-form {
-  text-align: left;
-  margin-top: var(--space-6);
-}
-
-/* What We Are — full-bleed dark band. Home's root carries the shared
-   `.page` class (max-width: 720px, centered), unlike the Partners page's own root,
-   so a plain negative-margin cancel isn't enough here — break out to the
-   viewport directly instead. */
-.home-media-block {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  margin-left: -50vw;
-  padding: var(--space-9) var(--space-7);
-  background: var(--color-espresso);
-  color: var(--color-white);
-  text-align: center;
-  border-top: none;
-  box-sizing: border-box;
-}
-
-/* .home-block .kicker-tag above makes the tag a block box (for its own
-   margin-bottom), which drops it out of this section's text-align: center —
-   re-center it explicitly to match the heading/paragraph below it. */
-.home-media-block .kicker-tag {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.home-media-heading {
-  color: var(--color-white);
-  max-width: 640px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.home-media-text {
-  max-width: 560px;
-  margin: 0 auto;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.home-mission-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-5);
-  max-width: 900px;
-  margin: var(--space-7) auto 0;
-  text-align: left;
-}
-
-.home-mission-item {
-  padding: var(--space-5);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-top: 2px solid var(--color-gold);
-}
-
-.home-mission-item h3 {
-  margin: 0 0 var(--space-2);
-  font: 600 20px var(--font-body);
-  letter-spacing: 0.02em;
-  color: var(--color-white);
-}
-
-.home-mission-item p {
-  margin: 0;
-  font: var(--text-body-sm);
-  color: rgba(255, 255, 255, 0.7);
-}
-
-/* Latest News — full-bleed like .home-team below, so three cards fit side
-   by side. The cards and their grid are styled in NewsCard.css. */
-.home-news {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  margin-left: -50vw;
-  padding: var(--space-8) var(--space-7);
-  text-align: center;
-  border-top: none;
-  box-sizing: border-box;
-}
-
-.home-news .kicker-tag {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.home-news-grid {
-  max-width: 1160px;
-  margin: var(--space-7) auto 0;
-}
-
-/* Full-bleed, like .home-media-block above — the team's photos need more
-   room than the page's 720px reading column gives them. */
-.home-team {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  margin-left: -50vw;
-  padding: var(--space-8) var(--space-7);
-  text-align: center;
-  border-top: none;
-  box-sizing: border-box;
-}
-
-.home-team .kicker-tag {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.home-team h2 {
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Two people, so two columns — max-width keeps each photo the size it had
-   in the old three-column layout instead of stretching. */
-.home-team-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6);
-  max-width: 740px;
-  margin: var(--space-8) auto 0;
-}
-
-.home-person {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.home-person-avatar {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-sm);
-  border: 2px solid var(--color-border-strong);
-  object-fit: cover;
-  margin-bottom: var(--space-4);
-}
-
-.home-person h3 {
-  font: 600 22px var(--font-body);
-  color: var(--color-ink);
-  margin: 0 0 var(--space-1);
-}
-
-.home-person-role {
-  display: block;
-  font: var(--text-eyebrow);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.roadmap-teaser {
-  max-width: 720px;
-}
-
-.roadmap-teaser-hint {
-  display: inline-block;
-  color: var(--color-primary-deep);
-  font-style: italic;
-}
-
-.home-instagram {
-  max-width: 640px;
-}
-
-.instagram-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
-  color: var(--color-ink);
-  font-weight: 600;
-}
-
-.instagram-link:hover {
-  color: var(--color-ink-muted);
-}
-
-behold-widget {
-  display: block;
-}
-
-/* Vertical timeline */
-.timeline {
-  position: relative;
-  margin: var(--space-7) 0 0;
-  text-align: left;
-}
-
-.timeline-line {
-  position: absolute;
-  left: 19px;
-  top: 4px;
-  width: 2px;
-  height: 0;
-  background: var(--color-border-strong);
-  transition: height 1.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.timeline.is-in .timeline-line {
-  height: calc(100% - 8px);
-}
-
-.timeline-step {
-  position: relative;
-  display: flex;
-  gap: var(--space-4);
-  padding-bottom: var(--space-6);
-}
-
-.timeline-step:last-child {
-  padding-bottom: 0;
-}
-
-.timeline-badge {
-  position: relative;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 2px solid var(--color-border-strong);
-  background: var(--color-surface);
-  font: 600 13px var(--font-body);
-  color: var(--color-ink);
-  z-index: 1;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-/* Hover/focus anywhere in a step nudges its badge — signals the step is
-   interactive before you even notice the +/- toggle. */
-.timeline-step:hover .timeline-badge,
-.timeline-step:focus-within .timeline-badge {
-  transform: scale(1.15);
-  border-color: var(--color-gold);
-  box-shadow: 0 0 0 6px rgba(226, 187, 122, 0.2);
-}
-
-.timeline-step.is-open .timeline-badge {
-  border-color: var(--color-gold);
-  background: var(--color-gold);
-}
-
-.timeline-step--final .timeline-badge {
-  background: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-gold);
-}
-
-.timeline-step--current .timeline-badge {
-  border-color: var(--color-gold);
-  box-shadow: 0 0 0 4px rgba(226, 187, 122, 0.25);
-}
-
-.timeline-content {
-  padding-top: var(--space-1);
-}
-
-.timeline-now {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: var(--space-2);
-  font: 600 10px var(--font-body);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-primary-deep);
-}
-
-.timeline-now-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-gold);
-  animation: timeline-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes timeline-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
+  .home-hero__copy {
+    margin-top: -8px;
+    padding: 0 var(--space-4) 22px;
   }
-  50% {
-    opacity: 0.45;
-    transform: scale(1.5);
+
+  .home-hero__title {
+    flex-basis: 100%;
+    font-size: 30px;
   }
-}
 
-.timeline-trigger {
-  all: unset;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  width: 100%;
-  cursor: pointer;
-}
+  .home-hero__text {
+    flex-basis: 100%;
+    font-size: 17px;
+  }
 
-.timeline-trigger:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 6px;
-}
+  .home-hero__hint {
+    display: none;
+  }
 
-.timeline-trigger:hover .timeline-stage {
-  transform: translateX(4px);
-}
+  .home-riders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    background: var(--color-border-dark);
+    border-top: 2px solid var(--color-gold);
+  }
 
-.timeline-stage {
-  margin: 0;
-  font: 600 21px var(--font-body);
-  color: var(--color-ink);
-  transition: transform 0.2s ease;
-}
+  .home-rider {
+    position: relative;
+    gap: 0;
+    padding: 0;
+    box-shadow: none;
+  }
 
-/* Plus/minus toggle — same morph language as the header's hamburger. */
-.timeline-toggle {
-  position: relative;
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
+  .home-rider__photo {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--color-deep-blue) 0%, var(--color-espresso) 100%);
+  }
 
-.timeline-toggle::before,
-.timeline-toggle::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  background: var(--color-ink);
-  transition: transform 0.3s ease;
-}
+  .home-rider--alt .home-rider__photo {
+    background: linear-gradient(165deg, var(--color-espresso-raised) 0%, var(--color-espresso) 60%, var(--color-deep-blue) 115%);
+  }
 
-.timeline-toggle::before {
-  width: 12px;
-  height: 2px;
-  transform: translate(-50%, -50%);
-}
+  .home-rider__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
 
-.timeline-toggle::after {
-  width: 2px;
-  height: 12px;
-  transform: translate(-50%, -50%) rotate(0deg);
-}
+  .home-rider__number {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 18px;
+    color: var(--color-gold);
+    z-index: 1;
+  }
 
-.timeline-step.is-open .timeline-toggle::after {
-  transform: translate(-50%, -50%) rotate(90deg);
-}
+  .home-rider__name {
+    padding: 9px var(--space-2) 11px;
+  }
 
-/* Grid-rows trick: animates height without knowing the content's height. */
-.timeline-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s ease;
-}
+  .home-partners {
+    padding: var(--space-5) var(--space-4);
+  }
 
-.timeline-step.is-open .timeline-panel {
-  grid-template-rows: 1fr;
-}
+  .home-partners__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-.timeline-panel-inner {
-  overflow: hidden;
-  min-height: 0;
-}
+  .home-partners__grid li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 
-.timeline-panel-inner p {
-  margin: var(--space-3) 0 0;
-  padding-top: var(--space-3);
-  border-top: 1px dashed var(--color-border);
-  font: var(--text-body-sm);
-  color: var(--color-ink-muted);
-}
+  .home-partners__grid li {
+    min-height: 76px;
+  }
 
-.timeline-points {
-  list-style: none;
-  margin: var(--space-2) 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
+  .home-band {
+    padding-block: 56px;
+  }
 
-.timeline-points li {
-  position: relative;
-  padding-left: 16px;
-  font: var(--text-body-sm);
-  color: var(--color-ink-muted);
-}
+  .home-band--roadmap {
+    padding-block: 0 56px;
+  }
 
-.timeline-points li::before {
-  content: '\203A';
-  position: absolute;
-  left: 0;
-  color: var(--color-gold);
-  font-weight: 700;
+  /* Stacked, the rising bars would just look uneven. */
+  .home-roadmap__step {
+    min-height: 0;
+  }
+
+  .home-race {
+    min-height: 220px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .hero-logo,
-  .hero-text,
-  .home-hero .cta-button,
-  .cta-arrow {
+  .reveal {
     opacity: 1;
     transform: none;
-    animation: none;
-  }
-
-  .hero-logo img {
-    animation: none;
-    transform: translate(-50%, -50%);
-  }
-
-  .timeline-line {
-    height: calc(100% - 8px);
     transition: none;
   }
 
-  .timeline-now-dot {
-    animation: none;
-  }
-
-  .timeline-panel,
-  .timeline-badge,
-  .timeline-stage,
-  .timeline-toggle::before,
-  .timeline-toggle::after {
+  .home-rider,
+  .home-hero__tag {
     transition: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .home-media-block,
-  .home-news,
-  .home-team {
-    padding: var(--space-7) var(--space-4);
-  }
-
-  .home-mission-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .home-team-grid {
-    grid-template-columns: 1fr;
-    max-width: 320px;
-    margin-left: auto;
-    margin-right: auto;
   }
 }

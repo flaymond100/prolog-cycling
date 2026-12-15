@@ -1,16 +1,35 @@
 {
   "nav": {
-    "home": "Home",
-    "joinTeam": "Join the Team",
+    "mainLabel": "Main",
+    "team": "Team",
+    "races": "Races",
     "news": "News",
-    "partners": "Partner With Us",
+    "partners": "Partners",
     "contacts": "Contacts",
+    "partnerWithUs": "Partner with us",
+    "waitingList": "Join the waiting list",
+    "mainSponsor": "Main sponsor",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "contactUs": "Contact us",
-    "brandAriaLabel": "PROLOG Cycling home"
+    "brandAriaLabel": "Prolog Audare Cycling Team home"
   },
   "footer": {
+    "place": "Leipzig, Germany",
+    "teamHeading": "Team",
+    "riders": "Riders",
+    "staff": "Staff",
+    "raceCalendar": "Race calendar",
+    "waitingList": "Waiting list",
+    "followHeading": "Follow",
+    "news": "News",
+    "instagram": "Instagram",
+    "contactForm": "Contact form",
+    "partnersHeading": "Partners",
+    "becomePartner": "Become a partner",
+    "legalHeading": "Legal",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
     "rights": "All rights reserved."
   },
   "languageSwitcher": {
@@ -39,69 +58,75 @@
     }
   },
   "home": {
-    "hiddenTitle": "PROLOG Cycling | Women's Competitive Cycling Team",
-    "heroText": "We're a new name in the women's peloton, built differently from day one.",
-    "joinTeam": "Join the team",
-    "whatWeAreKicker": "What We Are",
-    "raisingLevel": "Raising the level of women's cycling.",
-    "mediaText": "PROLOG Cycling exists to push women's cycling forward, not by doing things the traditional way, but by rethinking how a team is built.",
-    "mission": {
-      "developmentFirst": {
-        "title": "Development First",
-        "body": "We're here to grow the sport itself: more riders, more opportunity, more depth in the women's peloton."
+    "heroTitleLine1": "Twelve riders.",
+    "heroTitleLine2": "Season one.",
+    "heroText": "A new name in the women's peloton, built differently from day one.",
+    "heroHint": "Point at a rider or pick her name",
+    "heroPhotoAlt": "Nine of our riders at the kick-off in Leipzig",
+    "ridersLabel": "All 12 riders",
+    "photoToCome": "Photo to come",
+    "partnersLabel": "Our partners",
+    "mainSponsor": "Main sponsor",
+    "racesHeading": "Where we race in 2027",
+    "allRaces": "All {{count}} races",
+    "dataHeading": "A data-driven cycling team",
+    "data": [
+      {
+        "title": "Open",
+        "body": "Riders come in through open recruitment, not connections."
       },
-      "dataOverGuesswork": {
-        "title": "Data Over Guesswork",
-        "body": "Individual training plans, testing, and metabolic profiling. Every rider's progress is measured, not assumed."
+      {
+        "title": "Numbers",
+        "body": "Selection, training and race decisions are based on data."
       },
-      "differentStructure": {
-        "title": "A Different Structure",
-        "body": "Riders selected on data and numbers, not connections. A team built around the people racing, not around hierarchy."
+      {
+        "title": "Testing",
+        "body": "Every training plan is built on the rider's own test results."
+      },
+      {
+        "title": "In public",
+        "body": "We share the journey on social media while it happens."
       }
-    },
-    "newsKicker": "Latest News",
-    "newsHeading": "News from the Team",
-    "seeAllNews": "See All News",
-    "roadmapKicker": "The Roadmap",
+    ],
+    "staffHeading": "The people behind them",
+    "meetStaff": "Meet the staff",
+    "portrait": "Portrait",
+    "newsHeading": "News from the team",
+    "allNews": "All news",
     "roadmapHeading": "Six years. One breakaway.",
-    "roadmapIntro": "We've mapped the road from first race to the Women's WorldTour, 2027 to 2032. No shortcuts, no guesswork: here's exactly how we get there.",
-    "roadmapHint": "Tap a step to see more.",
     "weAreHere": "We are here",
-    "partnerWithUs": "Partner With Us",
-    "instagramKicker": "Follow Us",
-    "instagramHeading": "Follow us on Instagram",
-    "teamKicker": "The Team",
-    "teamHeading": "The people building Prolog Cycling.",
-    "contactKicker": "Get In Touch",
-    "contactHeading": "Have a question, or want to partner with us?",
-    "contactIntro": "Send us a message and we'll get back to you.",
-    "roadmap": {
-      "2027": {
-        "stage": "Club Team",
-        "points": ["Building foundation of the team", "Races accross Germany on different levels"],
-        "detail": "We start as an amateur club team, racing locally while documenting every step, building an audience and a training system before we ever chase a UCI licence."
+    "roadmap": [
+      {
+        "year": "2027",
+        "stage": "Club team",
+        "text": "First season, racing in Germany and Czechia."
       },
-      "2028": {
+      {
+        "year": "2028",
         "stage": "Frauen-Bundesliga",
-        "points": ["National results", "First title partner"],
-        "detail": "Stepping up to Germany's national league. Real competition, real results, and the first commercial partner riding alongside us."
+        "text": "The national league."
       },
-      "2029": {
+      {
+        "year": "2029",
         "stage": "UCI Continental",
-        "points": ["Full UCI race calendar", "Entry into the UCI system"],
-        "detail": "Registering as a UCI Continental team opens the door to the international calendar. This is where we formally enter professional cycling's structure."
+        "text": "Into the UCI system."
       },
-      "2030": {
+      {
+        "year": "2030",
         "stage": "Elite Continental",
-        "points": ["First Women's WorldTour start"],
-        "detail": "A stronger roster and a full European racing programme, aimed squarely at a start in the Women's WorldTour."
+        "text": "First Women's WorldTour start."
       },
-      "2032": {
+      {
+        "year": "2032",
         "stage": "UCI ProTeam",
-        "points": ["WorldTour access route opens", "The breakaway becomes the peloton"],
-        "detail": "The destination: full ProTeam status and a start in the Women's WorldTour, proving the model works from zero."
+        "text": "WorldTour access opens."
       }
-    }
+    ],
+    "jerseyHeading": "There's still room on the jersey",
+    "jerseyText": "Seven brands and one main sponsor are in before the first race. See who they are and where you could fit.",
+    "becomePartner": "Become a partner",
+    "instagramHeading": "@prologcycling",
+    "followUs": "Follow us"
   },
   "partners": {
     "hero": {
@@ -154,11 +179,26 @@
       "heading": "Six years to the ProTeam tier",
       "caption": "Continental registration in 2029 is the point at which we enter the UCI system. Everything before it is preparation; everything after it is progression.",
       "steps": {
-        "2027": { "stage": "Club team", "detail": "10.000 followers on Instagram. Foundation built in public." },
-        "2028": { "stage": "Frauen-Bundesliga", "detail": "National results. First title partner." },
-        "2029": { "stage": "UCI Continental", "detail": "Full UCI race calendar." },
-        "2030": { "stage": "Elite Continental", "detail": "First Women's WorldTour start." },
-        "2032": { "stage": "UCI ProTeam", "detail": "WorldTour access route opens." }
+        "2027": {
+          "stage": "Club team",
+          "detail": "10.000 followers on Instagram. Foundation built in public."
+        },
+        "2028": {
+          "stage": "Frauen-Bundesliga",
+          "detail": "National results. First title partner."
+        },
+        "2029": {
+          "stage": "UCI Continental",
+          "detail": "Full UCI race calendar."
+        },
+        "2030": {
+          "stage": "Elite Continental",
+          "detail": "First Women's WorldTour start."
+        },
+        "2032": {
+          "stage": "UCI ProTeam",
+          "detail": "WorldTour access route opens."
+        }
       }
     },
     "whyUs": {

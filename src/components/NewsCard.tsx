@@ -7,7 +7,8 @@ import './NewsCard.css'
 interface NewsCardProps {
   post: NewsPost
   lang: SupportedLanguage
-  readMoreLabel: string
+  /** Optional "Read more" line at the foot of the card (Home's design has none). */
+  readMoreLabel?: string
 }
 
 /** One post as a card — shared by Home's "Latest News" teaser and the /news list. */
@@ -25,15 +26,17 @@ function NewsCard({ post, lang, readMoreLabel }: NewsCardProps) {
         )}
       </div>
       <div className="news-card-body">
-        <div className="news-card-meta">
+        <p className="news-card-meta">
+          {post.category && <>{post.category}, </>}
           <time dateTime={post.date}>{formatNewsDate(post.date)}</time>
-          {post.category && <span className="news-card-category">{post.category}</span>}
-        </div>
+        </p>
         <h3 className="news-card-title">{post.title}</h3>
         <p className="news-card-summary">{post.summary}</p>
-        <span className="news-card-more">
-          {readMoreLabel} <span aria-hidden="true">&rarr;</span>
-        </span>
+        {readMoreLabel && (
+          <span className="news-card-more">
+            {readMoreLabel} <span aria-hidden="true">&rarr;</span>
+          </span>
+        )}
       </div>
     </Link>
   )

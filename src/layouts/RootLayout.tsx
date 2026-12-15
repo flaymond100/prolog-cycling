@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import i18n, { type SupportedLanguage } from '../i18n/config'
 import { localizedPath } from '../i18n/routing'
+import { CONTACT_EMAIL, INSTAGRAM_URL, JOIN_FORM_URL, PAGE_READY } from '../data/site'
+import { MAIN_SPONSOR } from '../data/partners'
 import './RootLayout.css'
 
 declare global {
@@ -14,6 +16,28 @@ interface RootLayoutProps {
   lang: SupportedLanguage
 }
 
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
+const YEAR = new Date().getFullYear()
+
+// Main nav, in design order. Pages still being built drop out until their
+// PAGE_READY flag flips (see src/data/site.ts).
+const NAV_ITEMS = [
+  { key: 'team', path: '/team', ready: PAGE_READY.team },
+  { key: 'races', path: '/races', ready: PAGE_READY.races },
+  { key: 'news', path: '/news', ready: true },
+  { key: 'partners', path: '/partners', ready: true },
+  { key: 'contacts', path: '/contacts', ready: true },
+].filter((item) => item.ready)
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="1" />
+      <path d="M3 6.5 12 13 21 6.5" />
+    </svg>
+  )
+}
+
 function RootLayout({ lang }: RootLayoutProps) {
   const t = i18n.getFixedT(lang)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -21,6 +45,7 @@ function RootLayout({ lang }: RootLayoutProps) {
   const closeMenu = () => setMenuOpen(false)
   const { pathname } = useLocation()
   const isFirstRender = useRef(true)
+  const to = (path: string) => localizedPath(lang, path)
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -32,6 +57,15 @@ function RootLayout({ lang }: RootLayoutProps) {
       document.body.style.overflow = ''
     }
   }, [menuOpen])
+
+  useEffect(() => {
+    // The phone menu is hidden above 900px; close it there so the body
+    // scroll lock doesn't outlive it.
+    const wide = window.matchMedia('(min-width: 901px)')
+    const onChange = () => wide.matches && setMenuOpen(false)
+    wide.addEventListener('change', onChange)
+    return () => wide.removeEventListener('change', onChange)
+  }, [])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -58,19 +92,9 @@ function RootLayout({ lang }: RootLayoutProps) {
       <header className="site-header">
         <div className="site-header__inner">
           <div className="header-left">
-            <div className="icon-box brand-box">
-              <NavLink
-                to={localizedPath(lang, '/')}
-                end
-                className="brand"
-                onClick={closeMenu}
-                aria-label={t('nav.brandAriaLabel')}
-              >
-                <span className="brand-logo">
-                  <img src={`${import.meta.env.BASE_URL}prolog-logo-tp.png`} alt="Prolog Cycling" />
-                </span>
-              </NavLink>
-            </div>
+            <NavLink to={to('/')} end className="icon-box brand-box" onClick={closeMenu} aria-label={t('nav.brandAriaLabel')}>
+              <img src={asset('brand/prolog-audare-header.png')} alt="Prolog Audare Cycling Team" />
+            </NavLink>
 
             <button
               type="button"
@@ -86,51 +110,102 @@ function RootLayout({ lang }: RootLayoutProps) {
             </button>
           </div>
 
+          <nav className="header-nav" aria-label={t('nav.mainLabel')}>
+            {NAV_ITEMS.map((item) => (
+              <NavLink key={item.key} to={to(item.path)} className={linkClass}>
+                {t(`nav.${item.key}`)}
+              </NavLink>
+            ))}
+          </nav>
+
           <div className="header-right">
-            <NavLink
-              to={localizedPath(lang, '/contacts')}
-              className="icon-box contact-box"
-              aria-label={t('nav.contactUs')}
-              onClick={closeMenu}
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="1" />
-                <path d="M3 6.5 12 13 21 6.5" />
-              </svg>
+            <Link to={to('/partners')} className="btn btn--gold header-cta" onClick={closeMenu}>
+              {t('nav.partnerWithUs')}
+            </Link>
+            <NavLink to={to('/contacts')} className="icon-box contact-box" aria-label={t('nav.contactUs')} onClick={closeMenu}>
+              <MailIcon />
             </NavLink>
           </div>
         </div>
       </header>
 
-      <nav id="site-nav" className={`site-menu${menuOpen ? ' is-open' : ''}`}>
-        <NavLink to={localizedPath(lang, '/')} end className={linkClass} onClick={closeMenu}>
-          {t('nav.home')}
-        </NavLink>
-        <a
-          href="https://docs.google.com/forms/d/e/1FAIpQLSd_qNpqO2Tuz-VpnB4NPq-oOti9teQuLl2HicjRsHMk8XBEJg/viewform?fbzx=-4112900210892274421&pli=1"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={closeMenu}
-        >
-          {t('nav.joinTeam')}
-        </a>
-        <NavLink to={localizedPath(lang, '/news')} className={linkClass} onClick={closeMenu}>
-          {t('nav.news')}
-        </NavLink>
-        <NavLink to={localizedPath(lang, '/partners')} className={linkClass} onClick={closeMenu}>
-          {t('nav.partners')}
-        </NavLink>
-        <NavLink to={localizedPath(lang, '/contacts')} className={linkClass} onClick={closeMenu}>
-          {t('nav.contacts')}
-        </NavLink>
-      </nav>
+      {/* Phone menu: the hamburger opens this full-screen panel. */}
+      <div id="site-nav" className={`site-menu${menuOpen ? ' is-open' : ''}`} inert={!menuOpen}>
+        <nav className="site-menu__links" aria-label={t('nav.mainLabel')}>
+          {NAV_ITEMS.map((item) => (
+            <NavLink key={item.key} to={to(item.path)} className={linkClass} onClick={closeMenu}>
+              {t(`nav.${item.key}`)}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="site-menu__actions">
+          <Link to={to('/partners')} className="btn btn--gold" onClick={closeMenu}>
+            {t('nav.partnerWithUs')}
+          </Link>
+          <a href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer" className="btn btn--outline" onClick={closeMenu}>
+            {t('nav.waitingList')}
+          </a>
+        </div>
+        <div className="site-menu__sponsor">
+          <span className="site-menu__sponsor-label">{t('nav.mainSponsor')}</span>
+          <img src={asset(MAIN_SPONSOR.logo)} alt={MAIN_SPONSOR.name} />
+          <span className="site-menu__sponsor-note">@prologcycling, Leipzig</span>
+        </div>
+      </div>
 
       <main className="site-content">
         <Outlet context={{ lang }} />
       </main>
 
       <footer className="site-footer">
-        <p>&copy; {new Date().getFullYear()} PROLOG Cycling. {t('footer.rights')}</p>
+        <div className="site-footer__inner">
+          <div className="site-footer__cols">
+            <div className="site-footer__brand">
+              <img src={asset('brand/prolog-audare-footer.png')} alt="Prolog Audare Cycling Team" />
+              <p>
+                {t('footer.place')}
+                <br />
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </p>
+            </div>
+
+            <div className="site-footer__col">
+              <h2>{t('footer.teamHeading')}</h2>
+              {PAGE_READY.team && <Link to={to('/team')}>{t('footer.riders')}</Link>}
+              {PAGE_READY.team && <Link to={to('/team#staff')}>{t('footer.staff')}</Link>}
+              {PAGE_READY.races && <Link to={to('/races')}>{t('footer.raceCalendar')}</Link>}
+              <a href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer">
+                {t('footer.waitingList')}
+              </a>
+            </div>
+
+            <div className="site-footer__col">
+              <h2>{t('footer.followHeading')}</h2>
+              <Link to={to('/news')}>{t('footer.news')}</Link>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                {t('footer.instagram')}
+              </a>
+              <Link to={to('/contacts')}>{t('footer.contactForm')}</Link>
+            </div>
+
+            <div className="site-footer__col">
+              <h2>{t('footer.partnersHeading')}</h2>
+              <Link to={to('/partners')}>{t('footer.becomePartner')}</Link>
+            </div>
+
+            {(PAGE_READY.imprint || PAGE_READY.privacy) && (
+              <div className="site-footer__col">
+                <h2>{t('footer.legalHeading')}</h2>
+                {PAGE_READY.imprint && <Link to={to('/imprint')}>{t('footer.imprint')}</Link>}
+                {PAGE_READY.privacy && <Link to={to('/privacy')}>{t('footer.privacy')}</Link>}
+              </div>
+            )}
+          </div>
+
+          <p className="site-footer__legal">
+            &copy; {YEAR} Prolog Cycling. {t('footer.rights')}
+          </p>
+        </div>
       </footer>
     </div>
   )
