@@ -31,11 +31,61 @@
 
 /* ---------- Hero ---------- */
 .races-hero {
-  background: var(--color-espresso);
+  position: relative;
+  isolation: isolate;
+  /* Depth: a deep-blue glow far away behind the orbit, darker towards the edges. */
+  background:
+    radial-gradient(ellipse 90% 75% at 50% 62%, transparent 45%, rgba(0, 0, 0, 0.45) 100%),
+    radial-gradient(ellipse 38% 26% at 50% 66%, color-mix(in srgb, var(--color-deep-blue) 90%, transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 75% 55% at 50% 64%, color-mix(in srgb, var(--color-deep-blue) 45%, transparent) 0%, transparent 100%),
+    var(--color-espresso);
   color: var(--color-white);
   padding: 56px var(--races-gutter) var(--space-7);
   overflow: hidden;
   scroll-margin-top: var(--header-h);
+}
+
+.races-hero__inner,
+.races-orbit {
+  position: relative;
+  z-index: 1;
+}
+
+/* Star layers; the near one is bigger, brighter and drifts more with the pointer. */
+.races-hero__stars {
+  position: absolute;
+  inset: -40px;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 0%, #000 55%, transparent 85%);
+  mask-image: linear-gradient(#000 0%, #000 55%, transparent 85%);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.races-hero__stars--far {
+  --star: color-mix(in srgb, var(--color-on-dark-muted) 45%, transparent);
+
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, var(--star), transparent),
+    radial-gradient(1px 1px at 97px 12px, var(--star), transparent),
+    radial-gradient(1px 1px at 150px 88px, var(--star), transparent),
+    radial-gradient(1px 1px at 61px 131px, var(--star), transparent),
+    radial-gradient(1px 1px at 177px 160px, var(--star), transparent),
+    radial-gradient(1px 1px at 130px 145px, var(--star), transparent);
+  background-size: 197px 173px;
+  transform: translate(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -6px));
+}
+
+.races-hero__stars--near {
+  --star: color-mix(in srgb, var(--color-on-dark-muted) 70%, transparent);
+
+  background-image:
+    radial-gradient(1.6px 1.6px at 40px 60px, var(--star), transparent),
+    radial-gradient(1.2px 1.2px at 210px 30px, var(--star), transparent),
+    radial-gradient(1.8px 1.8px at 290px 220px, var(--star), transparent),
+    radial-gradient(1.2px 1.2px at 120px 250px, var(--star), transparent);
+  background-size: 337px 293px;
+  transform: translate(calc(var(--px, 0) * -24px), calc(var(--py, 0) * -16px));
 }
 
 .races-hero__inner {
@@ -160,13 +210,11 @@
    the square floor laid back by --tilt. Everything painted in the floor's SVG
    foreshortens with it; planets stand back up by turning the other way. */
 .races-orbit {
-  --tilt: 70deg;
+  --tilt: 60deg;
   --floor: min(1180px, 100vw);
-  --px: 0;
-  --py: 0;
 
   position: relative;
-  height: calc(var(--floor) * 0.33);
+  height: calc(var(--floor) * 0.32);
   margin-top: var(--space-8);
   perspective: 900px;
   perspective-origin: 50% 0%;
@@ -175,11 +223,11 @@
 .races-orbit__scene {
   position: absolute;
   left: 50%;
-  top: 52%;
+  top: 78%;
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  transform: rotateX(calc(var(--py) * -6deg)) rotateY(calc(var(--px) * 10deg));
+  transform: rotateX(calc(var(--py, 0) * -6deg)) rotateY(calc(var(--px, 0) * 10deg));
   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -202,43 +250,24 @@
   pointer-events: none;
 }
 
-.races-orbit__grid circle,
-.races-orbit__grid line {
-  fill: none;
-  stroke: var(--color-on-dark-muted);
-  stroke-opacity: 0.16;
-  stroke-width: 0.3;
+/* Light pooled on the floor around the orbit. */
+.races-orbit__glow-in {
+  stop-color: var(--color-gold);
+  stop-opacity: 0.12;
 }
 
-.races-orbit__fade-in {
-  stop-color: var(--color-white);
-  stop-opacity: 1;
-}
-
-.races-orbit__fade-out {
-  stop-color: var(--color-white);
+.races-orbit__glow-out {
+  stop-color: var(--color-gold);
   stop-opacity: 0;
 }
 
-/* The whole year faintly, the season's half in gold. */
-.races-orbit__ring {
-  fill: none;
-  stroke: var(--color-on-dark-muted);
-  stroke-opacity: 0.3;
-  stroke-width: 0.5;
-  stroke-dasharray: 1.5 2.5;
-}
-
+/* The season: one thick, glowing line. */
 .races-orbit__season {
   fill: none;
   stroke: var(--color-gold);
-  stroke-width: 1;
-  filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--color-gold) 70%, transparent));
-}
-
-.races-orbit__tick {
-  stroke: var(--color-gold);
-  stroke-width: 0.6;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--color-gold) 75%, transparent));
 }
 
 .races-orbit__month {
@@ -553,8 +582,13 @@
 /* Too narrow for the 3D orbit: the list below does the picking (the phone
    design has no timeline either). */
 @media (max-width: 900px) {
-  .races-orbit {
+  .races-orbit,
+  .races-hero__stars {
     display: none;
+  }
+
+  .races-hero {
+    background: var(--color-espresso);
   }
 }
 
@@ -683,7 +717,8 @@
   .races-row,
   .races-hero__arrows button,
   .races-planet__body,
-  .races-orbit__scene {
+  .races-orbit__scene,
+  .races-hero__stars {
     transform: none;
     transition: none;
   }

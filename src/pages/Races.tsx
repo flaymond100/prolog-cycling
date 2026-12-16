@@ -19,8 +19,8 @@ const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 /* ---------- The season orbit, in 3D ----------
  * A ring lies on a floor tilted away from the viewer (CSS 3D, see
  * .races-orbit__floor). The season runs along its far half: 1 April on the
- * left, high summer at the back, 1 October on the right; the near half is
- * drawn faintly. Races stand on the ring as planets, and the browser's
+ * left, high summer at the back, 1 October on the right. Races stand on the
+ * ring as planets, and the browser's
  * perspective makes the far ones smaller.
  * Floor coordinates: the SVG's viewBox is -100…100 each way; planets are
  * placed in % of the floor. */
@@ -31,7 +31,6 @@ const angleOf = (iso: string) => Math.PI * (1 - seasonPosition(iso) / 100)
 const polar = (phi: number, r: number) => ({ x: r * Math.cos(phi), y: -r * Math.sin(phi) })
 
 const MONTHS = ['04', '05', '06', '07', '08', '09'] as const
-const TICKS = [...MONTHS, '10'].map((m) => angleOf(`2027-${m}-01`))
 /** Month names stand just inside the ring, mid-month, in % of the floor. */
 const MONTH_LABELS = MONTHS.map((m) => {
   const iso = `2027-${m}-15`
@@ -91,17 +90,17 @@ function Races() {
     setCard({ i, x, y, below: y < s.height * 0.45, align })
   }
 
-  /** A slight tilt towards the pointer, so the depth reads. */
-  const tilt = (e: PointerEvent<HTMLDivElement>) => {
-    const stage = stageRef.current
-    if (!stage || e.pointerType !== 'mouse') return
-    const s = stage.getBoundingClientRect()
-    stage.style.setProperty('--px', ((e.clientX - s.left) / s.width - 0.5).toFixed(3))
-    stage.style.setProperty('--py', ((e.clientY - s.top) / s.height - 0.5).toFixed(3))
+  /** The orbit leans and the star layers drift towards the pointer, so the depth reads. */
+  const tilt = (e: PointerEvent<HTMLElement>) => {
+    const hero = heroRef.current
+    if (!hero || e.pointerType !== 'mouse') return
+    const s = hero.getBoundingClientRect()
+    hero.style.setProperty('--px', ((e.clientX - s.left) / s.width - 0.5).toFixed(3))
+    hero.style.setProperty('--py', ((e.clientY - s.top) / s.height - 0.5).toFixed(3))
   }
   const untilt = () => {
-    stageRef.current?.style.setProperty('--px', '0')
-    stageRef.current?.style.setProperty('--py', '0')
+    heroRef.current?.style.setProperty('--px', '0')
+    heroRef.current?.style.setProperty('--py', '0')
   }
 
   const statusLabel = (r: Race) => {
@@ -121,7 +120,10 @@ function Races() {
       <Seo title={t('seo.races.title')} description={t('seo.races.description')} lang={lang} />
 
       {/* ---------- Featured race + 3D orbit ---------- */}
-      <section className="races-hero" ref={heroRef}>
+      <section className="races-hero" ref={heroRef} onPointerMove={tilt} onPointerLeave={untilt}>
+        {/* Two star layers for depth: the far one drifts less than the near one. */}
+        <div className="races-hero__stars races-hero__stars--far" aria-hidden="true" />
+        <div className="races-hero__stars races-hero__stars--near" aria-hidden="true" />
         <div className="races-wrap races-hero__inner">
           <div className="races-hero__head">
             <h1 className="races-hero__title">{t('races.title')}</h1>
@@ -160,36 +162,20 @@ function Races() {
           </div>
         </div>
 
-        <div className="races-orbit" ref={stageRef} onPointerMove={tilt} onPointerLeave={untilt}>
+        <div className="races-orbit" ref={stageRef}>
           <div className="races-orbit__scene">
             <div className="races-orbit__floor">
               {/* Painted flat on the floor, so it all foreshortens with it. */}
               <svg className="races-orbit__paint" viewBox="-100 -100 200 200" aria-hidden="true">
                 <defs>
-                  <radialGradient id="races-floor-fade" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse">
-                    <stop offset="0.35" className="races-orbit__fade-in" />
-                    <stop offset="1" className="races-orbit__fade-out" />
+                  <radialGradient id="races-floor-glow" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" className="races-orbit__glow-in" />
+                    <stop offset="1" className="races-orbit__glow-out" />
                   </radialGradient>
-                  <mask id="races-floor-mask">
-                    <rect x="-100" y="-100" width="200" height="200" fill="url(#races-floor-fade)" />
-                  </mask>
                 </defs>
-                <g className="races-orbit__grid" mask="url(#races-floor-mask)">
-                  {[20, 40, 60, 98].map((r) => (
-                    <circle key={r} r={r} />
-                  ))}
-                  {Array.from({ length: 12 }, (_, i) => {
-                    const a = (i * Math.PI) / 6
-                    return <line key={i} x1="0" y1="0" x2={98 * Math.cos(a)} y2={98 * Math.sin(a)} />
-                  })}
-                </g>
-                <circle className="races-orbit__ring" r={RADIUS} />
+                {/* Soft light pooled on the floor, then the season's line. */}
+                <circle className="races-orbit__glow" r="100" fill="url(#races-floor-glow)" />
                 <path className="races-orbit__season" d={`M ${-RADIUS} 0 A ${RADIUS} ${RADIUS} 0 0 1 ${RADIUS} 0`} />
-                {TICKS.map((phi, i) => {
-                  const a = polar(phi, RADIUS - 4)
-                  const b = polar(phi, RADIUS + 4)
-                  return <line key={i} className="races-orbit__tick" x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
-                })}
               </svg>
 
               {MONTH_LABELS.map((m) => (
