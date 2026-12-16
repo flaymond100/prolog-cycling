@@ -1,0 +1,43 @@
+/* The WebGL scene fills its stage; labels are an HTML layer on top. */
+.race-orbit-3d {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Melt the scene into the page at the sides and the bottom. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, #000 62%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, #000 62%, transparent);
+  mask-composite: intersect;
+}
+
+.race-orbit-3d__canvas,
+.race-orbit-3d__labels {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.race-orbit-3d__labels {
+  pointer-events: none;
+}
+
+.race-orbit-3d__day {
+  font: italic 900 15px/1 var(--font-hero);
+  color: var(--color-white);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+.race-orbit-3d__day.is-on {
+  color: var(--color-gold);
+}
+
+.race-orbit-3d__month {
+  font: 400 14px/1 var(--font-body);
+  color: var(--color-on-dark-muted);
+  white-space: nowrap;
+}
