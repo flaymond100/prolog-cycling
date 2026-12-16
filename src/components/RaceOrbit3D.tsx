@@ -45,7 +45,7 @@ interface Props {
 const SPREAD = 13 // half-width of the loop: its ends run off the sides of the frame
 const REACH = 20 // how far back the summit is, from the ends
 const NEAR_Z = -3 // depth of the loop's ends
-const PEAK = 5.4 // height of the summit
+const PEAK = 4.4 // height of the summit
 const RUN_OUT = 0.24 // radians the road carries on past each end of the season, off-screen
 
 /** Angle round the loop for road position u (0…1): the season sits in the middle stretch. */
@@ -66,8 +66,8 @@ class SeasonRoad extends THREE.Curve<THREE.Vector3> {
     const height =
       0.15 +
       PEAK * up * up +
-      0.85 * Math.sin(u * Math.PI * 9) * up +
-      0.42 * Math.sin(u * Math.PI * 17 + 0.8) * (0.4 + 0.6 * up)
+      0.65 * Math.sin(u * Math.PI * 9) * up +
+      0.32 * Math.sin(u * Math.PI * 17 + 0.8) * (0.4 + 0.6 * up)
     return target.set(SPREAD * Math.cos(phi), Math.max(0.06, height), NEAR_Z - REACH * back)
   }
 }
@@ -333,16 +333,16 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       const group = new THREE.Group()
       group.position.copy(p)
 
-      const stemHeight = 2
+      const stemHeight = 1.6
       const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, stemHeight, 8), stemMaterial)
       stem.position.y = stemHeight / 2
       stem.castShadow = true
 
       const mark = new THREE.Mesh(undefined, silverMaterial)
-      mark.position.y = stemHeight + 1.5
+      mark.position.y = stemHeight + 1.15
       mark.castShadow = true
 
-      const hit = new THREE.Mesh(new THREE.BoxGeometry(4, 3, 1.4), hitMaterial)
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.4, 1.2), hitMaterial)
       hit.position.y = mark.position.y
       hit.userData.index = i
 
@@ -350,7 +350,7 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       el.className = 'race-orbit-3d__day'
       el.textContent = race.day.split('–')[0]
       const day = new CSS2DObject(el)
-      day.position.set(0, mark.position.y + 1.7, 0)
+      day.position.set(0, mark.position.y + 1.3, 0)
 
       group.add(stem, mark, hit, day)
       // Near marks would grow huge in perspective; scale them towards an even size.
@@ -375,7 +375,7 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
           curveSegments: 24,
         })
         geometry.center()
-        const scale = 3.6 / 1059 // the logo's viewBox width
+        const scale = 2.7 / 1059 // the logo's viewBox width
         geometry.scale(scale, -scale, scale) // SVG y points down
         geometry.computeVertexNormals()
         markGeometry.current = geometry
@@ -518,7 +518,7 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       if (hovered !== null) {
         const m = markers[hovered]
         m.mark.getWorldPosition(m.top)
-        m.top.y += 1.5
+        m.top.y += 1.15
         projected.copy(m.top).project(camera)
         const r = host.getBoundingClientRect()
         const x = Math.round(((projected.x + 1) / 2) * r.width)
