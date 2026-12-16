@@ -25,17 +25,6 @@
   pointer-events: none;
 }
 
-.race-orbit-3d__day {
-  font: italic 900 16px/1 var(--font-hero);
-  color: var(--color-white);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
-  white-space: nowrap;
-}
-
-.race-orbit-3d__day.is-on {
-  color: var(--color-gold);
-}
-
 .race-orbit-3d__month {
   font: 400 15px/1 var(--font-body);
   color: var(--color-on-dark-muted);

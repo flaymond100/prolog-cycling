@@ -322,7 +322,7 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
     const stemMaterial = new THREE.MeshStandardMaterial({ color: silver, metalness: 0.6, roughness: 0.4 })
     const hitMaterial = new THREE.MeshBasicMaterial({ visible: false })
 
-    type Marker = { group: THREE.Group; mark: THREE.Mesh; hit: THREE.Mesh; day: CSS2DObject; top: THREE.Vector3; baseY: number }
+    type Marker = { group: THREE.Group; mark: THREE.Mesh; hit: THREE.Mesh; top: THREE.Vector3; baseY: number }
     const markers: Marker[] = []
     const markGeometry = { current: null as THREE.BufferGeometry | null }
     const markerLayer = new THREE.Group()
@@ -346,17 +346,11 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       hit.position.y = mark.position.y
       hit.userData.index = i
 
-      const el = document.createElement('span')
-      el.className = 'race-orbit-3d__day'
-      el.textContent = race.day.split('–')[0]
-      const day = new CSS2DObject(el)
-      day.position.set(0, mark.position.y + 1.3, 0)
-
-      group.add(stem, mark, hit, day)
+      group.add(stem, mark, hit)
       // Near marks would grow huge in perspective; scale them towards an even size.
       group.scale.setScalar(THREE.MathUtils.clamp(Math.sqrt(p.distanceTo(cameraBase) / 28), 0.62, 1.05))
       markerLayer.add(group)
-      markers.push({ group, mark, hit, day, top: new THREE.Vector3(), baseY: mark.position.y })
+      markers.push({ group, mark, hit, top: new THREE.Vector3(), baseY: mark.position.y })
     })
 
     // The P comes from the logo file; the markers appear once it's loaded.
@@ -389,7 +383,6 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       markers.forEach((m, i) => {
         const on = i === selectedRef.current
         m.mark.material = on ? goldMaterial : silverMaterial
-        m.day.element.classList.toggle('is-on', on)
       })
     }
     applySelection()
@@ -496,11 +489,10 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       })
 
       // Labels fade with distance, like everything else in the fog.
-      const chosenLabel = markers[selectedRef.current]?.day
-      for (const label of [...fadingLabels, ...markers.map((m) => m.day)]) {
+      for (const label of fadingLabels) {
         const d = label.getWorldPosition(projected).distanceTo(camera.position)
         const fade = THREE.MathUtils.clamp(1.25 - (d - 12) / 26, 0.25, 1)
-        label.element.style.opacity = String(label === chosenLabel ? 1 : fade)
+        label.element.style.opacity = String(fade)
       }
 
       // Hover
