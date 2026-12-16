@@ -33,12 +33,13 @@
 .races-hero {
   position: relative;
   isolation: isolate;
-  /* Depth: a deep-blue glow far away behind the orbit, darker towards the edges. */
+  /* Depth from colour and shadow only: lighter where the orbit meets the
+     horizon, darker towards the edges and the bottom. */
   background:
-    radial-gradient(ellipse 90% 75% at 50% 62%, transparent 45%, rgba(0, 0, 0, 0.45) 100%),
-    radial-gradient(ellipse 38% 26% at 50% 66%, color-mix(in srgb, var(--color-deep-blue) 90%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 75% 55% at 50% 64%, color-mix(in srgb, var(--color-deep-blue) 45%, transparent) 0%, transparent 100%),
-    var(--color-espresso);
+    radial-gradient(ellipse 90% 80% at 50% 58%, transparent 40%, rgba(0, 0, 0, 0.5) 100%),
+    radial-gradient(ellipse 45% 30% at 50% 60%, color-mix(in srgb, var(--color-deep-blue) 70%, transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 80% 45% at 50% 62%, color-mix(in srgb, var(--color-espresso-raised) 90%, transparent) 0%, transparent 100%),
+    linear-gradient(180deg, var(--color-espresso) 0%, var(--color-espresso-raised) 62%, var(--color-espresso) 100%);
   color: var(--color-white);
   padding: 56px var(--races-gutter) var(--space-7);
   overflow: hidden;
@@ -49,43 +50,6 @@
 .races-orbit {
   position: relative;
   z-index: 1;
-}
-
-/* Star layers; the near one is bigger, brighter and drifts more with the pointer. */
-.races-hero__stars {
-  position: absolute;
-  inset: -40px;
-  z-index: 0;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(#000 0%, #000 55%, transparent 85%);
-  mask-image: linear-gradient(#000 0%, #000 55%, transparent 85%);
-  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.races-hero__stars--far {
-  --star: color-mix(in srgb, var(--color-on-dark-muted) 45%, transparent);
-
-  background-image:
-    radial-gradient(1px 1px at 23px 41px, var(--star), transparent),
-    radial-gradient(1px 1px at 97px 12px, var(--star), transparent),
-    radial-gradient(1px 1px at 150px 88px, var(--star), transparent),
-    radial-gradient(1px 1px at 61px 131px, var(--star), transparent),
-    radial-gradient(1px 1px at 177px 160px, var(--star), transparent),
-    radial-gradient(1px 1px at 130px 145px, var(--star), transparent);
-  background-size: 197px 173px;
-  transform: translate(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -6px));
-}
-
-.races-hero__stars--near {
-  --star: color-mix(in srgb, var(--color-on-dark-muted) 70%, transparent);
-
-  background-image:
-    radial-gradient(1.6px 1.6px at 40px 60px, var(--star), transparent),
-    radial-gradient(1.2px 1.2px at 210px 30px, var(--star), transparent),
-    radial-gradient(1.8px 1.8px at 290px 220px, var(--star), transparent),
-    radial-gradient(1.2px 1.2px at 120px 250px, var(--star), transparent);
-  background-size: 337px 293px;
-  transform: translate(calc(var(--px, 0) * -24px), calc(var(--py, 0) * -16px));
 }
 
 .races-hero__inner {
@@ -214,8 +178,8 @@
   --floor: min(1180px, 100vw);
 
   position: relative;
-  height: calc(var(--floor) * 0.32);
-  margin-top: var(--space-8);
+  height: calc(var(--floor) * 0.37);
+  margin-top: calc(var(--space-8) + var(--space-5));
   perspective: 900px;
   perspective-origin: 50% 0%;
 }
@@ -223,7 +187,7 @@
 .races-orbit__scene {
   position: absolute;
   left: 50%;
-  top: 78%;
+  top: 85%;
   width: 0;
   height: 0;
   transform-style: preserve-3d;
@@ -234,9 +198,10 @@
 .races-orbit__floor {
   position: absolute;
   left: calc(var(--floor) / -2);
-  top: calc(var(--floor) / -2);
+  top: calc(var(--floor) * -1);
+  /* Twice as deep as it is wide, so the orbit can reach far back. */
+  height: calc(var(--floor) * 2);
   width: var(--floor);
-  height: var(--floor);
   transform: rotateX(var(--tilt));
   transform-style: preserve-3d;
 }
@@ -338,47 +303,58 @@
 
 .races-planet__body {
   position: relative;
-  width: 28px;
-  height: 28px;
+  width: 56px;
+  height: 38px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, var(--color-white) 0%, var(--color-on-dark-muted) 42%, var(--color-border-dark) 100%);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-white) 7%, transparent);
+  background: none;
   cursor: pointer;
   pointer-events: auto;
-  transition: transform 0.2s ease;
+  transition: width 0.2s ease, height 0.2s ease;
 }
 
-/* A bigger, invisible hit area so the far planets are easy to point at. */
+.races-planet__glow {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+
+/* A bigger, invisible hit area so the far marks are easy to point at. */
 .races-planet__body::before {
   content: '';
   position: absolute;
   inset: -10px;
-  border-radius: 50%;
+}
+
+/* The Prolog "P", cut from the logo file and filled with a metal gradient. */
+.races-planet__mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, var(--color-white) 0%, var(--color-on-dark-muted) 55%, var(--color-rider-alt) 100%);
+  -webkit-mask: url('/Prolog_Logo_Print_Black.svg') center / contain no-repeat;
+  mask: url('/Prolog_Logo_Print_Black.svg') center / contain no-repeat;
 }
 
 .races-planet__body:hover,
 .races-planet__body:focus-visible {
-  transform: scale(1.2);
+  width: 66px;
+  height: 45px;
 }
 
+/* Bigger by size, not by scale: scaling inside the 3D scene gets cropped. */
 .races-planet.is-on .races-planet__body {
-  background: radial-gradient(circle at 34% 30%, var(--color-gold-100) 0%, var(--color-gold) 45%, var(--color-gold-400) 100%);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--color-gold) 55%, transparent);
+  width: 70px;
+  height: 48px;
 }
 
-/* The selected planet gets a tilted ring. */
-.races-planet.is-on .races-planet__body::after {
-  content: '';
-  position: absolute;
-  left: -45%;
-  right: -45%;
-  top: 32%;
-  bottom: 32%;
-  border: 2px solid var(--color-gold);
-  border-radius: 50%;
-  transform: rotate(-18deg);
+.races-planet.is-on .races-planet__glow {
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-gold) 70%, transparent));
+}
+
+.races-planet.is-on .races-planet__mark {
+  background: linear-gradient(160deg, var(--color-gold-100) 0%, var(--color-gold) 50%, var(--color-gold-400) 100%);
 }
 
 /* Holds the planet up off the floor. */
@@ -582,8 +558,7 @@
 /* Too narrow for the 3D orbit: the list below does the picking (the phone
    design has no timeline either). */
 @media (max-width: 900px) {
-  .races-orbit,
-  .races-hero__stars {
+  .races-orbit {
     display: none;
   }
 
@@ -717,8 +692,7 @@
   .races-row,
   .races-hero__arrows button,
   .races-planet__body,
-  .races-orbit__scene,
-  .races-hero__stars {
+  .races-orbit__scene {
     transform: none;
     transition: none;
   }

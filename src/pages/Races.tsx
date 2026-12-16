@@ -17,25 +17,29 @@ import './Races.css'
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 /* ---------- The season orbit, in 3D ----------
- * A ring lies on a floor tilted away from the viewer (CSS 3D, see
+ * An oval lies on a floor tilted away from the viewer (CSS 3D, see
  * .races-orbit__floor). The season runs along its far half: 1 April on the
- * left, high summer at the back, 1 October on the right. Races stand on the
- * ring as planets, and the browser's
- * perspective makes the far ones smaller.
- * Floor coordinates: the SVG's viewBox is -100…100 each way; planets are
- * placed in % of the floor. */
-const RADIUS = 80 // orbit radius in floor units (of 200)
+ * left, high summer far back towards the horizon, 1 October on the right.
+ * Races stand on it as Prolog "P" marks, and the browser's perspective makes
+ * the far ones smaller.
+ * Floor coordinates: the floor is twice as deep as it is wide; its SVG's
+ * viewBox runs -100…100 across and -200…200 deep. Planets are placed in %
+ * of the floor. */
+const HALF_WIDTH = 80 // the oval's half-width, in floor units
+const REACH = 175 // how far back the oval reaches, in floor units
 
-/** Angle on the ring: π at 1 April (left), π/2 mid-season (far), 0 at 1 October (right). */
+/** Angle on the oval: π at 1 April (left), π/2 mid-season (far), 0 at 1 October (right). */
 const angleOf = (iso: string) => Math.PI * (1 - seasonPosition(iso) / 100)
-const polar = (phi: number, r: number) => ({ x: r * Math.cos(phi), y: -r * Math.sin(phi) })
+/** A point on the oval, scaled by `k` (below 1 is inside it, above 1 outside). */
+const onOval = (phi: number, k = 1) => ({ x: k * HALF_WIDTH * Math.cos(phi), y: -k * REACH * Math.sin(phi) })
+/** Floor units to % of the floor. */
+const toFloor = (p: { x: number; y: number }) => ({ x: 50 + p.x / 2, y: 50 + p.y / 4 })
 
 const MONTHS = ['04', '05', '06', '07', '08', '09'] as const
 /** Month names stand just inside the ring, mid-month, in % of the floor. */
 const MONTH_LABELS = MONTHS.map((m) => {
   const iso = `2027-${m}-15`
-  const p = polar(angleOf(iso), RADIUS - 12)
-  return { iso, x: 50 + p.x / 2, y: 50 + p.y / 2 }
+  return { iso, ...toFloor(onOval(angleOf(iso), 0.72)) }
 })
 
 /** Races a few days apart are split onto the inside and outside of the ring
@@ -43,11 +47,10 @@ const MONTH_LABELS = MONTHS.map((m) => {
 const PLANETS = RACES.map((race, i) => {
   const daysTo = (other?: Race) =>
     other ? Math.abs(Date.parse(other.start) - Date.parse(race.start)) / 86_400_000 : Infinity
-  const shift = daysTo(RACES[i - 1]) <= 3 ? -5 : daysTo(RACES[i + 1]) <= 3 ? 5 : 0
+  const k = daysTo(RACES[i - 1]) <= 3 ? 0.87 : daysTo(RACES[i + 1]) <= 3 ? 1.13 : 1
   const phi = angleOf(race.start)
-  const p = polar(phi, RADIUS + shift)
-  // 0 at the near ends of the arc, 1 at the far back.
-  return { x: 50 + p.x / 2, y: 50 + p.y / 2, far: Math.sin(phi) }
+  // `far` is 0 at the near ends of the arc, 1 at the far back.
+  return { ...toFloor(onOval(phi, k)), far: Math.sin(phi) }
 })
 
 type Card = { i: number; x: number; y: number; below: boolean; align: 'start' | 'center' | 'end' }
@@ -121,9 +124,6 @@ function Races() {
 
       {/* ---------- Featured race + 3D orbit ---------- */}
       <section className="races-hero" ref={heroRef} onPointerMove={tilt} onPointerLeave={untilt}>
-        {/* Two star layers for depth: the far one drifts less than the near one. */}
-        <div className="races-hero__stars races-hero__stars--far" aria-hidden="true" />
-        <div className="races-hero__stars races-hero__stars--near" aria-hidden="true" />
         <div className="races-wrap races-hero__inner">
           <div className="races-hero__head">
             <h1 className="races-hero__title">{t('races.title')}</h1>
@@ -166,16 +166,19 @@ function Races() {
           <div className="races-orbit__scene">
             <div className="races-orbit__floor">
               {/* Painted flat on the floor, so it all foreshortens with it. */}
-              <svg className="races-orbit__paint" viewBox="-100 -100 200 200" aria-hidden="true">
+              <svg className="races-orbit__paint" viewBox="-100 -200 200 400" aria-hidden="true">
                 <defs>
-                  <radialGradient id="races-floor-glow" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse">
+                  <radialGradient id="races-floor-glow">
                     <stop offset="0" className="races-orbit__glow-in" />
                     <stop offset="1" className="races-orbit__glow-out" />
                   </radialGradient>
                 </defs>
                 {/* Soft light pooled on the floor, then the season's line. */}
-                <circle className="races-orbit__glow" r="100" fill="url(#races-floor-glow)" />
-                <path className="races-orbit__season" d={`M ${-RADIUS} 0 A ${RADIUS} ${RADIUS} 0 0 1 ${RADIUS} 0`} />
+                <ellipse className="races-orbit__glow" rx="100" ry="200" fill="url(#races-floor-glow)" />
+                <path
+                  className="races-orbit__season"
+                  d={`M ${-HALF_WIDTH} 0 A ${HALF_WIDTH} ${REACH} 0 0 1 ${HALF_WIDTH} 0`}
+                />
               </svg>
 
               {MONTH_LABELS.map((m) => (
@@ -210,7 +213,12 @@ function Races() {
                           onBlur={() => setCard(null)}
                           aria-pressed={isOn}
                           aria-label={`${r.name}, ${dateLabel(r)}, ${r.place}`}
-                        />
+                        >
+                          {/* Glow and P-shape live on separate layers so the glow isn't cut off. */}
+                          <span className="races-planet__glow" aria-hidden="true">
+                            <span className="races-planet__mark" />
+                          </span>
+                        </button>
                         <span className="races-planet__stem" aria-hidden="true" />
                       </span>
                     </li>
