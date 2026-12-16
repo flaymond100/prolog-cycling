@@ -17,7 +17,12 @@ export interface Race {
   type: string
   facts: string
   note: string
+  /** A photo of the race under public/, shown in its card on the Races page. */
+  image?: string
 }
+
+/** Shown for races without their own photo yet. */
+export const RACE_IMAGE_PLACEHOLDER = 'races/placeholder.svg'
 
 export const RACES: Race[] = [
   {

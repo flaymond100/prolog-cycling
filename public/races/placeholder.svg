@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Race image to come">
+  <!-- Placeholder for races without their own photo. Brand palette: espresso, deep blue, champagne gold, cream. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00284D"/>
+      <stop offset="1" stop-color="#241A12"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="270" fill="url(#sky)"/>
+  <circle cx="338" cy="104" r="38" fill="#E2BB7A"/>
+  <path d="M0 176 L70 132 L128 160 L214 98 L296 150 L362 118 L480 168 V270 H0 Z" fill="#33261B"/>
+  <path d="M0 214 L96 178 L176 200 L268 166 L372 196 L480 176 V270 H0 Z" fill="#5B4E42"/>
+  <path d="M206 270 C226 236 250 214 286 196 C300 189 312 186 322 184 C304 194 288 210 276 228 C266 244 262 258 262 270 Z" fill="#F6F1E7" opacity="0.9"/>
+  <path d="M236 270 C246 248 262 228 286 212" stroke="#241A12" stroke-width="3" stroke-dasharray="10 9" fill="none"/>
+</svg>
