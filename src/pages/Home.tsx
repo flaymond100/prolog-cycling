@@ -77,10 +77,6 @@ function Home() {
               <br />
               <span>{t('home.heroTitleLine2')}</span>
             </h1>
-            <div className="home-hero__text">
-              <p>{t('home.heroText')}</p>
-              <p className="home-hero__hint">{t(spotted.length ? 'home.heroHintPhoto' : 'home.heroHint')}</p>
-            </div>
           </div>
         </div>
 

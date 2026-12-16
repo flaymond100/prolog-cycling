@@ -41,13 +41,12 @@
     radial-gradient(ellipse 80% 45% at 50% 62%, color-mix(in srgb, var(--color-espresso-raised) 90%, transparent) 0%, transparent 100%),
     linear-gradient(180deg, var(--color-espresso) 0%, var(--color-espresso-raised) 62%, var(--color-espresso) 100%);
   color: var(--color-white);
-  padding: 56px var(--races-gutter) var(--space-7);
+  padding: var(--space-7) var(--races-gutter) var(--space-5);
   overflow: hidden;
   scroll-margin-top: var(--header-h);
 }
 
-.races-hero__inner,
-.races-orbit {
+.races-hero__inner {
   position: relative;
   z-index: 1;
 }
@@ -55,7 +54,7 @@
 .races-hero__inner {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: var(--space-5);
 }
 
 .races-hero__head {
@@ -103,8 +102,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-6) 56px;
-  min-height: 330px;
+  gap: var(--space-5) 56px;
 }
 
 .races-feature__date {
@@ -127,13 +125,13 @@
 }
 
 .races-feature__day {
-  font: italic 900 clamp(64px, 12vw, 172px) / 0.82 var(--font-hero);
+  font: italic 900 clamp(56px, 8vw, 116px) / 0.82 var(--font-hero);
   color: var(--color-gold);
   white-space: nowrap;
 }
 
 .races-feature__month {
-  font: 400 clamp(34px, 5vw, 72px) / 1 var(--font-hero);
+  font: 400 clamp(28px, 3.4vw, 48px) / 1 var(--font-hero);
   text-transform: uppercase;
 }
 
@@ -154,28 +152,49 @@
 
 .races-feature__info h2 {
   margin: 0;
-  font: 400 30px/1.15 var(--font-hero);
+  font: 400 26px/1.15 var(--font-hero);
   color: var(--color-white);
 }
 
 .races-feature__facts {
-  font: 500 18px/1.4 var(--font-body);
+  font: 500 17px/1.4 var(--font-body);
 }
 
 .races-feature__note {
-  font: 400 18px/1.5 var(--font-body);
+  font: 400 17px/1.5 var(--font-body);
   color: var(--color-on-dark-muted);
   text-wrap: pretty;
 }
 
 /* ---------- The season road (Three.js) ----------
-   The stage the WebGL scene fills (RaceOrbit3D.tsx); the hover card is
-   positioned on it from the scene's coordinates. */
+   The WebGL scene (RaceOrbit3D.tsx) fills the whole hero behind the text;
+   .races-hero__road is the empty band at the bottom the road is framed in.
+   The hover card is positioned on the hero from the scene's coordinates. */
 .races-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.races-hero__road {
   position: relative;
-  height: clamp(440px, 40vw, 600px);
-  /* Full width: cancel the hero's side padding. */
-  margin: var(--space-4) calc(-1 * var(--races-gutter)) calc(-1 * var(--space-7));
+  /* Sized by width and by window height, so the road is on screen as the page opens. */
+  height: clamp(260px, min(28vw, 42svh), 400px);
+  pointer-events: none;
+}
+
+/* The text sits over the scene; only the buttons catch the pointer, so the
+   races underneath can still be pointed at. It drifts a little against the
+   camera's lean, as the scene's nearest layer. */
+.races-hero__inner {
+  pointer-events: none;
+  transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -6px));
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.races-hero__inner button,
+.races-hero__inner a {
+  pointer-events: auto;
 }
 
 /* Hover card: flat, on top of the 3D scene, growing out of the race's marker. */
@@ -186,7 +205,7 @@
   --oy: 100%;
 
   position: absolute;
-  z-index: 10;
+  z-index: 3;
   width: 260px;
   background: var(--color-surface);
   color: var(--color-ink);
@@ -366,8 +385,13 @@
 /* Too narrow for the 3D orbit: the list below does the picking (the phone
    design has no timeline either). */
 @media (max-width: 900px) {
-  .races-orbit {
+  .races-orbit,
+  .races-hero__road {
     display: none;
+  }
+
+  .races-hero__inner {
+    transform: none;
   }
 
   .races-hero {
@@ -504,5 +528,10 @@
 
   .races-card {
     animation: none;
+  }
+
+  .races-hero__inner {
+    transform: none;
+    transition: none;
   }
 }

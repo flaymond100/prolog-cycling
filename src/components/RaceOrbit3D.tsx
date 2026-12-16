@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import * as THREE from 'three'
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js'
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js'
@@ -8,15 +8,18 @@ import './RaceOrbit3D.css'
 
 /**
  * The race calendar as a WebGL scene (Three.js), loaded only on the Races
- * page on wide screens (see Races.tsx).
+ * page on wide screens (see Races.tsx). It fills the whole hero: the page's
+ * title and featured race float over it as the nearest layer.
  *
- * The 2027 season is a glowing gold road: it starts near the viewer on the
- * left (1 April), rolls back over gentle hills towards the horizon through
- * the summer, and returns on the right (1 October). Each race stands on it as
- * an extruded Prolog "P" (the logo file, public/Prolog_Logo_Print_Black.svg).
- * Fog fades the far end into the distance. The selected race is gold and
- * slowly turns; the camera follows the pointer a little and leans towards
- * the selected race. All motion stops for prefers-reduced-motion.
+ * The 2027 season is a gold road drawn like a stage's elevation profile: it
+ * comes in from the left edge, climbs over uneven hills to a summit far back
+ * in high summer, and comes down again out of the right edge, with a faint
+ * gold curtain hanging under it to the floor. Each race stands on it as an
+ * extruded Prolog "P" (from public/Prolog_Logo_Print_Black.svg). The sky is
+ * drawn here too, with its glow at the scene's horizon, and the fog takes the
+ * same colour, so the floor melts into it.
+ * The selected race is gold and slowly turns; the camera follows the pointer
+ * a little. All motion stops for prefers-reduced-motion.
  *
  * The canvas is decorative for assistive tech: the race list and the
  * previous/next buttons on the page offer the same choices.
@@ -32,49 +35,45 @@ export interface OrbitHover {
 interface Props {
   races: Race[]
   selected: number
+  /** The empty band at the bottom of the hero the road is framed into. */
+  bandRef: RefObject<HTMLElement | null>
   onSelect: (index: number) => void
   onHover: (hover: OrbitHover | null) => void
 }
 
 /* Road shape, in scene units. */
-const HALF_WIDTH = 6.2 // how far left/right the near ends reach
-const REACH = 26 // how far back the road goes
-const NEAR_Z = 3 // depth of the near ends
-const HILLS = 0.6 // height of the rolling hills
+const SPREAD = 13 // half-width of the loop: its ends run off the sides of the frame
+const REACH = 20 // how far back the summit is, from the ends
+const NEAR_Z = -3 // depth of the loop's ends
+const PEAK = 3.6 // height of the summit
+const RUN_OUT = 0.24 // radians the road carries on past each end of the season, off-screen
+
+/** Angle round the loop for road position u (0…1): the season sits in the middle stretch. */
+const angleAt = (u: number) => Math.PI + RUN_OUT - u * (Math.PI + 2 * RUN_OUT)
+/** Road position u for a point in the season (0 = 1 April, 1 = 1 October). */
+const roadAt = (season: number) => (Math.PI * season + RUN_OUT) / (Math.PI + 2 * RUN_OUT)
 
 class SeasonRoad extends THREE.Curve<THREE.Vector3> {
   constructor() {
     super()
   }
 
-  getPoint(t: number, target = new THREE.Vector3()) {
-    const phi = Math.PI * (1 - t)
-    const far = Math.sin(phi)
-    return target.set(
-      HALF_WIDTH * Math.cos(phi),
-      0.08 + HILLS * Math.sin(t * Math.PI * 5) * far * far,
-      NEAR_Z - REACH * far,
-    )
+  getPoint(u: number, target = new THREE.Vector3()) {
+    const phi = angleAt(u)
+    const back = Math.sin(phi) // 1 at the summit, below 0 where the road runs out
+    const up = Math.max(back, 0)
+    // A climb to the summit with uneven hills on the way, like a stage profile.
+    const height =
+      0.15 +
+      PEAK * up * up +
+      0.45 * Math.sin(u * Math.PI * 9) * up +
+      0.24 * Math.sin(u * Math.PI * 17 + 0.8) * (0.4 + 0.6 * up)
+    return target.set(SPREAD * Math.cos(phi), Math.max(0.06, height), NEAR_Z - REACH * back)
   }
 }
 
 const cssColor = (name: string, fallback: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
-
-/** A soft round fade, used to let the floor dissolve before its edges. */
-function radialAlpha(): THREE.Texture {
-  const size = 256
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = size
-  const ctx = canvas.getContext('2d')!
-  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
-  g.addColorStop(0, '#fff')
-  g.addColorStop(0.55, '#888')
-  g.addColorStop(1, '#000')
-  ctx.fillStyle = g
-  ctx.fillRect(0, 0, size, size)
-  return new THREE.CanvasTexture(canvas)
-}
 
 /** Whether this browser can draw WebGL at all. */
 function canUseWebGL() {
@@ -86,7 +85,7 @@ function canUseWebGL() {
   }
 }
 
-function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
+function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
   const hostRef = useRef<HTMLDivElement>(null)
   const [supported] = useState(canUseWebGL)
   // Callbacks and selection reach the render loop through refs, so the scene
@@ -113,7 +112,7 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
 
     let renderer: THREE.WebGLRenderer
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+      renderer = new THREE.WebGLRenderer({ antialias: true })
     } catch {
       return // No WebGL after all: the scene stays empty; the race list still works.
     }
@@ -123,8 +122,12 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
     const goldDeep = new THREE.Color(cssColor('--color-gold-400', '#D3A45C'))
     const silver = new THREE.Color(cssColor('--color-on-dark-muted', '#D9D2C7'))
     const espresso = new THREE.Color(cssColor('--color-espresso', '#241A12'))
-    const floorColor = new THREE.Color(cssColor('--color-espresso-raised', '#33261B')).lerp(espresso, 0.6)
-    const fogColor = espresso.clone().lerp(floorColor, 0.5)
+    const raised = new THREE.Color(cssColor('--color-espresso-raised', '#33261B'))
+    const deepBlue = new THREE.Color(cssColor('--color-deep-blue', '#00284D'))
+    // Darker near the viewer, a warm glow at the horizon: the fog fades
+    // everything into that glow, so the floor melts into the sky.
+    const floorColor = espresso.clone().lerp(raised, 0.35)
+    const horizon = raised.clone().lerp(gold, 0.1).lerp(deepBlue, 0.04)
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -140,15 +143,37 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
     host.appendChild(labels.domElement)
 
     const scene = new THREE.Scene()
-    scene.fog = new THREE.Fog(fogColor, 20, 62)
+    scene.fog = new THREE.Fog(horizon, 20, 58)
+
+    // ---- Sky: a vertical gradient, redrawn on resize so its glow sits on the horizon.
+    const skyCanvas = document.createElement('canvas')
+    skyCanvas.width = 4
+    skyCanvas.height = 512
+    const sky = new THREE.CanvasTexture(skyCanvas)
+    sky.colorSpace = THREE.SRGBColorSpace
+    scene.background = sky
+    const css = (c: THREE.Color) => `#${c.getHexString(THREE.SRGBColorSpace)}`
+    function paintSky(horizonAt: number) {
+      const ctx = skyCanvas.getContext('2d')!
+      const h = THREE.MathUtils.clamp(horizonAt, 0.05, 0.98)
+      const g = ctx.createLinearGradient(0, 0, 0, skyCanvas.height)
+      g.addColorStop(0, css(espresso.clone().lerp(new THREE.Color(0x000000), 0.3)))
+      g.addColorStop(h * 0.55, css(espresso))
+      g.addColorStop(h, css(horizon.clone().lerp(gold, 0.04)))
+      g.addColorStop(Math.min(1, h + 0.04), css(horizon))
+      g.addColorStop(1, css(floorColor))
+      ctx.fillStyle = g
+      ctx.fillRect(0, 0, skyCanvas.width, skyCanvas.height)
+      sky.needsUpdate = true
+    }
 
     const pmrem = new THREE.PMREMGenerator(renderer)
     const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
     scene.environment = envTexture
 
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200)
-    const cameraBase = new THREE.Vector3(0, 7.5, 14)
-    const lookBase = new THREE.Vector3(0, 0, -9)
+    const cameraBase = new THREE.Vector3(0, 7.5, 15)
+    const lookBase = new THREE.Vector3(0, 2.4, -9)
     const look = lookBase.clone()
     camera.position.copy(cameraBase)
 
@@ -159,34 +184,27 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
     sun.target.position.set(0, 0, -8)
     sun.castShadow = true
     sun.shadow.mapSize.set(2048, 2048)
-    Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 20, bottom: -20, near: 1, far: 60 })
+    Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 22, bottom: -22, near: 1, far: 60 })
     sun.shadow.bias = -0.0004
     scene.add(sun, sun.target)
-    const horizonGlow = new THREE.PointLight(gold, 40, 30, 1.6)
-    horizonGlow.position.set(0, 2.5, -20)
-    scene.add(horizonGlow)
+    const summitGlow = new THREE.PointLight(gold, 40, 30, 1.6)
+    summitGlow.position.set(0, 4, -19)
+    scene.add(summitGlow)
 
-    // ---- Floor: fades out before its edges so it melts into the page.
-    const floorTexture = radialAlpha()
+    // ---- Floor: fog melts it into the sky at the horizon.
     const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(90, 90),
-      new THREE.MeshStandardMaterial({
-        color: floorColor,
-        roughness: 0.95,
-        metalness: 0,
-        transparent: true,
-        alphaMap: floorTexture,
-      }),
+      new THREE.PlaneGeometry(260, 260),
+      new THREE.MeshStandardMaterial({ color: floorColor, roughness: 0.95, metalness: 0 }),
     )
     floor.rotation.x = -Math.PI / 2
-    floor.position.set(0, 0, -10)
+    floor.position.set(0, 0, -20)
     floor.receiveShadow = true
     scene.add(floor)
 
-    // ---- The road: a gold tube, plus a wider soft halo around it.
+    // ---- The road: a gold tube with a soft halo, and a curtain hanging under it.
     const road = new SeasonRoad()
     const tube = new THREE.Mesh(
-      new THREE.TubeGeometry(road, 600, 0.09, 16),
+      new THREE.TubeGeometry(road, 700, 0.09, 16),
       new THREE.MeshStandardMaterial({
         color: gold,
         emissive: gold,
@@ -197,7 +215,7 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
     )
     tube.castShadow = true
     const halo = new THREE.Mesh(
-      new THREE.TubeGeometry(road, 300, 0.32, 12),
+      new THREE.TubeGeometry(road, 350, 0.3, 12),
       new THREE.MeshBasicMaterial({
         color: gold,
         transparent: true,
@@ -206,20 +224,50 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
         depthWrite: false,
       }),
     )
-    scene.add(tube, halo)
 
-    // ---- Month names, lying just inside the road.
+    // The curtain: a strip from the road down to the floor, gold at the top
+    // and fading to nothing, like the shaded area under a stage profile.
+    const SAMPLES = 500
+    const positions = new Float32Array((SAMPLES + 1) * 6)
+    const colors = new Float32Array((SAMPLES + 1) * 8)
+    const indices: number[] = []
+    const point = new THREE.Vector3()
+    for (let i = 0; i <= SAMPLES; i++) {
+      road.getPoint(i / SAMPLES, point)
+      positions.set([point.x, point.y, point.z, point.x, 0, point.z], i * 6)
+      colors.set([gold.r, gold.g, gold.b, 0.22, gold.r, gold.g, gold.b, 0], i * 8)
+      if (i < SAMPLES) {
+        const a = i * 2
+        indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2)
+      }
+    }
+    const curtainGeometry = new THREE.BufferGeometry()
+    curtainGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    curtainGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 4))
+    curtainGeometry.setIndex(indices)
+    const curtain = new THREE.Mesh(
+      curtainGeometry,
+      new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+      }),
+    )
+    scene.add(curtain, tube, halo)
+
+    // ---- Month names, on the floor just inside the road.
     const monthFormat = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' })
     const fadingLabels: CSS2DObject[] = []
     for (const m of ['04', '05', '06', '07', '08', '09']) {
       const iso = `2027-${m}-15`
-      const p = road.getPoint(seasonPosition(iso) / 100)
+      const p = road.getPoint(roadAt(seasonPosition(iso) / 100))
       const el = document.createElement('span')
       el.className = 'race-orbit-3d__month'
       el.textContent = monthFormat.format(new Date(`${iso}T00:00:00Z`))
       const label = new CSS2DObject(el)
-      // Pull towards the middle of the loop.
-      label.position.set(p.x * 0.78, p.y, NEAR_Z - (NEAR_Z - p.z) * 0.86)
+      label.position.set(p.x * 0.84, 0.05, NEAR_Z - (NEAR_Z - p.z) * 0.88)
       scene.add(label)
       fadingLabels.push(label)
     }
@@ -237,14 +285,7 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
     const stemMaterial = new THREE.MeshStandardMaterial({ color: silver, metalness: 0.6, roughness: 0.4 })
     const hitMaterial = new THREE.MeshBasicMaterial({ visible: false })
 
-    type Marker = {
-      group: THREE.Group
-      mark: THREE.Mesh
-      hit: THREE.Mesh
-      day: CSS2DObject
-      top: THREE.Vector3
-      baseY: number
-    }
+    type Marker = { group: THREE.Group; mark: THREE.Mesh; hit: THREE.Mesh; day: CSS2DObject; top: THREE.Vector3; baseY: number }
     const markers: Marker[] = []
     const markGeometry = { current: null as THREE.BufferGeometry | null }
     const markerLayer = new THREE.Group()
@@ -254,17 +295,16 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
       b ? Math.abs(Date.parse(a.start) - Date.parse(b.start)) / 86_400_000 : Infinity
 
     races.forEach((race, i) => {
-      const t = seasonPosition(race.start) / 100
-      const p = road.getPoint(t)
+      const season = seasonPosition(race.start) / 100
+      const u = roadAt(season)
+      const p = road.getPoint(u)
       // Races close together (a week apart is close once they're far away)
-      // move apart: along the road at the back, where it runs sideways, and
-      // to either side of it near the viewer, where it runs towards them.
+      // move apart along the road, which runs across the view.
       const side = dayCount(race, races[i - 1]) <= 9 ? 1 : dayCount(race, races[i + 1]) <= 9 ? -1 : 0
       if (side) {
-        const far = Math.sin(Math.PI * t)
-        const tangent = road.getTangent(t).setY(0).normalize()
-        const normal = new THREE.Vector3(-tangent.z, 0, tangent.x)
-        p.addScaledVector(tangent, side * 0.9 * far * far).addScaledVector(normal, side * 1.0 * (1 - far * far))
+        const tangent = road.getTangent(u).setY(0).normalize()
+        p.addScaledVector(tangent, side * 0.95)
+        p.y = road.getPoint(THREE.MathUtils.clamp(u + side * 0.012, 0, 1)).y
       }
       const group = new THREE.Group()
       group.position.copy(p)
@@ -313,7 +353,7 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
         geometry.computeVertexNormals()
         markGeometry.current = geometry
         for (const m of markers) m.mark.geometry = geometry
-        applySelection()
+        applySelectionRef.current()
       })
       .catch(() => {})
 
@@ -325,7 +365,6 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
         m.day.element.classList.toggle('is-on', on)
       })
     }
-    applySelectionRef.current = applySelection
     applySelection()
 
     // ---- Pointer: parallax, hover and click
@@ -353,16 +392,30 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
     host.addEventListener('pointerleave', onPointerLeave)
     host.addEventListener('click', onClick)
 
-    // ---- Size
+    // ---- Size. The camera is framed on the band at the bottom of the hero
+    // (where the road sits); the view then extends upwards over the rest of
+    // the hero, so the title and featured race float over the same scene.
+    const horizonPoint = new THREE.Vector3()
     const resize = () => {
-      const { width, height } = host.getBoundingClientRect()
+      const r = host.getBoundingClientRect()
+      const { width, height } = r
       if (!width || !height) return
+      const band = bandRef.current?.getBoundingClientRect()
+      const bandHeight = band ? THREE.MathUtils.clamp(r.bottom - band.top, 200, height) : height
       renderer.setSize(width, height)
       labels.setSize(width, height)
-      camera.aspect = width / height
-      // Keep the whole road in frame on narrower screens.
-      camera.fov = width / height < 2.2 ? 34 : 30
+      camera.aspect = width / bandHeight
+      camera.fov = width / bandHeight < 2.2 ? 34 : 30
+      camera.setViewOffset(width, bandHeight, 0, bandHeight - height, width, height)
       camera.updateProjectionMatrix()
+      // Where the floor meets the sky, as a fraction of the height from the
+      // top, measured from the camera's resting position.
+      const probe = camera.clone()
+      probe.position.copy(cameraBase)
+      probe.lookAt(lookBase)
+      probe.updateMatrixWorld()
+      horizonPoint.set(0, 0, -4000).project(probe)
+      paintSky((1 - horizonPoint.y) / 2)
       wake()
     }
     const resizeObserver = new ResizeObserver(resize)
@@ -374,6 +427,7 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
     let visible = true
     let idleFrames = 0
     const target = new THREE.Vector3()
+    const lookTarget = new THREE.Vector3()
     const projected = new THREE.Vector3()
 
     function tick() {
@@ -384,16 +438,14 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
       // Camera: lean towards the pointer and, a little, towards the selected race.
       const chosen = markers[selectedRef.current]?.group.position
       target.set(
-        cameraBase.x + lean.x * 1.1 + (chosen ? chosen.x * 0.08 : 0),
-        cameraBase.y + lean.y * 0.45,
+        cameraBase.x + lean.x * 1.1 + (chosen ? chosen.x * 0.06 : 0),
+        cameraBase.y + lean.y * 0.4,
         cameraBase.z,
       )
       const ease = reduceMotion ? 1 : 1 - Math.pow(0.02, dt)
       camera.position.lerp(target, ease)
-      look.lerp(
-        new THREE.Vector3(lookBase.x + (chosen ? chosen.x * 0.12 : 0), lookBase.y, lookBase.z),
-        ease,
-      )
+      lookTarget.set(lookBase.x + (chosen ? chosen.x * 0.1 : 0), lookBase.y, lookBase.z)
+      look.lerp(lookTarget, ease)
       camera.lookAt(look)
 
       // Markers face the camera; the selected one turns slowly and bobs.
@@ -464,7 +516,7 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
     }
     applySelectionRef.current = () => {
       applySelection()
-      wake()
+      resize() // the featured race's text may have changed height
     }
 
     const inView = new IntersectionObserver(([entry]) => {
@@ -491,19 +543,28 @@ function RaceOrbit3D({ races, selected, onSelect, onHover }: Props) {
         if (obj instanceof THREE.Mesh) obj.geometry?.dispose()
       })
       markGeometry.current?.dispose()
-      for (const material of [silverMaterial, goldMaterial, stemMaterial, hitMaterial, tube.material, halo.material, floor.material]) {
+      for (const material of [
+        silverMaterial,
+        goldMaterial,
+        stemMaterial,
+        hitMaterial,
+        tube.material,
+        halo.material,
+        curtain.material,
+        floor.material,
+      ]) {
         ;(material as THREE.Material).dispose()
       }
-      floorTexture.dispose()
+      sky.dispose()
       envTexture.dispose()
       pmrem.dispose()
       renderer.dispose()
       renderer.domElement.remove()
       labels.domElement.remove()
     }
-    // Built once per mount: `races` is a constant list, and the callbacks and
-    // selection arrive through refs.
-  }, [races])
+    // Built once per mount: `races` is a constant list, and the callbacks,
+    // selection and band arrive through refs.
+  }, [races, bandRef])
 
   if (!supported) return null
   return <div className="race-orbit-3d" ref={hostRef} aria-hidden="true" />

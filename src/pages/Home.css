@@ -191,18 +191,7 @@
   color: var(--color-gold);
 }
 
-.home-hero__text {
-  flex: 0 1 330px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  font: 400 18px/1.45 var(--font-body);
-}
 
-.home-hero__hint {
-  font: 600 17px/1.4 var(--font-body);
-  color: var(--color-gold);
-}
 
 /* Name strip: the whole squad in one row on wide screens. */
 .home-riders {
@@ -541,14 +530,7 @@ behold-widget {
     font-size: 30px;
   }
 
-  .home-hero__text {
-    flex-basis: 100%;
-    font-size: 17px;
-  }
 
-  .home-hero__hint {
-    display: none;
-  }
 
   .home-riders {
     grid-template-columns: repeat(3, minmax(0, 1fr));

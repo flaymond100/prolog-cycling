@@ -88,8 +88,6 @@
   "home": {
     "heroTitleLine1": "Eleven riders.",
     "heroTitleLine2": "Season one.",
-    "heroText": "A new name in the women's peloton, built differently from day one.",
-    "heroHint": "Pick a name to meet her",
     "heroPhotoAlt": "Nine of our riders at the kick-off in Leipzig",
     "ridersLabel": "All {{count}} riders",
     "photoToCome": "Photo to come",
@@ -152,8 +150,7 @@
     "jerseyText": "Seven brands and one main sponsor are in before the first race. See who they are and where you could fit.",
     "becomePartner": "Become a partner",
     "instagramHeading": "@prologcycling",
-    "followUs": "Follow us",
-    "heroHintPhoto": "Point at a rider or pick her name"
+    "followUs": "Follow us"
   },
   "partners": {
     "hero": {

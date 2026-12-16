@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useLangT } from '../i18n/useLangT'
 import Seo from '../components/Seo'
@@ -37,7 +37,7 @@ function Races() {
   })
   const [card, setCard] = useState<Card | null>(null)
   const heroRef = useRef<HTMLElement>(null)
-  const stageRef = useRef<HTMLDivElement>(null)
+  const bandRef = useRef<HTMLDivElement>(null)
   const race = RACES[index]
   const icsHref = useMemo(() => `data:text/calendar;charset=utf-8,${encodeURIComponent(racesIcs())}`, [])
 
@@ -55,14 +55,28 @@ function Races() {
 
   const wide = useWide()
 
-  /** Opens the flat card above or below a race in the 3D scene. */
+  /** Opens the flat card above or below a race in the 3D scene (which fills the hero). */
   const onHover = useCallback((hover: OrbitHover | null) => {
-    const stage = stageRef.current
-    if (!hover || !stage) return setCard(null)
-    const { width, height } = stage.getBoundingClientRect()
+    const hero = heroRef.current
+    if (!hover || !hero) return setCard(null)
+    const { width, height } = hero.getBoundingClientRect()
     const align = hover.x < 180 ? 'start' : hover.x > width - 180 ? 'end' : 'center'
-    setCard({ i: hover.index, x: hover.x, y: hover.y, below: hover.y < height * 0.45, align })
+    // Below the race when there's room for the card, otherwise above it.
+    setCard({ i: hover.index, x: hover.x, y: hover.y, below: hover.y + 270 < height, align })
   }, [])
+
+  /** The text floats a little against the scene's lean, as its nearest layer. */
+  const drift = (e: PointerEvent<HTMLElement>) => {
+    const hero = heroRef.current
+    if (!hero || e.pointerType !== 'mouse') return
+    const r = hero.getBoundingClientRect()
+    hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
+    hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
+  }
+  const undrift = () => {
+    heroRef.current?.style.setProperty('--px', '0')
+    heroRef.current?.style.setProperty('--py', '0')
+  }
 
   const statusLabel = (r: Race) => {
     const status = raceStatus(r)
@@ -77,8 +91,19 @@ function Races() {
     <div className="page-races">
       <Seo title={t('seo.races.title')} description={t('seo.races.description')} lang={lang} />
 
-      {/* ---------- Featured race + 3D orbit ---------- */}
-      <section className="races-hero" ref={heroRef}>
+      {/* ---------- Featured race + the 3D season road ----------
+          On wide screens the Three.js scene fills the whole hero; the title and
+          featured race float over it, and the road is framed into the empty
+          band at the bottom. */}
+      <section className="races-hero" ref={heroRef} onPointerMove={drift} onPointerLeave={undrift}>
+        {wide && (
+          <div className="races-orbit">
+            <Suspense fallback={null}>
+              <RaceOrbit3D races={RACES} selected={index} bandRef={bandRef} onSelect={go} onHover={onHover} />
+            </Suspense>
+          </div>
+        )}
+
         <div className="races-wrap races-hero__inner">
           <div className="races-hero__head">
             <h1 className="races-hero__title">{t('races.title')}</h1>
@@ -117,31 +142,25 @@ function Races() {
           </div>
         </div>
 
-        <div className="races-orbit" ref={stageRef}>
-          {wide && (
-            <Suspense fallback={null}>
-              <RaceOrbit3D races={RACES} selected={index} onSelect={go} onHover={onHover} />
-            </Suspense>
-          )}
+        <div className="races-hero__road" ref={bandRef} aria-hidden="true" />
 
-          {/* The hover card stays flat on top of the scene so it's always readable. */}
-          {card && shown && (
-            <div
-              className={`races-card races-card--${card.align}${card.below ? ' races-card--below' : ''}`}
-              style={{ left: card.x, top: card.y }}
-              aria-hidden="true"
-            >
-              <img src={asset(shown.image ?? RACE_IMAGE_PLACEHOLDER)} alt="" />
-              <div className="races-card__body">
-                <span className="races-card__date">
-                  {dateLabel(shown)} · {statusLabel(shown)}
-                </span>
-                <span className="races-card__name">{shown.name}</span>
-                <span className="races-card__place">{shown.place}</span>
-              </div>
+        {/* The hover card stays flat on top of the scene so it's always readable. */}
+        {card && shown && (
+          <div
+            className={`races-card races-card--${card.align}${card.below ? ' races-card--below' : ''}`}
+            style={{ left: card.x, top: card.y }}
+            aria-hidden="true"
+          >
+            <img src={asset(shown.image ?? RACE_IMAGE_PLACEHOLDER)} alt="" />
+            <div className="races-card__body">
+              <span className="races-card__date">
+                {dateLabel(shown)} · {statusLabel(shown)}
+              </span>
+              <span className="races-card__name">{shown.name}</span>
+              <span className="races-card__place">{shown.place}</span>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </section>
 
       {/* ---------- Every start ---------- */}

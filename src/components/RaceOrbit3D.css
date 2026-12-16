@@ -3,15 +3,15 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  /* Melt the scene into the page at the sides and the bottom. */
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
-    linear-gradient(to bottom, #000 62%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
-    linear-gradient(to bottom, #000 62%, transparent);
-  mask-composite: intersect;
+}
+
+/* A soft vignette over the whole scene for depth. */
+.race-orbit-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 75% at 50% 55%, transparent 50%, rgba(0, 0, 0, 0.45) 100%);
 }
 
 .race-orbit-3d__canvas,
