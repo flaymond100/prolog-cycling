@@ -19,7 +19,10 @@ import './RaceOrbit3D.css'
  * drawn here too, with its glow at the scene's horizon, and the fog takes the
  * same colour, so the floor melts into it.
  * The selected race is gold and slowly turns; the camera follows the pointer
- * a little. All motion stops for prefers-reduced-motion.
+ * a little. Clicking a race selects it and flies the camera in close to its
+ * P (the page then shows the race's details beside it); clicking empty space
+ * flies back out to the whole season. All motion stops for
+ * prefers-reduced-motion (the camera jumps instead of flying).
  *
  * The canvas is decorative for assistive tech: the race list and the
  * previous/next buttons on the page offer the same choices.
@@ -35,11 +38,24 @@ export interface OrbitHover {
 interface Props {
   races: Race[]
   selected: number
+  /** Close up on the selected race instead of showing the whole season. */
+  focused: boolean
   /** The empty band at the bottom of the hero the road is framed into. */
   bandRef: RefObject<HTMLElement | null>
+  /** A race was clicked. */
   onSelect: (index: number) => void
+  /** Empty space was clicked. */
+  onBackground: () => void
   onHover: (hover: OrbitHover | null) => void
 }
+
+/* Close-up on a race. */
+const FOCUS_DISTANCE = 7.5 // camera distance from the P, per unit of marker scale
+const FOCUS_X = 0.36 // the P sits this far left of centre (in -1…1 screen units), clear of the details panel
+const FLIGHT = 1.4 // seconds the camera takes to fly in or out
+const HORIZONTAL_FOV = 72
+const TAN_HALF_FOV = Math.tan(THREE.MathUtils.degToRad(HORIZONTAL_FOV / 2))
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
 /* Road shape, in scene units. */
 const SPREAD = 13 // half-width of the loop: its ends run off the sides of the frame
@@ -85,25 +101,31 @@ function canUseWebGL() {
   }
 }
 
-function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
+function RaceOrbit3D({ races, selected, focused, bandRef, onSelect, onBackground, onHover }: Props) {
   const hostRef = useRef<HTMLDivElement>(null)
   const [supported] = useState(canUseWebGL)
   // Callbacks and selection reach the render loop through refs, so the scene
   // is built once and never torn down on re-render.
   const selectedRef = useRef(selected)
+  const focusedRef = useRef(focused)
   const onSelectRef = useRef(onSelect)
+  const onBackgroundRef = useRef(onBackground)
   const onHoverRef = useRef(onHover)
-  const applySelectionRef = useRef<() => void>(() => {})
+  const applySelectionRef = useRef<(fly: boolean) => void>(() => {})
 
   useEffect(() => {
     onSelectRef.current = onSelect
+    onBackgroundRef.current = onBackground
     onHoverRef.current = onHover
-  }, [onSelect, onHover])
+  }, [onSelect, onBackground, onHover])
 
   useEffect(() => {
+    // Fly when zooming in or out, or from one race to another while close up.
+    const fly = focusedRef.current !== focused || (focused && selectedRef.current !== selected)
     selectedRef.current = selected
-    applySelectionRef.current()
-  }, [selected])
+    focusedRef.current = focused
+    applySelectionRef.current(fly)
+  }, [selected, focused])
 
   useEffect(() => {
     const hostEl = hostRef.current
@@ -374,7 +396,7 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
         geometry.computeVertexNormals()
         markGeometry.current = geometry
         for (const m of markers) m.mark.geometry = geometry
-        applySelectionRef.current()
+        applySelectionRef.current(false)
       })
       .catch(() => {})
 
@@ -407,40 +429,43 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
     }
     const onClick = () => {
       if (hovered !== null) onSelectRef.current(hovered)
+      else onBackgroundRef.current()
     }
     host.addEventListener('pointermove', onPointerMove)
     host.addEventListener('pointerleave', onPointerLeave)
     host.addEventListener('click', onClick)
 
-    // ---- Size. The camera is framed on the band at the bottom of the hero
-    // (where the road sits); the view then extends upwards over the rest of
-    // the hero, so the title and featured race float over the same scene.
-    const horizonPoint = new THREE.Vector3()
+    // ---- Size. Seeing the whole season, the camera is framed on the band at
+    // the bottom of the hero (where the road sits); the view then extends
+    // upwards over the rest of the hero, so the title and featured race float
+    // over the same scene. Close up on a race, it is centred on the hero
+    // instead; `view` blends between the two (0 = band, 1 = centred).
+    const size = { width: 0, height: 0, band: 0 }
+    let view = 0
+    let projectedView = -1
+    function applyProjection() {
+      const { width, height, band } = size
+      if (!width) return
+      const fullHeight = THREE.MathUtils.lerp(band, height, view)
+      camera.aspect = width / fullHeight
+      // A fixed horizontal view, so the road keeps its width whatever the
+      // band's height; a taller band just gives the climb more room.
+      camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(TAN_HALF_FOV / camera.aspect))
+      camera.setViewOffset(width, fullHeight, 0, fullHeight - height, width, height)
+      camera.updateProjectionMatrix()
+      projectedView = view
+    }
     const resize = () => {
       const r = host.getBoundingClientRect()
       const { width, height } = r
       if (!width || !height) return
       const band = bandRef.current?.getBoundingClientRect()
-      const bandHeight = band ? THREE.MathUtils.clamp(r.bottom - band.top, 200, height) : height
+      size.width = width
+      size.height = height
+      size.band = band ? THREE.MathUtils.clamp(r.bottom - band.top, 200, height) : height
       renderer.setSize(width, height)
       labels.setSize(width, height)
-      camera.aspect = width / bandHeight
-      // A fixed horizontal view, so the road keeps its width whatever the
-      // band's height; a taller band just gives the climb more room.
-      const HORIZONTAL_FOV = 72
-      camera.fov = THREE.MathUtils.radToDeg(
-        2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(HORIZONTAL_FOV / 2)) / camera.aspect),
-      )
-      camera.setViewOffset(width, bandHeight, 0, bandHeight - height, width, height)
-      camera.updateProjectionMatrix()
-      // Where the floor meets the sky, as a fraction of the height from the
-      // top, measured from the camera's resting position.
-      const probe = camera.clone()
-      probe.position.copy(cameraBase)
-      probe.lookAt(lookBase)
-      probe.updateMatrixWorld()
-      horizonPoint.set(0, 0, -4000).project(probe)
-      paintSky((1 - horizonPoint.y) / 2)
+      applyProjection()
       wake()
     }
     const resizeObserver = new ResizeObserver(resize)
@@ -454,24 +479,88 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
     const target = new THREE.Vector3()
     const lookTarget = new THREE.Vector3()
     const projected = new THREE.Vector3()
+    const away = new THREE.Vector3()
+    const side = new THREE.Vector3()
+    const forward = new THREE.Vector3()
+    const horizonPoint = new THREE.Vector3()
+    let skyAt = -1
+
+    // A flight eases the camera from where it was to where it should be.
+    const flight = { start: -1, from: new THREE.Vector3(), fromLook: new THREE.Vector3(), fromView: 0 }
+    function startFlight() {
+      flight.start = performance.now() / 1000
+      flight.from.copy(camera.position)
+      flight.fromLook.copy(look)
+      flight.fromView = view
+      wake()
+    }
+
+    /** Where the camera should be and look right now. */
+    function aim() {
+      const m = markers[selectedRef.current]
+      if (focusedRef.current && m) {
+        // In front of the P, from the side the viewer sees it, a little above
+        // it, and turned so the P sits left of centre.
+        const p = m.group.position
+        const s = m.group.scale.x
+        const markY = p.y + m.baseY * s
+        const d = FOCUS_DISTANCE * s
+        away.set(cameraBase.x - p.x, 0, cameraBase.z - p.z).normalize()
+        side.set(away.z, 0, -away.x) // the camera's right
+        target
+          .copy(p)
+          .addScaledVector(away, d)
+          .addScaledVector(side, lean.x * 0.5 * s)
+          .setY(markY + (1.1 + lean.y * 0.3) * s)
+        lookTarget
+          .copy(p)
+          .addScaledVector(side, FOCUS_X * TAN_HALF_FOV * d)
+          .setY(markY - 0.15 * s)
+        return 1
+      }
+      // The whole season: lean towards the pointer and, a little, towards the selected race.
+      const chosen = m?.group.position
+      target.set(
+        cameraBase.x + lean.x * 1.1 + (chosen ? chosen.x * 0.06 : 0),
+        cameraBase.y + lean.y * 0.4,
+        cameraBase.z,
+      )
+      lookTarget.set(lookBase.x + (chosen ? chosen.x * 0.1 : 0), lookBase.y, lookBase.z)
+      return 0
+    }
 
     function tick() {
       frame = 0
       const dt = Math.min(clock.getDelta(), 0.05)
       const time = clock.elapsedTime
 
-      // Camera: lean towards the pointer and, a little, towards the selected race.
-      const chosen = markers[selectedRef.current]?.group.position
-      target.set(
-        cameraBase.x + lean.x * 1.1 + (chosen ? chosen.x * 0.06 : 0),
-        cameraBase.y + lean.y * 0.4,
-        cameraBase.z,
-      )
-      const ease = reduceMotion ? 1 : 1 - Math.pow(0.02, dt)
-      camera.position.lerp(target, ease)
-      lookTarget.set(lookBase.x + (chosen ? chosen.x * 0.1 : 0), lookBase.y, lookBase.z)
-      look.lerp(lookTarget, ease)
+      // Camera
+      const goalView = aim()
+      const progress = flight.start < 0 || reduceMotion ? 1 : (performance.now() / 1000 - flight.start) / FLIGHT
+      if (progress < 1) {
+        const e = easeInOut(Math.max(0, progress))
+        camera.position.lerpVectors(flight.from, target, e)
+        look.lerpVectors(flight.fromLook, lookTarget, e)
+        view = THREE.MathUtils.lerp(flight.fromView, goalView, e)
+      } else {
+        flight.start = -1
+        const ease = reduceMotion ? 1 : 1 - Math.pow(0.02, dt)
+        camera.position.lerp(target, ease)
+        look.lerp(lookTarget, ease)
+        view = goalView
+      }
+      if (view !== projectedView) applyProjection()
       camera.lookAt(look)
+      camera.updateMatrixWorld()
+
+      // Keep the sky's glow on the horizon (straight ahead, at eye level, far off).
+      camera.getWorldDirection(forward).setY(0).normalize()
+      horizonPoint.copy(camera.position).addScaledVector(forward, 4000).project(camera)
+      const at = (1 - horizonPoint.y) / 2
+      if (Math.abs(at - skyAt) > 0.002) {
+        skyAt = at
+        paintSky(at)
+      }
 
       // Markers face the camera; the selected one turns slowly and bobs.
       markers.forEach((m, i) => {
@@ -538,9 +627,10 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
         frame = requestAnimationFrame(tick)
       }
     }
-    applySelectionRef.current = () => {
+    applySelectionRef.current = (fly) => {
       applySelection()
       resize() // the featured race's text may have changed height
+      if (fly) startFlight()
     }
 
     const inView = new IntersectionObserver(([entry]) => {

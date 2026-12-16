@@ -36,12 +36,30 @@ function Races() {
     return i === -1 ? nextRaceIndex() : i
   })
   const [card, setCard] = useState<Card | null>(null)
+  // Close up on the selected race in the 3D scene, with its details beside it.
+  const [zoomed, setZoomed] = useState(false)
   const heroRef = useRef<HTMLElement>(null)
   const bandRef = useRef<HTMLDivElement>(null)
+  const backRef = useRef<HTMLButtonElement>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
   const race = RACES[index]
   const icsHref = useMemo(() => `data:text/calendar;charset=utf-8,${encodeURIComponent(racesIcs())}`, [])
 
   const go = (i: number) => setIndex((i + RACES.length) % RACES.length)
+
+  /** Clicking a race in the scene selects it and zooms in on it. */
+  const zoomTo = useCallback((i: number) => {
+    setIndex(i)
+    setZoomed(true)
+  }, [])
+  const unzoom = useCallback(() => setZoomed(false), [])
+
+  /** Back to the whole season from the details panel; keyboard focus returns to the hero's arrows. */
+  const backToSeason = useCallback(() => {
+    const hadFocus = heroRef.current?.contains(document.activeElement)
+    setZoomed(false)
+    if (hadFocus) requestAnimationFrame(() => nextRef.current?.focus({ preventScroll: true }))
+  }, [])
 
   // Picking a race from the list below brings the featured panel back into view.
   const pickFromList = (i: number) => {
@@ -54,6 +72,16 @@ function Races() {
   }
 
   const wide = useWide()
+  const showDetail = wide && zoomed
+
+  // The details panel takes focus as it opens; Escape closes it.
+  useEffect(() => {
+    if (!showDetail) return
+    backRef.current?.focus({ preventScroll: true })
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && backToSeason()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [showDetail, backToSeason])
 
   /** Opens the flat card above or below a race in the 3D scene (which fills the hero). */
   const onHover = useCallback((hover: OrbitHover | null) => {
@@ -95,11 +123,24 @@ function Races() {
           On wide screens the Three.js scene fills the whole hero; the title and
           featured race float over it, and the road is framed into the empty
           band at the bottom. */}
-      <section className="races-hero" ref={heroRef} onPointerMove={drift} onPointerLeave={undrift}>
+      <section
+        className={`races-hero${showDetail ? ' is-zoomed' : ''}`}
+        ref={heroRef}
+        onPointerMove={drift}
+        onPointerLeave={undrift}
+      >
         {wide && (
           <div className="races-orbit">
             <Suspense fallback={null}>
-              <RaceOrbit3D races={RACES} selected={index} bandRef={bandRef} onSelect={go} onHover={onHover} />
+              <RaceOrbit3D
+                races={RACES}
+                selected={index}
+                focused={zoomed}
+                bandRef={bandRef}
+                onSelect={zoomTo}
+                onBackground={unzoom}
+                onHover={onHover}
+              />
             </Suspense>
           </div>
         )}
@@ -113,7 +154,7 @@ function Races() {
                   <path d="M15 5 8 12l7 7" />
                 </svg>
               </button>
-              <button type="button" onClick={() => go(index + 1)} aria-label={t('races.next')}>
+              <button type="button" onClick={() => go(index + 1)} aria-label={t('races.next')} ref={nextRef}>
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M9 5l7 7-7 7" />
                 </svg>
@@ -121,7 +162,7 @@ function Races() {
             </div>
           </div>
 
-          <div className="races-feature" aria-live="polite">
+          <div className="races-feature" aria-live={showDetail ? 'off' : 'polite'}>
             {/* Keyed so the date slides in again each time the race changes. */}
             <div className="races-feature__date" key={race.slug}>
               <span className="races-feature__day">{race.day}</span>
@@ -144,8 +185,52 @@ function Races() {
 
         <div className="races-hero__road" ref={bandRef} aria-hidden="true" />
 
+        {/* Close up on a race: its details beside the P. The panel appears as
+            the camera arrives, and again after each flight to another race. */}
+        {showDetail && (
+          <aside className="races-detail" aria-label={race.name}>
+            <div className="races-detail__bar">
+              <button type="button" className="races-detail__back" onClick={backToSeason} ref={backRef}>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M15 5 8 12l7 7" />
+                </svg>
+                {t('races.backToSeason')}
+              </button>
+              <div className="races-detail__arrows">
+                <button type="button" onClick={() => go(index - 1)} aria-label={t('races.previous')}>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M15 5 8 12l7 7" />
+                  </svg>
+                </button>
+                <button type="button" onClick={() => go(index + 1)} aria-label={t('races.next')}>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div className="races-detail__body" key={race.slug} aria-live="polite">
+              <img src={asset(race.image ?? RACE_IMAGE_PLACEHOLDER)} alt="" />
+              <div className="races-detail__date">
+                <span className="races-detail__day">{race.day}</span>
+                <span className="races-detail__month">{race.month}</span>
+              </div>
+              <span className="races-detail__status">{statusLabel(race)}</span>
+              <h2>{race.name}</h2>
+              <p className="races-detail__facts">
+                {race.place}
+                <br />
+                {race.type}
+                <br />
+                {race.facts}
+              </p>
+              <p className="races-detail__note">{race.note}</p>
+            </div>
+          </aside>
+        )}
+
         {/* The hover card stays flat on top of the scene so it's always readable. */}
-        {card && shown && (
+        {card && shown && !showDetail && (
           <div
             className={`races-card races-card--${card.align}${card.below ? ' races-card--below' : ''}`}
             style={{ left: card.x, top: card.y }}
