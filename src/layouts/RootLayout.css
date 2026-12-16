@@ -100,10 +100,13 @@
   color: var(--color-ink);
 }
 
+/* The logo itself, no box around it (the menu and mail icons keep theirs). */
 .brand-box {
   display: flex;
   align-items: center;
-  padding: 6px var(--space-4);
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
 }
 
 .brand-box img {
@@ -375,10 +378,6 @@
 }
 
 @media (max-width: 420px) {
-  .brand-box {
-    padding: 6px var(--space-3);
-  }
-
   .brand-box img {
     height: 30px;
   }

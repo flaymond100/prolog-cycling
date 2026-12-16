@@ -1,64 +1,63 @@
 .partner-band {
+  --partner-cell: 190px;
+  --partner-height: 96px;
+  /* Seconds to slide one copy: about 40px per second at desktop sizes. */
+  --partner-loop: 40s;
+  /* How many copies the track holds; matches COPIES in PartnerBand.tsx. */
+  --partner-copies: 3;
+
   background: var(--color-surface);
-  padding: var(--space-6) clamp(16px, 4vw, 56px);
+  padding: var(--space-6) 0;
 }
 
+/* The window the strip slides through: the full width of the page. */
 .partner-band__frame {
-  max-width: 1240px;
-  margin: 0 auto;
+  border-block: 2px solid var(--color-black);
+  background: var(--color-white);
+  overflow: hidden;
+}
+
+.partner-band__track {
   display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  border: 2px solid var(--color-black);
-  background: var(--color-black);
+  width: max-content;
+  animation: partner-band-scroll var(--partner-loop) linear infinite;
 }
 
-.partner-band__main {
-  flex: 1 1 220px;
+/* Let people stop it to read a logo. */
+.partner-band__frame:hover .partner-band__track {
+  animation-play-state: paused;
+}
+
+@keyframes partner-band-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% / var(--partner-copies)));
+  }
+}
+
+.partner-band__strip {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-3);
-  padding: 18px var(--space-5);
-  box-sizing: border-box;
-  background: var(--color-espresso);
-  color: var(--color-gold);
-  font: 500 14px/1.2 var(--font-body);
-  text-decoration: none;
-}
-
-.partner-band__main:hover {
-  color: var(--color-gold);
-}
-
-.partner-band__main img {
-  display: block;
-  align-self: flex-start;
-  width: auto;
-}
-
-.partner-band__grid {
-  flex: 999 1 300px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
-  background: var(--color-white);
 }
 
-.partner-band__grid li {
+.partner-band__strip > li {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 96px;
+  width: var(--partner-cell);
+  min-height: var(--partner-height);
   padding: var(--space-4) var(--space-3);
   box-sizing: border-box;
+  border-right: 2px solid var(--color-black);
   background: var(--color-white);
-  box-shadow: 0 0 0 1px var(--color-black);
 }
 
-.partner-band__grid img {
+.partner-band__strip > li > img {
   display: block;
   width: auto;
   max-width: 100%;
@@ -67,18 +66,25 @@
 
 @media (max-width: 720px) {
   .partner-band {
-    padding: var(--space-5) var(--space-4);
+    --partner-cell: 140px;
+    --partner-height: 76px;
+    --partner-loop: 32s;
+
+    padding: var(--space-5) 0;
+  }
+}
+
+/* No motion: show one still copy that can be scrolled sideways by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .partner-band__frame {
+    overflow-x: auto;
   }
 
-  .partner-band__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .partner-band__track {
+    animation: none;
   }
 
-  .partner-band__grid li {
-    min-height: 76px;
-  }
-
-  .partner-band__grid li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .partner-band__strip[aria-hidden='true'] {
+    display: none;
   }
 }
