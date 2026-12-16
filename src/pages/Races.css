@@ -179,7 +179,7 @@
 .races-hero__road {
   position: relative;
   /* Sized by width and by window height, so the road is on screen as the page opens. */
-  height: clamp(260px, min(28vw, 42svh), 400px);
+  height: clamp(300px, min(32vw, 46svh), 460px);
   pointer-events: none;
 }
 

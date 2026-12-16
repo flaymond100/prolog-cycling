@@ -45,7 +45,7 @@ interface Props {
 const SPREAD = 13 // half-width of the loop: its ends run off the sides of the frame
 const REACH = 20 // how far back the summit is, from the ends
 const NEAR_Z = -3 // depth of the loop's ends
-const PEAK = 3.6 // height of the summit
+const PEAK = 4.3 // height of the summit
 const RUN_OUT = 0.24 // radians the road carries on past each end of the season, off-screen
 
 /** Angle round the loop for road position u (0…1): the season sits in the middle stretch. */
@@ -309,23 +309,23 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       const group = new THREE.Group()
       group.position.copy(p)
 
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.9, 8), stemMaterial)
-      stem.position.y = 0.45
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 8), stemMaterial)
+      stem.position.y = 0.55
       stem.castShadow = true
 
       const mark = new THREE.Mesh(undefined, silverMaterial)
-      mark.position.y = 1.25
+      mark.position.y = 1.55
       mark.castShadow = true
 
-      const hit = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.4, 0.8), hitMaterial)
-      hit.position.y = 1.2
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(2, 1.7, 0.9), hitMaterial)
+      hit.position.y = 1.5
       hit.userData.index = i
 
       const el = document.createElement('span')
       el.className = 'race-orbit-3d__day'
       el.textContent = race.day.split('–')[0]
       const day = new CSS2DObject(el)
-      day.position.set(0, 2.05, 0)
+      day.position.set(0, 2.5, 0)
 
       group.add(stem, mark, hit, day)
       markerLayer.add(group)
@@ -348,7 +348,7 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
           curveSegments: 24,
         })
         geometry.center()
-        const scale = 1.15 / 1059 // the logo's viewBox width
+        const scale = 1.45 / 1059 // the logo's viewBox width
         geometry.scale(scale, -scale, scale) // SVG y points down
         geometry.computeVertexNormals()
         markGeometry.current = geometry
@@ -405,7 +405,7 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       renderer.setSize(width, height)
       labels.setSize(width, height)
       camera.aspect = width / bandHeight
-      camera.fov = width / bandHeight < 2.2 ? 34 : 30
+      camera.fov = width / bandHeight < 2.2 ? 30 : 26
       camera.setViewOffset(width, bandHeight, 0, bandHeight - height, width, height)
       camera.updateProjectionMatrix()
       // Where the floor meets the sky, as a fraction of the height from the
@@ -486,7 +486,7 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       if (hovered !== null) {
         const m = markers[hovered]
         m.mark.getWorldPosition(m.top)
-        m.top.y += 0.55
+        m.top.y += 0.7
         projected.copy(m.top).project(camera)
         const r = host.getBoundingClientRect()
         const x = Math.round(((projected.x + 1) / 2) * r.width)
