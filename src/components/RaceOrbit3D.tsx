@@ -45,7 +45,7 @@ interface Props {
 const SPREAD = 13 // half-width of the loop: its ends run off the sides of the frame
 const REACH = 20 // how far back the summit is, from the ends
 const NEAR_Z = -3 // depth of the loop's ends
-const PEAK = 4.3 // height of the summit
+const PEAK = 5.4 // height of the summit
 const RUN_OUT = 0.24 // radians the road carries on past each end of the season, off-screen
 
 /** Angle round the loop for road position u (0…1): the season sits in the middle stretch. */
@@ -66,8 +66,8 @@ class SeasonRoad extends THREE.Curve<THREE.Vector3> {
     const height =
       0.15 +
       PEAK * up * up +
-      0.45 * Math.sin(u * Math.PI * 9) * up +
-      0.24 * Math.sin(u * Math.PI * 17 + 0.8) * (0.4 + 0.6 * up)
+      0.85 * Math.sin(u * Math.PI * 9) * up +
+      0.42 * Math.sin(u * Math.PI * 17 + 0.8) * (0.4 + 0.6 * up)
     return target.set(SPREAD * Math.cos(phi), Math.max(0.06, height), NEAR_Z - REACH * back)
   }
 }
@@ -257,12 +257,49 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
     )
     scene.add(curtain, tube, halo)
 
+    // ---- Stretched timeline. Six of the races fall in August and September,
+    // so on a plain calendar the marks crowd one side. Instead each race is
+    // pulled most of the way towards an even spacing along the road (measured
+    // by length), and the dates in between follow piecewise, so busy weeks
+    // get more road and quiet months less. Months stay in order and every
+    // race stays inside its month, because the month names use the same
+    // stretch.
+    const EVEN = 0.8 // 0 = true calendar spacing, 1 = perfectly even
+    const roadLength = road.getLength()
+    const lengths = road.getLengths(1000)
+    const alongRoad = (t: number) => {
+      const i = t * 1000
+      const lo = Math.floor(i)
+      const hi = Math.min(1000, lo + 1)
+      return (lengths[lo] + (lengths[hi] - lengths[lo]) * (i - lo)) / roadLength
+    }
+    const roadStart = alongRoad(roadAt(0))
+    const roadEnd = alongRoad(roadAt(1))
+    const firstSpot = alongRoad(roadAt(0.06))
+    const lastSpot = alongRoad(roadAt(0.89))
+    const keys: [number, number][] = [[0, roadStart]]
+    races.forEach((race, i) => {
+      const season = seasonPosition(race.start) / 100
+      const even = firstSpot + ((lastSpot - firstSpot) * i) / Math.max(1, races.length - 1)
+      keys.push([season, THREE.MathUtils.lerp(alongRoad(roadAt(season)), even, EVEN)])
+    })
+    keys.push([1, roadEnd])
+    /** Season fraction (0 = 1 April, 1 = 1 October) → position along the road (by length, 0…1). */
+    const stretched = (season: number) => {
+      for (let k = 1; k < keys.length; k++) {
+        const [t1, a1] = keys[k]
+        const [t0, a0] = keys[k - 1]
+        if (season <= t1) return a0 + ((a1 - a0) * (season - t0)) / Math.max(1e-6, t1 - t0)
+      }
+      return roadEnd
+    }
+
     // ---- Month names, on the floor just inside the road.
     const monthFormat = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' })
     const fadingLabels: CSS2DObject[] = []
     for (const m of ['04', '05', '06', '07', '08', '09']) {
       const iso = `2027-${m}-15`
-      const p = road.getPoint(roadAt(seasonPosition(iso) / 100))
+      const p = road.getPointAt(stretched(seasonPosition(iso) / 100))
       const el = document.createElement('span')
       el.className = 'race-orbit-3d__month'
       el.textContent = monthFormat.format(new Date(`${iso}T00:00:00Z`))
@@ -291,43 +328,33 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
     const markerLayer = new THREE.Group()
     scene.add(markerLayer)
 
-    const dayCount = (a: Race, b?: Race) =>
-      b ? Math.abs(Date.parse(a.start) - Date.parse(b.start)) / 86_400_000 : Infinity
-
     races.forEach((race, i) => {
-      const season = seasonPosition(race.start) / 100
-      const u = roadAt(season)
-      const p = road.getPoint(u)
-      // Races close together (a week apart is close once they're far away)
-      // move apart along the road, which runs across the view.
-      const side = dayCount(race, races[i - 1]) <= 9 ? 1 : dayCount(race, races[i + 1]) <= 9 ? -1 : 0
-      if (side) {
-        const tangent = road.getTangent(u).setY(0).normalize()
-        p.addScaledVector(tangent, side * 0.95)
-        p.y = road.getPoint(THREE.MathUtils.clamp(u + side * 0.012, 0, 1)).y
-      }
+      const p = road.getPointAt(stretched(seasonPosition(race.start) / 100))
       const group = new THREE.Group()
       group.position.copy(p)
 
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 8), stemMaterial)
-      stem.position.y = 0.55
+      const stemHeight = 2
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, stemHeight, 8), stemMaterial)
+      stem.position.y = stemHeight / 2
       stem.castShadow = true
 
       const mark = new THREE.Mesh(undefined, silverMaterial)
-      mark.position.y = 1.55
+      mark.position.y = stemHeight + 1.5
       mark.castShadow = true
 
-      const hit = new THREE.Mesh(new THREE.BoxGeometry(2, 1.7, 0.9), hitMaterial)
-      hit.position.y = 1.5
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(4, 3, 1.4), hitMaterial)
+      hit.position.y = mark.position.y
       hit.userData.index = i
 
       const el = document.createElement('span')
       el.className = 'race-orbit-3d__day'
       el.textContent = race.day.split('–')[0]
       const day = new CSS2DObject(el)
-      day.position.set(0, 2.5, 0)
+      day.position.set(0, mark.position.y + 1.7, 0)
 
       group.add(stem, mark, hit, day)
+      // Near marks would grow huge in perspective; scale them towards an even size.
+      group.scale.setScalar(THREE.MathUtils.clamp(Math.sqrt(p.distanceTo(cameraBase) / 28), 0.62, 1.05))
       markerLayer.add(group)
       markers.push({ group, mark, hit, day, top: new THREE.Vector3(), baseY: mark.position.y })
     })
@@ -348,7 +375,7 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
           curveSegments: 24,
         })
         geometry.center()
-        const scale = 1.45 / 1059 // the logo's viewBox width
+        const scale = 3.6 / 1059 // the logo's viewBox width
         geometry.scale(scale, -scale, scale) // SVG y points down
         geometry.computeVertexNormals()
         markGeometry.current = geometry
@@ -405,7 +432,12 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       renderer.setSize(width, height)
       labels.setSize(width, height)
       camera.aspect = width / bandHeight
-      camera.fov = width / bandHeight < 2.2 ? 30 : 26
+      // A fixed horizontal view, so the road keeps its width whatever the
+      // band's height; a taller band just gives the climb more room.
+      const HORIZONTAL_FOV = 72
+      camera.fov = THREE.MathUtils.radToDeg(
+        2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(HORIZONTAL_FOV / 2)) / camera.aspect),
+      )
       camera.setViewOffset(width, bandHeight, 0, bandHeight - height, width, height)
       camera.updateProjectionMatrix()
       // Where the floor meets the sky, as a fraction of the height from the
@@ -486,7 +518,7 @@ function RaceOrbit3D({ races, selected, bandRef, onSelect, onHover }: Props) {
       if (hovered !== null) {
         const m = markers[hovered]
         m.mark.getWorldPosition(m.top)
-        m.top.y += 0.7
+        m.top.y += 1.5
         projected.copy(m.top).project(camera)
         const r = host.getBoundingClientRect()
         const x = Math.round(((projected.x + 1) / 2) * r.width)
