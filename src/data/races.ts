@@ -32,6 +32,17 @@ export const RACE_IMAGE_PLACEHOLDER = 'races/placeholder.svg'
 
 export const raceImage = (race: Race) => RACE_IMAGES[race.slug] ?? RACE_IMAGE_PLACEHOLDER
 
+/**
+ * Race organisers' own logos under public/races/logos/, by slug, shown on a
+ * small dark plate over the race photo. Use only the organiser's official
+ * file (from its website or press kit).
+ */
+export const RACE_LOGOS: Record<string, string> = {
+  'rad-am-ring': 'races/logos/rad-am-ring.svg',
+  'road-classics-vysocina': 'races/logos/road-classics.svg',
+  'road-classics-jested': 'races/logos/road-classics.svg',
+}
+
 export const BUILT_IN_RACES: Race[] = [
   {
     slug: 'bundesliga-ittersdorf',

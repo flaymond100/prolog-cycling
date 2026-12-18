@@ -4,7 +4,7 @@ import { useLangT } from '../i18n/useLangT'
 import Seo from '../components/Seo'
 import PartnerBand from '../components/PartnerBand'
 import type { OrbitHover } from '../components/RaceOrbit3D'
-import { nextRaceIndex, raceImage, raceStatus, racesIcs, type Race } from '../data/races'
+import { RACE_LOGOS, nextRaceIndex, raceImage, raceStatus, racesIcs, type Race } from '../data/races'
 import { useRaces } from '../hooks/useRaces'
 import './Races.css'
 
@@ -27,6 +27,17 @@ function useWide() {
 }
 
 type Card = { i: number; x: number; y: number; below: boolean; align: 'start' | 'center' | 'end' }
+
+/** The race photo, with the organiser's logo on a small plate when there is one. */
+function RacePhoto({ race }: { race: Race }) {
+  const logo = RACE_LOGOS[race.slug]
+  return (
+    <div className="races-photo">
+      <img src={asset(raceImage(race))} alt="" />
+      {logo && <img className="races-photo__logo" src={asset(logo)} alt={`${race.name} logo`} />}
+    </div>
+  )
+}
 
 /** Keyed by the calendar's version: a newly loaded live calendar starts the page afresh. */
 function Races() {
@@ -221,7 +232,7 @@ function RacesView({ races }: { races: Race[] }) {
               </div>
             </div>
             <div className="races-detail__body" key={race.slug} aria-live="polite">
-              <img src={asset(raceImage(race))} alt="" />
+              <RacePhoto race={race} />
               <div className="races-detail__date">
                 <span className="races-detail__day">{race.day}</span>
                 <span className="races-detail__month">{race.month}</span>
@@ -251,7 +262,7 @@ function RacesView({ races }: { races: Race[] }) {
             style={{ left: card.x, top: card.y }}
             aria-hidden="true"
           >
-            <img src={asset(raceImage(shown))} alt="" />
+            <RacePhoto race={shown} />
             <div className="races-card__body">
               <span className="races-card__date">
                 {dateLabel(shown)} · {statusLabel(shown)}
