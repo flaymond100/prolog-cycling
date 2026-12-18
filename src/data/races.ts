@@ -1,7 +1,9 @@
 /**
- * The 2027 race calendar: the one list to update. Home, the Races page and
- * the "Add to my calendar" file all read from it. Keep it in date order.
- * Unknown details stay as "[Placeholder]".
+ * The race calendar. The live list comes from the team dashboard
+ * (app.prolog-cycling.com → Calendar → an event's Website panel), read by
+ * `src/data/live-races.ts` when a visitor opens the site. BUILT_IN_RACES below
+ * is only the fallback for when the dashboard cannot be reached: keep it
+ * roughly in step, in date order.
  */
 export interface Race {
   slug: string
@@ -17,14 +19,20 @@ export interface Race {
   type: string
   facts: string
   note: string
-  /** A photo of the race under public/, shown in its card on the Races page. */
-  image?: string
 }
+
+/**
+ * Race photos under public/, by slug (the race's "web address" in the
+ * dashboard). Races without one show the placeholder.
+ */
+export const RACE_IMAGES: Record<string, string> = {}
 
 /** Shown for races without their own photo yet. */
 export const RACE_IMAGE_PLACEHOLDER = 'races/placeholder.svg'
 
-export const RACES: Race[] = [
+export const raceImage = (race: Race) => RACE_IMAGES[race.slug] ?? RACE_IMAGE_PLACEHOLDER
+
+export const BUILT_IN_RACES: Race[] = [
   {
     slug: 'bundesliga-ittersdorf',
     start: '2027-04-25',
@@ -120,7 +128,7 @@ export const RACES: Race[] = [
     start: '2027-09-19',
     day: '19',
     month: 'September',
-    name: '[Race name]',
+    name: '12. straat1 Jedermann-Radrennen Schwerin',
     place: 'Schwerin, Germany',
     type: 'Road race',
     facts: '90 km',
@@ -145,12 +153,12 @@ export function raceStatus(race: Race, today = TODAY): RaceStatus {
 }
 
 /** Races that haven't finished yet, in date order. */
-export const upcomingRaces = () => RACES.filter((race) => raceStatus(race).kind !== 'finished')
+export const upcomingRaces = (races: Race[]) => races.filter((race) => raceStatus(race).kind !== 'finished')
 
 /** Index of the next race to feature (the last one once the season is over). */
-export function nextRaceIndex(): number {
-  const i = RACES.findIndex((race) => raceStatus(race).kind !== 'finished')
-  return i === -1 ? RACES.length - 1 : i
+export function nextRaceIndex(races: Race[]): number {
+  const i = races.findIndex((race) => raceStatus(race).kind !== 'finished')
+  return i === -1 ? races.length - 1 : i
 }
 
 /** Where a race sits on the April–September timeline, 0–100. */
@@ -161,7 +169,7 @@ export function seasonPosition(iso: string): number {
 }
 
 /** The whole calendar as an .ics file (all-day events). */
-export function racesIcs(): string {
+export function racesIcs(races: Race[]): string {
   const esc = (text: string) => text.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n')
   const date = (iso: string) => iso.replace(/-/g, '')
   const dayAfter = (iso: string) => new Date(utc(iso) + DAY_MS).toISOString().slice(0, 10)
@@ -171,7 +179,7 @@ export function racesIcs(): string {
     'PRODID:-//Prolog Cycling//Race calendar 2027//EN',
     'CALSCALE:GREGORIAN',
     'X-WR-CALNAME:Prolog Audare Cycling Team 2027',
-    ...RACES.flatMap((race) => [
+    ...races.flatMap((race) => [
       'BEGIN:VEVENT',
       `UID:${race.slug}-2027@prolog-cycling.com`,
       'DTSTAMP:20261215T000000Z',
@@ -179,7 +187,7 @@ export function racesIcs(): string {
       `DTEND;VALUE=DATE:${date(dayAfter(race.end ?? race.start))}`,
       `SUMMARY:${esc(`${race.name} (Prolog Audare)`)}`,
       `LOCATION:${esc(race.place)}`,
-      `DESCRIPTION:${esc(`${race.type}. ${race.facts}. ${race.note}`)}`,
+      `DESCRIPTION:${esc([race.type, race.facts, race.note].filter(Boolean).join('. '))}`,
       'URL:https://prolog-cycling.com/races',
       'END:VEVENT',
     ]),

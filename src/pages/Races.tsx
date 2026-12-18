@@ -4,7 +4,8 @@ import { useLangT } from '../i18n/useLangT'
 import Seo from '../components/Seo'
 import PartnerBand from '../components/PartnerBand'
 import type { OrbitHover } from '../components/RaceOrbit3D'
-import { RACES, RACE_IMAGE_PLACEHOLDER, nextRaceIndex, raceStatus, racesIcs, type Race } from '../data/races'
+import { nextRaceIndex, raceImage, raceStatus, racesIcs, type Race } from '../data/races'
+import { useRaces } from '../hooks/useRaces'
 import './Races.css'
 
 // The 3D season road (Three.js) is only downloaded on wide screens.
@@ -27,13 +28,19 @@ function useWide() {
 
 type Card = { i: number; x: number; y: number; below: boolean; align: 'start' | 'center' | 'end' }
 
+/** Keyed by the calendar's version: a newly loaded live calendar starts the page afresh. */
 function Races() {
+  const { races, version } = useRaces()
+  return <RacesView key={version} races={races} />
+}
+
+function RacesView({ races }: { races: Race[] }) {
   const { t, lang } = useLangT()
   const [params] = useSearchParams()
   // ?race=<slug> (from Home's race cards) features that race; otherwise the next one.
   const [index, setIndex] = useState(() => {
-    const i = RACES.findIndex((r) => r.slug === params.get('race'))
-    return i === -1 ? nextRaceIndex() : i
+    const i = races.findIndex((r) => r.slug === params.get('race'))
+    return i === -1 ? nextRaceIndex(races) : i
   })
   const [card, setCard] = useState<Card | null>(null)
   // Close up on the selected race in the 3D scene, with its details beside it.
@@ -42,10 +49,10 @@ function Races() {
   const bandRef = useRef<HTMLDivElement>(null)
   const backRef = useRef<HTMLButtonElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
-  const race = RACES[index]
-  const icsHref = useMemo(() => `data:text/calendar;charset=utf-8,${encodeURIComponent(racesIcs())}`, [])
+  const race = races[index]
+  const icsHref = useMemo(() => `data:text/calendar;charset=utf-8,${encodeURIComponent(racesIcs(races))}`, [races])
 
-  const go = (i: number) => setIndex((i + RACES.length) % RACES.length)
+  const go = (i: number) => setIndex((i + races.length) % races.length)
 
   /** Clicking a race in the scene selects it and zooms in on it. */
   const zoomTo = useCallback((i: number) => {
@@ -113,7 +120,7 @@ function Races() {
   }
 
   const dateLabel = (r: Race) => `${r.day} ${r.month}`
-  const shown = card ? RACES[card.i] : null
+  const shown = card ? races[card.i] : null
 
   return (
     <div className="page-races">
@@ -133,7 +140,7 @@ function Races() {
           <div className="races-orbit">
             <Suspense fallback={null}>
               <RaceOrbit3D
-                races={RACES}
+                races={races}
                 selected={index}
                 focused={zoomed}
                 bandRef={bandRef}
@@ -175,8 +182,12 @@ function Races() {
                 {race.place}
                 <br />
                 {race.type}
-                <br />
-                {race.facts}
+                {race.facts && (
+                  <>
+                    <br />
+                    {race.facts}
+                  </>
+                )}
               </p>
               <p className="races-feature__note">{race.note}</p>
             </div>
@@ -210,7 +221,7 @@ function Races() {
               </div>
             </div>
             <div className="races-detail__body" key={race.slug} aria-live="polite">
-              <img src={asset(race.image ?? RACE_IMAGE_PLACEHOLDER)} alt="" />
+              <img src={asset(raceImage(race))} alt="" />
               <div className="races-detail__date">
                 <span className="races-detail__day">{race.day}</span>
                 <span className="races-detail__month">{race.month}</span>
@@ -221,8 +232,12 @@ function Races() {
                 {race.place}
                 <br />
                 {race.type}
-                <br />
-                {race.facts}
+                {race.facts && (
+                  <>
+                    <br />
+                    {race.facts}
+                  </>
+                )}
               </p>
               <p className="races-detail__note">{race.note}</p>
             </div>
@@ -236,7 +251,7 @@ function Races() {
             style={{ left: card.x, top: card.y }}
             aria-hidden="true"
           >
-            <img src={asset(shown.image ?? RACE_IMAGE_PLACEHOLDER)} alt="" />
+            <img src={asset(raceImage(shown))} alt="" />
             <div className="races-card__body">
               <span className="races-card__date">
                 {dateLabel(shown)} · {statusLabel(shown)}
@@ -261,7 +276,7 @@ function Races() {
             </a>
           </div>
           <ol className="races-list">
-            {RACES.map((r, i) => (
+            {races.map((r, i) => (
               <li key={r.slug}>
                 <button
                   type="button"

@@ -4,11 +4,14 @@ import { BrowserRouter } from 'react-router-dom'
 import './i18n/config'
 import './index.css'
 import App from './App.tsx'
+import RacesProvider from './components/RacesProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <RacesProvider>
+        <App />
+      </RacesProvider>
     </BrowserRouter>
   </StrictMode>,
 )

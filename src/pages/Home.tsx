@@ -8,7 +8,8 @@ import NewsCard from '../components/NewsCard'
 import PartnerBand from '../components/PartnerBand'
 import { NEWS } from '../data/news'
 import { RIDERS, riderName } from '../data/riders'
-import { RACES, upcomingRaces } from '../data/races'
+import { upcomingRaces } from '../data/races'
+import { useRaces } from '../hooks/useRaces'
 import { STAFF } from '../data/staff'
 import { INSTAGRAM_URL, PAGE_READY } from '../data/site'
 import './Home.css'
@@ -26,7 +27,8 @@ function Home() {
   const [activeRider, setActiveRider] = useState<string | null>(null)
   const spotted = RIDERS.filter((rider) => rider.hotspot)
   const latestNews = NEWS.slice(0, 3)
-  const nextRaces = upcomingRaces().slice(0, 4)
+  const { races } = useRaces()
+  const nextRaces = upcomingRaces(races).slice(0, 4)
   const dataPoints = t('home.data', { returnObjects: true }) as { title: string; body: string }[]
   const roadmap = t('home.roadmap', { returnObjects: true }) as { year: string; stage: string; text: string }[]
 
@@ -126,7 +128,7 @@ function Home() {
               <h2 className="home-h2">{t('home.racesHeading')}</h2>
               {PAGE_READY.races && (
                 <Link to={to('/races')} className="btn btn--gold">
-                  {t('home.allRaces', { count: RACES.length })}
+                  {t('home.allRaces', { count: races.length })}
                 </Link>
               )}
             </div>
