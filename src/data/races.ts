@@ -27,8 +27,8 @@ export interface Race {
  */
 export const RACE_IMAGES: Record<string, string> = {}
 
-/** Shown for races without their own photo yet. */
-export const RACE_IMAGE_PLACEHOLDER = 'races/placeholder.svg'
+/** Shown for races without their own photo yet: the riders at the kick-off (also on Home). */
+export const RACE_IMAGE_PLACEHOLDER = 'home/kickoff-group.webp'
 
 export const raceImage = (race: Race) => RACE_IMAGES[race.slug] ?? RACE_IMAGE_PLACEHOLDER
 
