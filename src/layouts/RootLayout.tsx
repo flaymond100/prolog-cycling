@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import i18n, { type SupportedLanguage } from '../i18n/config'
 import { localizedPath } from '../i18n/routing'
 import { CONTACT_EMAIL, INSTAGRAM_URL, PAGE_READY } from '../data/site'
 import { MAIN_SPONSOR } from '../data/partners'
+import { savedConsent } from '../data/analytics'
+import ConsentBanner from '../components/ConsentBanner'
 import './RootLayout.css'
 
 interface RootLayoutProps {
@@ -35,9 +37,12 @@ function MailIcon() {
 function RootLayout({ lang }: RootLayoutProps) {
   const t = i18n.getFixedT(lang)
   const [menuOpen, setMenuOpen] = useState(false)
+  // Shown until the visitor answers; 'settings' when reopened from the footer.
+  const [consentOpen, setConsentOpen] = useState<false | 'first' | 'settings'>(() => (savedConsent() ? false : 'first'))
   const linkClass = ({ isActive }: { isActive: boolean }) => (isActive ? 'active' : '')
   const closeMenu = () => setMenuOpen(false)
   const { pathname, hash } = useLocation()
+  const isFirstRender = useRef(true)
   const to = (path: string) => localizedPath(lang, path)
 
   useEffect(() => {
@@ -66,6 +71,22 @@ function RootLayout({ lang }: RootLayoutProps) {
     if (target) target.scrollIntoView()
     else window.scrollTo(0, 0)
   }, [pathname, hash])
+
+  useEffect(() => {
+    // The 'config' call in data/analytics.ts only fires once, when analytics
+    // load, so it already covers that pageview. Without consent there is no gtag.
+    // Client-side route changes never reload the page, so every navigation
+    // after that needs its own page_view event sent explicitly.
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+    window.gtag?.('event', 'page_view', {
+      page_path: pathname,
+      page_location: window.location.href,
+      page_title: document.title,
+    })
+  }, [pathname])
 
   return (
     <div className="app-shell">
@@ -177,6 +198,9 @@ function RootLayout({ lang }: RootLayoutProps) {
                 <h2>{t('footer.legalHeading')}</h2>
                 {PAGE_READY.imprint && <Link to={to('/imprint')}>{t('footer.imprint')}</Link>}
                 {PAGE_READY.privacy && <Link to={to('/privacy')}>{t('footer.privacy')}</Link>}
+                <button type="button" className="site-footer__button" onClick={() => setConsentOpen('settings')}>
+                  {t('footer.cookieSettings')}
+                </button>
               </div>
             )}
           </div>
@@ -186,6 +210,10 @@ function RootLayout({ lang }: RootLayoutProps) {
           </p>
         </div>
       </footer>
+
+      {consentOpen && (
+        <ConsentBanner lang={lang} takeFocus={consentOpen === 'settings'} onClose={() => setConsentOpen(false)} />
+      )}
     </div>
   )
 }

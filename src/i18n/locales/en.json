@@ -30,8 +30,16 @@
     "legalHeading": "Legal",
     "imprint": "Imprint",
     "privacy": "Privacy",
+    "cookieSettings": "Cookie settings",
     "rights": "All rights reserved.",
     "ourPartners": "Our partners"
+  },
+  "consent": {
+    "title": "Can we count your visit?",
+    "text": "We'd like to use Google Analytics to see which pages people read. It sets cookies and sends data to Google. The site works the same if you decline, and you can change your mind under \"Cookie settings\" at the bottom of every page.",
+    "privacyLink": "Privacy policy",
+    "decline": "Decline",
+    "accept": "Accept"
   },
   "languageSwitcher": {
     "label": "Language"

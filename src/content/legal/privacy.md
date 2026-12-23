@@ -20,9 +20,15 @@ This website is hosted on GitHub Pages, a service of GitHub, Inc., USA. When you
 
 Legal basis: Art. 6 (1) (f) GDPR, our legitimate interest in running a secure website. Data may be transferred to the USA. [Confirm the legal basis for this transfer, e.g. the EU–US Data Privacy Framework.]
 
-## Cookies and analytics
+## Google Tag Manager and Google Analytics
 
-This website sets no cookies and uses no analytics or advertising tools.
+We use Google Tag Manager and Google Analytics 4, services of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google Analytics sets cookies and collects data about how you use the site, such as the pages you view, how long you stay, your device and browser, and your approximate location. Google may transfer this data to the USA.
+
+Legal basis: your consent, Art. 6 (1) (a) GDPR and § 25 (1) TDDDG. You can withdraw your consent at any time with effect for the future.
+
+These tools load only after you choose "Accept" in the banner. If you decline, nothing is loaded from Google for this purpose. If you accept, Google Analytics sets the cookies `_ga` and `_ga_EFB4XWQTCD`, which are kept for up to two years. To change your choice, open "Cookie settings" at the bottom of any page: if you decline there, we delete these cookies.
+
+We save your choice in your browser's local storage (`analytics-consent`), so we don't have to ask on every page. This is strictly necessary to respect your choice (§ 25 (2) TDDDG).
 
 ## Race calendar
 
