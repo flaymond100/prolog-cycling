@@ -5,6 +5,7 @@ import { localizedPath } from '../i18n/routing'
 import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import PartnerBand from '../components/PartnerBand'
+import { TEAM_PHOTO, photoProps } from '../data/photos'
 import { RIDERS, seasonAgeRange } from '../data/riders'
 import { STAFF, STAFF_GROUPS } from '../data/staff'
 import { PAGE_READY } from '../data/site'
@@ -53,10 +54,9 @@ function Team() {
       <section className="team-hero">
         <img
           className="team-hero__photo"
-          src={asset('home/team-group.webp')}
+          {...photoProps(TEAM_PHOTO)}
+          sizes="100vw"
           alt={t('team.heroPhotoAlt')}
-          width={2000}
-          height={833}
           fetchPriority="high"
         />
         <div className="team-hero__fade" aria-hidden="true" />
@@ -104,7 +104,7 @@ function Team() {
                 <>
                   <span className="team-rider__photo">
                     {rider.photo ? (
-                      <img src={asset(rider.photo)} alt="" loading="lazy" />
+                      <img {...photoProps(rider.photo)} sizes="(max-width: 720px) 50vw, 400px" alt="" loading="lazy" />
                     ) : (
                       <span className="team-slot">{t('team.photoToCome')}</span>
                     )}

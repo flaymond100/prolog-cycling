@@ -4,10 +4,9 @@ import { localizedPath } from '../i18n/routing'
 import Seo from '../components/Seo'
 import PartnerBand from '../components/PartnerBand'
 import NotFound from './NotFound'
+import { TEAM_PHOTO, photoProps } from '../data/photos'
 import { RIDERS, findRider, riderName } from '../data/riders'
 import './Rider.css'
-
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 const STORY_QUESTIONS = ['bike', 'week', 'goals'] as const
 
@@ -61,7 +60,12 @@ function Rider() {
           </div>
           <div className="rider-hero__photo">
             {rider.photo ? (
-              <img src={asset(rider.photo)} alt={t('rider.photoAlt', { name })} />
+              <img
+                {...photoProps(rider.photo)}
+                sizes="(max-width: 1100px) 100vw, 560px"
+                alt={t('rider.photoAlt', { name })}
+                fetchPriority="high"
+              />
             ) : (
               <span className="rider-slot">{t('rider.photoToCome')}</span>
             )}
@@ -93,9 +97,24 @@ function Rider() {
               </div>
             ))}
           </div>
-          {/* The whole team, until each rider has a picture of her own here. */}
-          <div className="rider-story__photo">
-            <img src={asset('home/team-group.webp')} alt={t('rider.teamPhotoAlt')} loading="lazy" />
+          {/* Her second picture, or the whole team while she has none. */}
+          <div className={`rider-story__photo${rider.storyPhoto ? ' rider-story__photo--own' : ''}`}>
+            {rider.storyPhoto ? (
+              <img
+                {...photoProps(rider.storyPhoto)}
+                sizes="(max-width: 1100px) 100vw, 640px"
+                alt={t('rider.photoAlt', { name })}
+                loading="lazy"
+              />
+            ) : (
+              <img
+                {...photoProps(TEAM_PHOTO)}
+                // Wider than its box: the photo fills the height and the sides are cropped.
+                sizes="(max-width: 720px) 720px, 1300px"
+                alt={t('rider.teamPhotoAlt')}
+                loading="lazy"
+              />
+            )}
           </div>
         </div>
       </section>

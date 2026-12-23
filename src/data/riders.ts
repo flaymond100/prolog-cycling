@@ -1,3 +1,5 @@
+import { riderPhoto, type Photo } from './photos'
+
 /**
  * The 2027 squad. Shown in surname order (there are no jersey numbers).
  *
@@ -5,9 +7,9 @@
  * other performance numbers on the public site. Only the birth year is
  * stored, not the full date of birth: this repo is public.
  *
- * Photos: the cut-outs in public/riders/ (01–09.webp) and the spots in the
- * kick-off group photo are not matched to names yet. Set `photo` (and
- * `hotspot`) on a rider only once the team has confirmed which picture is her.
+ * Photos: who is who comes from the team's own list, never from the pictures.
+ * Riders without `photo` show a branded placeholder. Set `hotspot` (her spot in
+ * the kick-off group photo) only once the team has confirmed it.
  */
 export interface Rider {
   /** URL part: /team/<slug>. Lower case, German umlauts spelled out (ö → oe). */
@@ -23,8 +25,10 @@ export interface Rider {
   /** One line in her own words, shown big on her profile. */
   quote: string
   story: { bike: string; week: string; goals: string }
-  /** Cut-out portrait under public/. */
-  photo?: string
+  /** Her portrait: rider cards and the top of her profile. */
+  photo?: Photo
+  /** A second picture, beside the story on her profile. */
+  storyPhoto?: Photo
   /**
    * Where she stands in the kick-off group photo (public/home/kickoff-group.webp),
    * as percentages of the photo: `area` is the hover target, `label` the centre
@@ -47,18 +51,21 @@ const TO_COME = {
   },
 }
 
+/** Both of her pictures, saved as <slug> and <slug>-2 under public/riders/. */
+const photos = (slug: string) => ({ photo: riderPhoto(slug), storyPhoto: riderPhoto(`${slug}-2`) })
+
 const SQUAD: Rider[] = [
   { slug: 'hanna-alpmann', first: 'Hanna', surname: 'Alpmann', born: 2000, ...TO_COME },
-  { slug: 'greta-roehrs', first: 'Greta', surname: 'Röhrs', born: 2001, ...TO_COME },
-  { slug: 'hanna-baehr', first: 'Hanna', surname: 'Bähr', born: 2000, ...TO_COME },
-  { slug: 'anni-koegel', first: 'Anni', surname: 'Kögel', born: 2000, ...TO_COME },
-  { slug: 'jasmin-brosius', first: 'Jasmin', surname: 'Brosius', born: 1998, ...TO_COME },
-  { slug: 'fiona-klinner', first: 'Fiona', surname: 'Klinner', born: 2004, ...TO_COME },
+  { slug: 'greta-roehrs', first: 'Greta', surname: 'Röhrs', born: 2001, ...TO_COME, ...photos('greta-roehrs') },
+  { slug: 'hanna-baehr', first: 'Hanna', surname: 'Bähr', born: 2000, ...TO_COME, ...photos('hanna-baehr') },
+  { slug: 'anni-koegel', first: 'Anni', surname: 'Kögel', born: 2000, ...TO_COME, ...photos('anni-koegel') },
+  { slug: 'jasmin-brosius', first: 'Jasmin', surname: 'Brosius', born: 1998, ...TO_COME, ...photos('jasmin-brosius') },
+  { slug: 'fiona-klinner', first: 'Fiona', surname: 'Klinner', born: 2004, ...TO_COME, ...photos('fiona-klinner') },
   { slug: 'marie-sophie-knopf', first: 'Marie Sophie', surname: 'Knopf', born: 1998, ...TO_COME },
-  { slug: 'estelle-beuve', first: 'Estelle', surname: 'Beuve', born: 1997, ...TO_COME },
-  { slug: 'nora-boehning', first: 'Nora', surname: 'Böhning', born: 1990, ...TO_COME },
-  { slug: 'kim-mattitza', first: 'Kim', surname: 'Mattitza', born: 2006, ...TO_COME },
-  { slug: 'hannah-luisa-liepert', first: 'Hannah Luisa', surname: 'Liepert', born: 2003, ...TO_COME },
+  { slug: 'estelle-beuve', first: 'Estelle', surname: 'Beuve', born: 1997, ...TO_COME, ...photos('estelle-beuve') },
+  { slug: 'nora-boehning', first: 'Nora', surname: 'Böhning', born: 1990, ...TO_COME, ...photos('nora-boehning') },
+  { slug: 'kim-mattitza', first: 'Kim', surname: 'Mattitza', born: 2006, ...TO_COME, ...photos('kim-mattitza') },
+  { slug: 'hannah-luisa-liepert', first: 'Hannah Luisa', surname: 'Liepert', born: 2003, ...TO_COME, ...photos('hannah-luisa-liepert') },
 ]
 
 export const RIDERS: Rider[] = [...SQUAD].sort(

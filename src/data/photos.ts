@@ -1,0 +1,54 @@
+/**
+ * Photos kept at full quality in several widths. Spread `photoProps()` on an
+ * <img> and say how wide it is shown with `sizes`: the browser then never gets
+ * fewer pixels than it needs, and phones don't download the largest file.
+ */
+export interface Photo {
+  /** Path under public/ of the middle-sized version, also the fallback. */
+  src: string
+  width: number
+  height: number
+  /** Widths of the other versions: "<name>-<width>.webp". */
+  otherWidths: number[]
+}
+
+/*
+ * The two kick-off group photos, cropped from the photographer's retouched
+ * files (DSC08720: the riders, DSC08729: riders and staff). The largest file of
+ * each keeps every pixel of the retouched file inside the crop.
+ */
+export const KICKOFF_PHOTO: Photo = {
+  src: 'home/kickoff-group.webp',
+  width: 2080,
+  height: 1202,
+  otherWidths: [1280, 3200, 4537],
+}
+
+export const TEAM_PHOTO: Photo = {
+  src: 'home/team-group.webp',
+  width: 2080,
+  height: 866,
+  otherWidths: [1280, 3200, 4230],
+}
+
+/**
+ * A rider's portraits: 4:5 crops of the photographer's retouched files, saved
+ * as public/riders/<name>.webp (1280px), <name>-640.webp and <name>-1920.webp.
+ */
+export const riderPhoto = (name: string): Photo => ({
+  src: `riders/${name}.webp`,
+  width: 1280,
+  height: 1600,
+  otherWidths: [640, 1920],
+})
+
+export function photoProps(photo: Photo) {
+  const src = `${import.meta.env.BASE_URL}${photo.src}`
+  const versions = photo.otherWidths.map((w) => `${src.replace('.webp', `-${w}.webp`)} ${w}w`)
+  return {
+    src,
+    srcSet: [`${src} ${photo.width}w`, ...versions].join(', '),
+    width: photo.width,
+    height: photo.height,
+  }
+}

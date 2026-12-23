@@ -23,14 +23,9 @@ export interface Race {
 
 /**
  * Race photos under public/, by slug (the race's "web address" in the
- * dashboard). Races without one show the placeholder.
+ * dashboard). Races without one show the kick-off group photo.
  */
 export const RACE_IMAGES: Record<string, string> = {}
-
-/** Shown for races without their own photo yet: the riders at the kick-off (also on Home). */
-export const RACE_IMAGE_PLACEHOLDER = 'home/kickoff-group.webp'
-
-export const raceImage = (race: Race) => RACE_IMAGES[race.slug] ?? RACE_IMAGE_PLACEHOLDER
 
 /**
  * Race organisers' own logos under public/races/logos/, by slug, shown on a

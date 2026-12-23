@@ -7,6 +7,7 @@ import Reveal from '../components/Reveal'
 import NewsCard from '../components/NewsCard'
 import PartnerBand from '../components/PartnerBand'
 import { NEWS } from '../data/news'
+import { KICKOFF_PHOTO, photoProps } from '../data/photos'
 import { RIDERS, riderName } from '../data/riders'
 import { upcomingRaces } from '../data/races'
 import { useRaces } from '../hooks/useRaces'
@@ -40,10 +41,10 @@ function Home() {
       <section className="home-hero">
         <div className="home-hero__photo">
           <img
-            src={asset('home/kickoff-group.webp')}
+            {...photoProps(KICKOFF_PHOTO)}
+            // At least 460px: phones crop the sides to a fixed height.
+            sizes="max(100vw, 460px)"
             alt={t('home.heroPhotoAlt')}
-            width={2080}
-            height={1203}
             fetchPriority="high"
           />
           <div className="home-hero__fade" aria-hidden="true" />
@@ -89,7 +90,7 @@ function Home() {
               <>
                 <span className="home-rider__photo" aria-hidden="true">
                   {rider.photo ? (
-                    <img src={asset(rider.photo)} alt="" loading="lazy" />
+                    <img {...photoProps(rider.photo)} sizes="34vw" alt="" loading="lazy" />
                   ) : (
                     <span className="home-slot">{t('home.photoToCome')}</span>
                   )}

@@ -75,7 +75,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2000 / 833;
+  aspect-ratio: 2080 / 866;
   min-height: 300px;
   object-fit: cover;
 }
@@ -384,18 +384,16 @@ a.team-rider:hover {
 /* ---------- Phones ---------- */
 @media (max-width: 720px) {
   .team-hero__photo {
-    height: 210px;
+    /* The whole photo, so nobody at the edges is cut off. */
     min-height: 0;
-    aspect-ratio: auto;
-    object-position: 55% 30%;
   }
 
   .team-hero__fade {
-    background: linear-gradient(180deg, transparent 30%, var(--color-espresso) 72%);
+    background: linear-gradient(180deg, transparent 42%, var(--color-espresso) 66%);
   }
 
   .team-hero__copy {
-    margin-top: -40px;
+    margin-top: -12px;
     padding: 0 var(--space-4) 18px;
   }
 

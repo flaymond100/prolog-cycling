@@ -4,7 +4,8 @@ import { useLangT } from '../i18n/useLangT'
 import Seo from '../components/Seo'
 import PartnerBand from '../components/PartnerBand'
 import type { OrbitHover } from '../components/RaceOrbit3D'
-import { RACE_LOGOS, nextRaceIndex, raceImage, raceStatus, racesIcs, type Race } from '../data/races'
+import { KICKOFF_PHOTO, photoProps } from '../data/photos'
+import { RACE_IMAGES, RACE_LOGOS, nextRaceIndex, raceStatus, racesIcs, type Race } from '../data/races'
 import { useRaces } from '../hooks/useRaces'
 import './Races.css'
 
@@ -31,9 +32,15 @@ type Card = { i: number; x: number; y: number; below: boolean; align: 'start' | 
 /** The race photo, with the organiser's logo on a small plate when there is one. */
 function RacePhoto({ race }: { race: Race }) {
   const logo = RACE_LOGOS[race.slug]
+  // Until a race has its own photo: the riders at the kick-off (also on Home).
+  const image = RACE_IMAGES[race.slug]
   return (
     <div className="races-photo">
-      <img src={asset(raceImage(race))} alt="" />
+      {image ? (
+        <img src={asset(image)} alt="" />
+      ) : (
+        <img {...photoProps(KICKOFF_PHOTO)} sizes="440px" alt="" />
+      )}
       {logo && <img className="races-photo__logo" src={asset(logo)} alt={`${race.name} logo`} />}
     </div>
   )
