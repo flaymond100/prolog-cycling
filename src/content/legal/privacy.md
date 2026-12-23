@@ -30,11 +30,7 @@ Legal basis: your consent, Art. 6 (1) (a) GDPR and § 25 (1) TDDDG. You can with
 
 ## Fonts
 
-Headlines use a font hosted on our own server. Body text uses the Archivo font from Google Fonts, a service of Google Ireland Limited. To show it, your browser connects to Google's servers, which receive your IP address.
-
-Legal basis: Art. 6 (1) (f) GDPR, our legitimate interest in a consistent look across devices.
-
-[Consider hosting Archivo on our own server like the headline font, so no data goes to Google for fonts at all.]
+All fonts on this website are hosted on our own server. No data is sent to font providers such as Google.
 
 ## Instagram feed
 
