@@ -150,7 +150,9 @@
     "jerseyText": "Seven brands and one main sponsor are in before the first race. See who they are and where you could fit.",
     "becomePartner": "Become a partner",
     "instagramHeading": "@prologcycling",
-    "followUs": "Follow us"
+    "followUs": "Follow us",
+    "loadInstagram": "Load Instagram posts",
+    "loadInstagramNote": "This connects your browser to Behold and Instagram, which receive your IP address."
   },
   "partners": {
     "hero": {

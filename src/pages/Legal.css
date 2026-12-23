@@ -28,7 +28,7 @@
   margin: var(--space-7) 0 var(--space-3);
   padding-top: var(--space-4);
   border-top: 2px solid var(--color-black);
-  font: 400 22px/1.25 var(--font-hero);
+  font: 600 22px/1.25 var(--font-hero);
   color: var(--color-ink);
 }
 

@@ -6,6 +6,7 @@ import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import NewsCard from '../components/NewsCard'
 import PartnerBand from '../components/PartnerBand'
+import InstagramFeed from '../components/InstagramFeed'
 import { NEWS } from '../data/news'
 import { KICKOFF_PHOTO, photoProps } from '../data/photos'
 import { RIDERS, riderName } from '../data/riders'
@@ -14,10 +15,6 @@ import { useRaces } from '../hooks/useRaces'
 import { STAFF } from '../data/staff'
 import { INSTAGRAM_URL, PAGE_READY } from '../data/site'
 import './Home.css'
-
-// From behold.so — connect @prologcycling there, create a 6-post feed, and
-// swap this for the feed ID it gives you (Home is the only place it's used).
-const BEHOLD_FEED_ID = 'FsioMwXSYgqlkWABzfyU'
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
@@ -275,7 +272,7 @@ function Home() {
               {t('home.followUs')}
             </a>
           </div>
-          <behold-widget feed-id={BEHOLD_FEED_ID} />
+          <InstagramFeed />
         </div>
       </section>
     </div>

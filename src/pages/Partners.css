@@ -100,7 +100,7 @@
 }
 
 .pp-h2 {
-  font: 400 clamp(28px, 4vw, 44px) / 1.1 var(--font-hero);
+  font: 600 clamp(28px, 4vw, 44px) / 1.1 var(--font-hero);
   text-transform: uppercase;
   color: var(--color-ink);
   margin: 0 0 var(--space-6);
@@ -223,7 +223,7 @@
 }
 
 .pp-hero-title {
-  font: 400 clamp(34px, 6vw, 68px) / 1.05 var(--font-hero);
+  font: 600 clamp(34px, 6vw, 68px) / 1.05 var(--font-hero);
   text-transform: uppercase;
   color: var(--color-white);
   max-width: 900px;
@@ -306,7 +306,7 @@
 
 .counter-value {
   display: block;
-  font: 400 clamp(36px, 4vw, 48px) / 1 var(--font-hero);
+  font: 600 clamp(36px, 4vw, 48px) / 1 var(--font-hero);
   color: var(--color-gold);
   filter: brightness(0.75);
 }
@@ -372,7 +372,7 @@
   border-radius: 0;
   background: none;
   color: var(--color-gold);
-  font: 400 28px var(--font-hero);
+  font: 600 28px var(--font-hero);
   width: auto;
   height: auto;
   margin-bottom: var(--space-3);
@@ -420,7 +420,7 @@
 }
 
 .pp-roadmap-year {
-  font: 400 26px var(--font-hero);
+  font: 600 26px var(--font-hero);
   color: var(--color-ink-muted);
 }
 

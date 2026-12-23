@@ -32,7 +32,7 @@
 
 .home-h2 {
   margin: 0;
-  font: 400 clamp(26px, 3.4vw, 46px) / 1.08 var(--font-hero);
+  font: 600 clamp(26px, 3.4vw, 46px) / 1.08 var(--font-hero);
   text-transform: uppercase;
   text-wrap: balance;
   color: inherit;
@@ -304,7 +304,7 @@ a.home-race--next:hover {
 }
 
 .home-race__month {
-  font: 400 22px/1.1 var(--font-hero);
+  font: 600 22px/1.1 var(--font-hero);
 }
 
 .home-race__name {
@@ -377,7 +377,7 @@ a.home-race--next:hover {
 }
 
 .home-person__name {
-  font: 400 16px/1.25 var(--font-hero);
+  font: 600 16px/1.25 var(--font-hero);
 }
 
 .home-person__role {
@@ -482,11 +482,6 @@ a.home-race--next:hover {
   font: 400 19px/1.5 var(--font-body);
   color: var(--color-espresso);
   text-wrap: pretty;
-}
-
-/* ---------- Instagram ---------- */
-behold-widget {
-  display: block;
 }
 
 /* ---------- Scroll reveal (Reveal component) ---------- */

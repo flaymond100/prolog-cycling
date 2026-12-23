@@ -1,16 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import i18n, { type SupportedLanguage } from '../i18n/config'
 import { localizedPath } from '../i18n/routing'
 import { CONTACT_EMAIL, INSTAGRAM_URL, PAGE_READY } from '../data/site'
 import { MAIN_SPONSOR } from '../data/partners'
 import './RootLayout.css'
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void
-  }
-}
 
 interface RootLayoutProps {
   lang: SupportedLanguage
@@ -44,7 +38,6 @@ function RootLayout({ lang }: RootLayoutProps) {
   const linkClass = ({ isActive }: { isActive: boolean }) => (isActive ? 'active' : '')
   const closeMenu = () => setMenuOpen(false)
   const { pathname, hash } = useLocation()
-  const isFirstRender = useRef(true)
   const to = (path: string) => localizedPath(lang, path)
 
   useEffect(() => {
@@ -73,22 +66,6 @@ function RootLayout({ lang }: RootLayoutProps) {
     if (target) target.scrollIntoView()
     else window.scrollTo(0, 0)
   }, [pathname, hash])
-
-  useEffect(() => {
-    // The gtag.js snippet's own 'config' call only fires once, on the
-    // initial document load, so it already covers the first pageview.
-    // Client-side route changes never reload the page, so every navigation
-    // after that needs its own page_view event sent explicitly.
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
-    window.gtag?.('event', 'page_view', {
-      page_path: pathname,
-      page_location: window.location.href,
-      page_title: document.title,
-    })
-  }, [pathname])
 
   return (
     <div className="app-shell">

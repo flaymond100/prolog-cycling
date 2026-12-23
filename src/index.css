@@ -41,7 +41,7 @@ h2 {
 }
 
 h1 {
-  font: 400 clamp(36px, 6vw, 72px) / 0.95 var(--font-hero);
+  font: 600 clamp(36px, 6vw, 72px) / 0.95 var(--font-hero);
   text-transform: uppercase;
   margin: var(--space-6) 0;
 }

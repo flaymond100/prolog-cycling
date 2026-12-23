@@ -27,7 +27,7 @@
 
 .team-h2 {
   margin: 0;
-  font: 400 clamp(26px, 3.4vw, 46px) / 1.08 var(--font-hero);
+  font: 600 clamp(26px, 3.4vw, 46px) / 1.08 var(--font-hero);
   text-transform: uppercase;
   text-wrap: balance;
   color: inherit;
@@ -132,7 +132,7 @@
 
 .team-hero__stats dd {
   margin: 0;
-  font: 400 clamp(26px, 2.6vw, 36px) / 1 var(--font-hero);
+  font: 600 clamp(26px, 2.6vw, 36px) / 1 var(--font-hero);
   color: var(--color-gold);
 }
 
@@ -152,7 +152,7 @@
   align-items: center;
   min-height: 60px;
   padding: 0 28px;
-  font: 400 18px/1 var(--font-hero);
+  font: 600 18px/1 var(--font-hero);
   color: var(--color-ink-muted);
   text-decoration: none;
 }
@@ -316,7 +316,7 @@ a.team-rider:hover {
   margin: 0;
   padding-bottom: 14px;
   border-bottom: 2px solid var(--color-black);
-  font: 400 24px/1.2 var(--font-hero);
+  font: 600 24px/1.2 var(--font-hero);
 }
 
 .team-group__people {
@@ -356,7 +356,7 @@ a.team-rider:hover {
 
 .team-person h4 {
   margin: 0;
-  font: 400 20px/1.2 var(--font-hero);
+  font: 600 20px/1.2 var(--font-hero);
 }
 
 .team-person__role {

@@ -20,13 +20,15 @@ This website is hosted on GitHub Pages, a service of GitHub, Inc., USA. When you
 
 Legal basis: Art. 6 (1) (f) GDPR, our legitimate interest in running a secure website. Data may be transferred to the USA. [Confirm the legal basis for this transfer, e.g. the EU–US Data Privacy Framework.]
 
-## Google Tag Manager and Google Analytics
+## Cookies and analytics
 
-We use Google Tag Manager and Google Analytics 4, services of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google Analytics sets cookies and collects data about how you use the site, such as the pages you view, how long you stay, your device and browser, and your approximate location. Google may transfer this data to the USA.
+This website sets no cookies and uses no analytics or advertising tools.
 
-Legal basis: your consent, Art. 6 (1) (a) GDPR and § 25 (1) TDDDG. You can withdraw your consent at any time with effect for the future.
+## Race calendar
 
-[The site currently loads these tools without asking for consent. A consent banner is needed before this paragraph is accurate.]
+Our race calendar is stored with Supabase, Inc., USA ([address and server region]). When you open the website, your browser loads the list of races from Supabase's servers, which receive your IP address. A copy of the list is kept in your browser's local storage so that it shows faster next time. It contains no personal data about you.
+
+Legal basis: Art. 6 (1) (f) GDPR, our legitimate interest in showing an up-to-date calendar.
 
 ## Fonts
 
@@ -34,9 +36,9 @@ All fonts on this website are hosted on our own server. No data is sent to font 
 
 ## Instagram feed
 
-Our home page shows recent posts from our Instagram account through a widget by Behold ([company name and address]). To show the feed, your browser loads data from Behold's servers and images from Instagram's servers (Meta Platforms Ireland Limited), which receive your IP address.
+Our home page can show recent posts from our Instagram account through a widget by Behold ([company name and address]). The posts load only when you click "Load Instagram posts". Your browser then loads data from Behold's servers and images from Instagram's servers (Meta Platforms Ireland Limited), which receive your IP address. Until you click, no data is sent to either.
 
-Legal basis: Art. 6 (1) (f) GDPR, our legitimate interest in showing our latest posts.
+Legal basis: your consent, Art. 6 (1) (a) GDPR and § 25 (1) TDDDG, given by clicking the button. It applies to that visit only.
 
 ## Contact form
 

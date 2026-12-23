@@ -21,7 +21,7 @@
 
 .join-h2 {
   margin: 0;
-  font: 400 clamp(26px, 3.4vw, 46px) / 1.08 var(--font-hero);
+  font: 600 clamp(26px, 3.4vw, 46px) / 1.08 var(--font-hero);
   text-transform: uppercase;
   text-wrap: balance;
   color: inherit;

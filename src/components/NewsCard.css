@@ -74,7 +74,7 @@
 
 .news-card-title {
   margin: 0;
-  font: 400 21px/1.25 var(--font-display);
+  font: 600 21px/1.25 var(--font-display);
   color: var(--color-ink);
 }
 

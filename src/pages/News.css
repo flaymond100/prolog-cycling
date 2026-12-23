@@ -86,7 +86,7 @@
 
 .news-prose h2 {
   margin: var(--space-7) 0 var(--space-4);
-  font: 400 24px/1.25 var(--font-hero);
+  font: 600 24px/1.25 var(--font-hero);
 }
 
 .news-prose h3 {
