@@ -51,6 +51,18 @@ export const BUILT_IN_RACES: Race[] = [
     note: 'Our first start line. Riders enter individually in 2027. The team itself joins the Bundesliga in 2028.',
   },
   {
+    slug: 'sudety-tour',
+    start: '2027-05-08',
+    end: '2027-05-09',
+    day: '8–9',
+    month: 'May',
+    name: 'Sudety Tour',
+    place: 'Broumov, Czechia',
+    type: 'UCI Gran Fondo',
+    facts: '85 or 147 km',
+    note: 'A UCI Gran Fondo World Series race across the Czech–Polish border, starting in Broumov.',
+  },
+  {
     slug: 'bundesliga-karbach',
     start: '2027-05-30',
     day: '30',
