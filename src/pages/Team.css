@@ -472,10 +472,6 @@ a.team-rider:hover {
     line-height: 1.35;
   }
 
-  .team-rider__speciality {
-    display: none;
-  }
-
   .team-stack--wide {
     gap: var(--space-6);
   }

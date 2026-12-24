@@ -117,7 +117,6 @@ function Team() {
                     </h3>
                     <span className="team-rider__meta">
                       {rider.city}
-                      <span className="team-rider__speciality">, {rider.speciality}</span>
                     </span>
                   </span>
                 </>

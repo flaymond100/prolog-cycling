@@ -8,7 +8,7 @@ import { TEAM_PHOTO, photoProps } from '../data/photos'
 import { RIDERS, findRider, riderName } from '../data/riders'
 import './Rider.css'
 
-const STORY_QUESTIONS = ['bike', 'week', 'goals'] as const
+const STORY_QUESTIONS = ['team', 'season', 'funFact', 'more'] as const
 
 /** /team/:slug — one rider's profile. Who she is, never performance numbers. */
 function Rider() {
@@ -19,23 +19,13 @@ function Rider() {
 
   const name = riderName(rider)
   const to = (path: string) => localizedPath(lang, path)
-  const handle = rider.instagram.startsWith('@') ? rider.instagram.slice(1) : null
 
   const facts = [
-    { label: t('rider.livesIn'), value: rider.city },
+    { label: t('rider.from'), value: rider.city },
+    ...(rider.livesIn ? [{ label: t('rider.livesIn'), value: rider.livesIn }] : []),
     { label: t('rider.born'), value: String(rider.born) },
-    { label: t('rider.ridesAs'), value: rider.speciality },
     { label: t('rider.offTheBike'), value: rider.offTheBike },
-    {
-      label: t('rider.instagram'),
-      value: handle ? (
-        <a href={`https://www.instagram.com/${handle}/`} target="_blank" rel="noopener noreferrer">
-          {rider.instagram}
-        </a>
-      ) : (
-        rider.instagram
-      ),
-    },
+    { label: t('rider.ridingSince'), value: rider.ridingSince },
   ]
 
   return (
@@ -55,7 +45,7 @@ function Rider() {
                 <br />
                 <span>{rider.surname}</span>
               </h1>
-              <p className="rider-hero__quote">{rider.quote}</p>
+              <p className="rider-hero__quote">“{rider.quote}”</p>
             </div>
           </div>
           <div className="rider-hero__photo">
@@ -90,7 +80,7 @@ function Rider() {
         <div className="rider-wrap rider-story">
           <div className="rider-story__text">
             <h2 className="rider-h2">{t('rider.storyHeading')}</h2>
-            {STORY_QUESTIONS.map((key) => (
+            {STORY_QUESTIONS.filter((key) => rider.story[key]).map((key) => (
               <div key={key} className="rider-story__qa">
                 <h3>{t(`rider.questions.${key}`)}</h3>
                 <p>{rider.story[key]}</p>

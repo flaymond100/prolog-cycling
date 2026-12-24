@@ -434,16 +434,17 @@
     "back": "Back to the start list",
     "photoAlt": "{{name}} in the team sweater",
     "photoToCome": "Photo to come",
+    "from": "From",
     "livesIn": "Lives in",
     "born": "Born",
-    "ridesAs": "Rides as",
     "offTheBike": "Off the bike",
-    "instagram": "Instagram",
+    "ridingSince": "Riding since",
     "storyHeading": "Her story",
     "questions": {
-      "bike": "How did you end up on a bike?",
-      "week": "What does a training week look like around work?",
-      "goals": "What do you want from 2027?"
+      "team": "What this team means to me",
+      "season": "What I want from 2027",
+      "funFact": "Fun fact",
+      "more": "One more thing"
     },
     "teamPhotoAlt": "The whole team at the kick-off in Leipzig",
     "squadHeading": "The whole squad",
