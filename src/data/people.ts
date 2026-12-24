@@ -1,4 +1,4 @@
 export const PEOPLE = [
-  { id: 'ss', photo: 'Simon.webp', name: 'Simon Schulz' },
-  { id: 'kg', photo: 'Kosta.webp', name: 'Kostiantyn Garbar' },
+  { id: 'ss', photo: 'staff/simon-schulz.webp', name: 'Simon Schulz' },
+  { id: 'kg', photo: 'staff/kostiantyn-garbar.webp', name: 'Kostiantyn Garbar' },
 ] as const

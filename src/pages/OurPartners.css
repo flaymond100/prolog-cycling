@@ -181,24 +181,6 @@
   border-bottom: 2px solid var(--color-gold);
 }
 
-.op-kit__mark {
-  position: absolute;
-  box-sizing: border-box;
-  border: 3px solid var(--color-deep-blue);
-  box-shadow: 0 0 0 3px var(--color-gold);
-  animation: op-mark-in 0.25s ease;
-}
-
-@keyframes op-mark-in {
-  from {
-    opacity: 0;
-    transform: scale(1.15);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
 .op-list {
   flex: 1 1 380px;
@@ -355,9 +337,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .op-kit__mark {
-    animation: none;
-  }
 
   .op-list__item {
     transition: none;

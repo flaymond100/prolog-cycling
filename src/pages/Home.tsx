@@ -27,7 +27,6 @@ function Home() {
   const latestNews = NEWS.slice(0, 3)
   const { races } = useRaces()
   const nextRaces = upcomingRaces(races).slice(0, 4)
-  const dataPoints = t('home.data', { returnObjects: true }) as { title: string; body: string }[]
   const roadmap = t('home.roadmap', { returnObjects: true }) as { year: string; stage: string; text: string }[]
 
   return (
@@ -163,21 +162,6 @@ function Home() {
           </div>
         </section>
       )}
-
-      {/* ---------- How the team works ---------- */}
-      <section className="home-band home-band--blue">
-        <div className="home-wrap home-stack">
-          <h2 className="home-h2">{t('home.dataHeading')}</h2>
-          <div className="home-data">
-            {dataPoints.map((point, i) => (
-              <Reveal key={point.title} delay={i * 100} className="home-data__item">
-                <h3>{point.title}</h3>
-                <p>{point.body}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ---------- Staff ---------- */}
       <section className="home-band home-band--alt">

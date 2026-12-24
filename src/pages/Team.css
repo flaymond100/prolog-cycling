@@ -76,14 +76,14 @@
   width: 100%;
   height: auto;
   aspect-ratio: 2080 / 866;
-  min-height: 300px;
   object-fit: cover;
+  object-position: 50% 18%;
 }
 
 .team-hero__fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--color-espresso) 94%, transparent) 88%);
+  background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--color-espresso) 94%, transparent) 90%);
 }
 
 .team-hero__copy {
@@ -382,13 +382,13 @@ a.team-rider:hover {
 
 /* ---------- Phones ---------- */
 @media (max-width: 720px) {
-  .team-group--wide {
-    grid-column: auto;
+  /* The whole photo, so nobody at the edges is cut off. */
+  .team-hero__photo {
+    aspect-ratio: 2080 / 1271;
   }
 
-  .team-hero__photo {
-    /* The whole photo, so nobody at the edges is cut off. */
-    min-height: 0;
+  .team-group--wide {
+    grid-column: auto;
   }
 
   .team-hero__fade {

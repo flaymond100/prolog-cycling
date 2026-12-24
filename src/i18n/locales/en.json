@@ -101,25 +101,6 @@
     "photoToCome": "Photo to come",
     "racesHeading": "Where we race in 2027",
     "allRaces": "All {{count}} races",
-    "dataHeading": "A data-driven cycling team",
-    "data": [
-      {
-        "title": "Open",
-        "body": "Anyone can apply. You don't need to know someone on the team."
-      },
-      {
-        "title": "Numbers",
-        "body": "We use data to choose riders, plan training and decide which races to do."
-      },
-      {
-        "title": "Testing",
-        "body": "Every training plan is built on the rider's own test results."
-      },
-      {
-        "title": "In public",
-        "body": "We show how it goes on social media, while it happens."
-      }
-    ],
     "staffHeading": "The people behind them",
     "meetStaff": "Meet the staff",
     "portrait": "Portrait",
@@ -215,11 +196,11 @@
       "steps": {
         "2027": {
           "stage": "Club team",
-          "detail": "10,000 followers on Instagram. We build the team in public."
+          "detail": "We build the team in public. First races."
         },
         "2028": {
           "stage": "Frauen-Bundesliga",
-          "detail": "National results. First title partner."
+          "detail": "National results."
         },
         "2029": {
           "stage": "UCI Continental",
@@ -423,7 +404,7 @@
     "label": "Our partners"
   },
   "team": {
-    "heroPhotoAlt": "The whole team at the kick-off in Leipzig",
+    "heroPhotoAlt": "Nine of our riders and part of the staff, arm in arm",
     "titleLine1": "The 2027",
     "titleLine2": "squad",
     "onThisPage": "On this page",
@@ -491,7 +472,7 @@
     "visitSponsor": "Visit Audare",
     "readStory": "Read the story",
     "kitHeading": "Find them on the kit",
-    "kitIntro": "Pick a partner to see where they ride with us.",
+    "kitIntro": "Here you can see where each partner is on our kit.",
     "helmetAlt": "Team helmet by Limar",
     "frontAlt": "Team jersey, front",
     "backAlt": "Team jersey, back",

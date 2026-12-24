@@ -5,7 +5,7 @@ import { localizedPath } from '../i18n/routing'
 import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import PartnerBand from '../components/PartnerBand'
-import { TEAM_PHOTO, photoProps } from '../data/photos'
+import { TEAM_HERO_PHOTO, photoProps } from '../data/photos'
 import { RIDERS, seasonAgeRange } from '../data/riders'
 import { STAFF, STAFF_GROUPS } from '../data/staff'
 import { PAGE_READY } from '../data/site'
@@ -54,7 +54,7 @@ function Team() {
       <section className="team-hero">
         <img
           className="team-hero__photo"
-          {...photoProps(TEAM_PHOTO)}
+          {...photoProps(TEAM_HERO_PHOTO)}
           sizes="100vw"
           alt={t('team.heroPhotoAlt')}
           fetchPriority="high"

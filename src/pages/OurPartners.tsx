@@ -8,7 +8,6 @@ import {
   MAIN_SPONSOR_DARK_LOGO,
   MAIN_SPONSOR_STORY,
   PARTNERS,
-  type KitPiece,
   type Partner,
 } from '../data/partners'
 import './OurPartners.css'
@@ -28,20 +27,10 @@ function OurPartners() {
   const [selected, setSelected] = useState(MAIN_SPONSOR.key)
   const current = ALL.find((p) => p.key === selected) ?? MAIN_SPONSOR
 
-  /** The kit drawing with boxes around the selected partner's logos. */
-  const piece = (kind: KitPiece, src: string, alt: string) => (
+  /** One kit drawing. */
+  const piece = (kind: 'helmet' | 'front' | 'back', src: string, alt: string) => (
     <div className={`op-kit__piece op-kit__piece--${kind}`}>
       <img src={asset(src)} alt={alt} />
-      {current.marks
-        .filter((mark) => mark.piece === kind)
-        .map((mark, i) => (
-          <span
-            key={i}
-            className="op-kit__mark"
-            style={{ left: `${mark.left}%`, top: `${mark.top}%`, width: `${mark.width}%`, height: `${mark.height}%` }}
-            aria-hidden="true"
-          />
-        ))}
     </div>
   )
 

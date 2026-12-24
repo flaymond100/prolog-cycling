@@ -31,6 +31,14 @@ export const TEAM_PHOTO: Photo = {
   otherWidths: [1280, 3200, 4230],
 }
 
+/** Riders and staff arm in arm: the photo at the top of the Team page. */
+export const TEAM_HERO_PHOTO: Photo = {
+  src: 'home/team-hero.webp',
+  width: 2080,
+  height: 1271,
+  otherWidths: [1280, 3200, 4537],
+}
+
 /**
  * A rider's portraits: 4:5 crops of the photographer's retouched files, saved
  * as public/riders/<name>.webp (1280px), <name>-640.webp and <name>-1920.webp.
