@@ -47,11 +47,11 @@ export const STAFF: StaffMember[] = [
     photo: 'staff/anastasia.webp',
   },
   {
-    name: 'Tim Firsche',
+    name: 'Tim Fritsche',
     role: 'Videographer & Race Support',
     group: 'social',
     bio: 'Makes our videos and helps the team on race days.',
-    photo: 'staff/tim-firsche.webp',
+    photo: 'staff/tim-fritsche.webp',
   },
   {
     name: 'Dr. Martin Deile',
