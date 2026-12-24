@@ -52,9 +52,9 @@
   justify-content: flex-end;
   padding: var(--space-4);
   box-sizing: border-box;
-  background: var(--color-espresso) url('/brand/mark-texture.png') no-repeat 60% 58% / 78%;
+  background: var(--color-sweater) url('/brand/mark-texture.png') no-repeat center / 70%;
   background-blend-mode: soft-light;
-  color: var(--color-on-dark-muted);
+  color: var(--color-ink-muted);
   font: 400 14px/1.3 var(--font-body);
 }
 

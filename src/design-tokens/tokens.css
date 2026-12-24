@@ -93,6 +93,7 @@
   --color-on-dark-muted: #D9D2C7;   /* secondary text on espresso / deep blue */
   --color-border-dark: #5B4E42;     /* hairlines on espresso */
   --color-rider-alt: #C9BFAD;       /* alternate rider tile tint */
+  --color-sweater: #E4DBCA;         /* the team sweater in the portraits; missing-photo tiles */
   --color-gold-100: #F1E2C3;        /* roadmap ramp, lightest */
   --color-gold-200: #EDD6A8;
   --color-gold-400: #D3A45C;        /* roadmap ramp, deepest gold */

@@ -230,9 +230,3 @@ export const riderName = (rider: Rider) => `${rider.first} ${rider.surname}`
 export function findRider(slug: string | undefined): Rider | undefined {
   return RIDERS.find((rider) => rider.slug === slug)
 }
-
-/** Youngest and oldest age reached during the 2027 season, e.g. "21–37". */
-export function seasonAgeRange(season = 2027): string {
-  const ages = RIDERS.map((rider) => season - rider.born)
-  return `${Math.min(...ages)}–${Math.max(...ages)}`
-}

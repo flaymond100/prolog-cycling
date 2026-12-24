@@ -38,6 +38,7 @@ These are **high-fidelity design references** (colors, type, spacing are final c
 | `--color-on-dark-muted` | #D9D2C7 | secondary text on espresso / deep blue |
 | `--color-border-dark` | #5B4E42 | hairlines on espresso |
 | `--color-rider-alt` | #C9BFAD | alternate rider tile tint |
+| `--color-sweater` | #E4DBCA | the team sweater in the portraits; tiles where a photo is missing |
 | `--color-gold-100` / `-200` / `-400` | #F1E2C3 / #EDD6A8 / #D3A45C | roadmap gold ramp around `--color-gold` |
 
 Palette stays to these values — don't introduce new accents; add a token here (and in `tokens.css` / `tokens.json`) before using a new shade.

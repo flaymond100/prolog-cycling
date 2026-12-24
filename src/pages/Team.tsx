@@ -6,7 +6,7 @@ import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import PartnerBand from '../components/PartnerBand'
 import { TEAM_HERO_PHOTO, photoProps } from '../data/photos'
-import { RIDERS, seasonAgeRange } from '../data/riders'
+import { RIDERS } from '../data/riders'
 import { STAFF, STAFF_GROUPS } from '../data/staff'
 import { PAGE_READY } from '../data/site'
 import './Team.css'
@@ -42,7 +42,6 @@ function Team() {
   const current = useCurrentSection()
   const stats = [
     { value: String(RIDERS.length), label: t('team.statRiders') },
-    { value: seasonAgeRange(), label: t('team.statAges') },
     { value: '2027', label: t('team.statSeason') },
   ]
 

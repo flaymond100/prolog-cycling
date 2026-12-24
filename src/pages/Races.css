@@ -178,8 +178,9 @@
 
 .races-hero__road {
   position: relative;
-  /* Sized by width and by window height, so the road is on screen as the page opens. */
-  height: clamp(340px, min(36vw, 50svh), 520px);
+  /* The road is drawn to the width of the window, so its height follows the
+     width too: any lower and the markers run into the featured race's text. */
+  height: clamp(340px, 31vw, 800px);
   pointer-events: none;
 }
 
