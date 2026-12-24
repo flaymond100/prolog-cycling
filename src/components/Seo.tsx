@@ -1,75 +1,55 @@
-import { useEffect } from 'react'
+import { useContext, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import type { SupportedLanguage } from '../i18n/config'
-import { localizedPath, stripLangPrefix } from '../i18n/routing'
+import { HeadCollector, buildHead, type Head, type PageSeo } from '../data/seo'
 
-const SITE_NAME = 'PROLOG Cycling'
-const SITE_URL = 'https://prolog-cycling.com'
-
-const OG_LOCALES: Record<SupportedLanguage, string> = {
-  en: 'en_US',
-  de: 'de_DE',
+function upsert(selector: string, create: () => HTMLElement): HTMLElement {
+  const found = document.head.querySelector<HTMLElement>(selector)
+  if (found) return found
+  const el = create()
+  document.head.appendChild(el)
+  return el
 }
 
-interface SeoProps {
-  /** Page-specific title. Rendered as "{title} | Prolog Cycling", unless it already is the site name. */
-  title: string
-  description: string
-  lang: SupportedLanguage
-  /** Keep this page out of search results (e.g. the 404 page). */
-  noindex?: boolean
-}
-
-function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
-  if (!el) {
-    el = document.createElement('meta')
-    el.setAttribute(attr, key)
-    document.head.appendChild(el)
+function applyHead(head: Head) {
+  document.title = head.title
+  for (const { attr, key, content } of head.meta) {
+    upsert(`meta[${attr}="${key}"]`, () => {
+      const el = document.createElement('meta')
+      el.setAttribute(attr, key)
+      return el
+    }).setAttribute('content', content)
   }
-  el.setAttribute('content', content)
-}
-
-function setLinkTag(rel: string, href: string, hreflang?: string) {
-  const selector = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]`
-  let el = document.head.querySelector<HTMLLinkElement>(selector)
-  if (!el) {
-    el = document.createElement('link')
-    el.setAttribute('rel', rel)
-    if (hreflang) el.setAttribute('hreflang', hreflang)
-    document.head.appendChild(el)
+  if (head.canonical) {
+    upsert('link[rel="canonical"]', () => {
+      const el = document.createElement('link')
+      el.setAttribute('rel', 'canonical')
+      return el
+    }).setAttribute('href', head.canonical)
+  } else {
+    document.head.querySelector('link[rel="canonical"]')?.remove()
   }
-  el.setAttribute('href', href)
+  upsert('script[type="application/ld+json"]', () => {
+    const el = document.createElement('script')
+    el.setAttribute('type', 'application/ld+json')
+    return el
+  }).textContent = head.jsonLd
 }
 
 /**
- * Sets per-route title/description/canonical/robots/hreflang — this is a CSR
- * app with no server-side rendering, so this only reaches crawlers that
- * execute JS (Googlebot does; most social-share bots don't, which is why
- * index.html also carries static site-wide Open Graph tags as a fallback).
+ * Sets a page's title, description, canonical, link preview and structured
+ * data (built in src/data/seo.ts). While the site is being pre-rendered it
+ * hands them to the build, which writes them into the page's HTML; in the
+ * browser it keeps them up to date as the visitor moves between pages.
  */
-function Seo({ title, description, lang, noindex = false }: SeoProps) {
+function Seo(page: PageSeo) {
   const { pathname } = useLocation()
+  const collect = useContext(HeadCollector)
+  const head = buildHead(page, pathname)
+  collect?.(head)
 
-  useEffect(() => {
-    const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`
-    const url = `${SITE_URL}${pathname}`
-    const unlocalizedPath = stripLangPrefix(pathname)
-
-    document.title = fullTitle
-    setMetaTag('name', 'description', description)
-    setMetaTag('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow')
-    setMetaTag('property', 'og:title', fullTitle)
-    setMetaTag('property', 'og:description', description)
-    setMetaTag('property', 'og:url', url)
-    setMetaTag('property', 'og:locale', OG_LOCALES[lang])
-
-    setLinkTag('canonical', url)
-    // English is the only language the site serves — self-referencing
-    // hreflang plus x-default, per Google's guidance for single-language sites.
-    setLinkTag('alternate', `${SITE_URL}${localizedPath('en', unlocalizedPath)}`, 'en')
-    setLinkTag('alternate', `${SITE_URL}${localizedPath('en', unlocalizedPath)}`, 'x-default')
-  }, [title, description, lang, noindex, pathname])
+  // Compared as text: `head` is a new object on every render.
+  const serialized = JSON.stringify(head)
+  useEffect(() => applyHead(JSON.parse(serialized) as Head), [serialized])
 
   return null
 }

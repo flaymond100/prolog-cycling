@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLangT } from '../i18n/useLangT'
 import { localizedPath } from '../i18n/routing'
 import Seo from '../components/Seo'
+import { breadcrumbs, newsSchema } from '../data/seo'
 import NotFound from './NotFound'
 import { findPost, formatNewsDate } from '../data/news'
 import './News.css'
@@ -26,9 +27,22 @@ function NewsArticle() {
     navigate(href)
   }
 
+  const newsPath = localizedPath(lang, '/news')
+  const path = `${newsPath}/${post.slug}`
+
   return (
     <article className="page page-news-article">
-      <Seo title={post.title} description={post.summary} lang={lang} />
+      <Seo
+        title={post.title}
+        description={post.summary}
+        lang={lang}
+        type="article"
+        image={post.cover}
+        schema={[
+          newsSchema(post, path),
+          breadcrumbs({ name: t('nav.news'), path: newsPath }, { name: post.title, path }),
+        ]}
+      />
       <Link to={localizedPath(lang, '/news')} className="news-back">
         <span aria-hidden="true">&larr;</span> {t('news.backToNews')}
       </Link>
@@ -41,7 +55,7 @@ function NewsArticle() {
       <p className="news-article-summary">{post.summary}</p>
 
       {post.cover && (
-        <img className="news-article-cover" src={`${import.meta.env.BASE_URL}${post.cover}`} alt="" />
+        <img className="news-article-cover" src={`${import.meta.env.BASE_URL}${post.cover}`} alt={post.title} />
       )}
 
       {/* Rendered from our own Markdown files in src/content/news/ at build

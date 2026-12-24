@@ -16,10 +16,17 @@ function cachedRaces(): Race[] | null {
   }
 }
 
+/** The calendar this page was pre-rendered with (written by scripts/prerender.mjs). */
+function builtRaces(): Race[] | null {
+  if (import.meta.env.SSR) return null
+  const json = document.getElementById('build-races')?.textContent
+  return json ? (JSON.parse(json) as Race[]) : null
+}
+
 /** Loads the live race calendar once per visit (see src/data/live-races.ts). */
-export default function RacesProvider({ children }: { children: ReactNode }) {
+export default function RacesProvider({ children, initial }: { children: ReactNode; initial?: Race[] }) {
   const [state, setState] = useState<RacesState>(() => ({
-    races: cachedRaces() ?? BUILT_IN_RACES,
+    races: initial ?? cachedRaces() ?? builtRaces() ?? BUILT_IN_RACES,
     version: 0,
   }))
 

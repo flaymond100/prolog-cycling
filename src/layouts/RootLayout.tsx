@@ -38,7 +38,10 @@ function RootLayout({ lang }: RootLayoutProps) {
   const t = i18n.getFixedT(lang)
   const [menuOpen, setMenuOpen] = useState(false)
   // Shown until the visitor answers; 'settings' when reopened from the footer.
-  const [consentOpen, setConsentOpen] = useState<false | 'first' | 'settings'>(() => (savedConsent() ? false : 'first'))
+  const [consentOpen, setConsentOpen] = useState<false | 'first' | 'settings'>(() =>
+    // Never in the pre-rendered page: it can't know the answer.
+    import.meta.env.SSR || savedConsent() ? false : 'first',
+  )
   const linkClass = ({ isActive }: { isActive: boolean }) => (isActive ? 'active' : '')
   const closeMenu = () => setMenuOpen(false)
   const { pathname, hash } = useLocation()

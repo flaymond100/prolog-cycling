@@ -206,7 +206,7 @@ export function racesIcs(races: Race[]): string {
       `SUMMARY:${esc(`${race.name} (Prolog Audare)`)}`,
       `LOCATION:${esc(race.place)}`,
       `DESCRIPTION:${esc([race.type, race.facts, race.note].filter(Boolean).join('. '))}`,
-      'URL:https://prolog-cycling.com/races',
+      'URL:https://prolog-cycling.com/en/races',
       'END:VEVENT',
     ]),
     'END:VCALENDAR',

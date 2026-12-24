@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useLangT } from '../i18n/useLangT'
 import { localizedPath } from '../i18n/routing'
 import Seo from '../components/Seo'
+import { breadcrumbs, riderSchema } from '../data/seo'
 import PartnerBand from '../components/PartnerBand'
 import NotFound from './NotFound'
 import { TEAM_PHOTO, photoProps } from '../data/photos'
@@ -30,7 +31,17 @@ function Rider() {
 
   return (
     <div className="page-rider">
-      <Seo title={name} description={t('seo.rider.description', { name })} lang={lang} />
+      <Seo
+        title={name}
+        description={t('seo.rider.description', { name, city: rider.city.replace(/^Near /, 'near ') })}
+        lang={lang}
+        type="profile"
+        image={rider.photo?.src}
+        schema={[
+          riderSchema(rider, to(`/team/${rider.slug}`)),
+          breadcrumbs({ name: t('nav.team'), path: to('/team') }, { name, path: to(`/team/${rider.slug}`) }),
+        ]}
+      />
 
       {/* ---------- Hero ---------- */}
       <section className="rider-hero">

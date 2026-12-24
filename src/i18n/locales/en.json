@@ -46,7 +46,7 @@
   },
   "seo": {
     "home": {
-      "title": "PROLOG Cycling",
+      "title": "Prolog Audare Cycling Team | Women's cycling team from Leipzig",
       "description": "PROLOG Cycling is a women's cycling team from Leipzig. Our first season is 2027. The squad is full, but you can join the waiting list for 2028."
     },
     "partners": {
@@ -66,11 +66,11 @@
       "description": "The page you're looking for doesn't exist."
     },
     "team": {
-      "title": "Team",
+      "title": "Team 2027: riders and staff",
       "description": "Meet Prolog Audare Cycling Team: our eleven riders for 2027, our first season, and the staff who work with them."
     },
     "rider": {
-      "description": "{{name}} rides for Prolog Audare Cycling Team in our first season, 2027."
+      "description": "{{name}} from {{city}} rides for Prolog Audare Cycling Team, a women's cycling team from Leipzig, in our first season, 2027. Read her story."
     },
     "races": {
       "title": "Race calendar 2027",
