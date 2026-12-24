@@ -6,10 +6,9 @@ This page explains what personal data is processed when you visit prolog-cycling
 
 ## Who is responsible
 
-Prolog Cycling e.V.
-[Street and number]
-[Postcode] Leipzig
-Germany
+PROLOG Cycling i. G. (in Gründung)
+Leipzig, Germany
+Postal address on request
 Email: [info@prolog-cycling.com](mailto:info@prolog-cycling.com)
 
 ## Hosting
