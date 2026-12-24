@@ -47,19 +47,19 @@
   "seo": {
     "home": {
       "title": "PROLOG Cycling",
-      "description": "PROLOG Cycling is a women's competitive cycling team recruiting riders of every level. Join the team and race with us this season."
+      "description": "PROLOG Cycling is a women's cycling team from Leipzig. Our first season is 2027. The squad is full, but you can join the waiting list for 2028."
     },
     "partners": {
       "title": "Partner With Us",
-      "description": "Partner with PROLOG Cycling: our roadmap from club team to the Women's WorldTour, 2027–2032, the opportunity, and how to become a founding partner."
+      "description": "Become a partner of PROLOG Cycling. See our plan from club team to the Women's WorldTour, 2027–2032, and what you get as a founding partner."
     },
     "news": {
       "title": "News",
-      "description": "The latest news from PROLOG Cycling: squad updates, race reports and partner announcements from a women's competitive cycling team."
+      "description": "News from PROLOG Cycling, a women's cycling team: the squad, our races and our partners."
     },
     "contacts": {
       "title": "Contact Us",
-      "description": "Get in touch with PROLOG Cycling, a women's competitive cycling team."
+      "description": "Write to PROLOG Cycling, a women's cycling team from Leipzig."
     },
     "notFound": {
       "title": "Page Not Found",
@@ -67,22 +67,22 @@
     },
     "team": {
       "title": "Team",
-      "description": "Meet Prolog Audare Cycling Team: the eleven riders of our first season in 2027, and the staff behind them."
+      "description": "Meet Prolog Audare Cycling Team: our eleven riders for 2027, our first season, and the staff who work with them."
     },
     "rider": {
       "description": "{{name}} rides for Prolog Audare Cycling Team in our first season, 2027."
     },
     "races": {
       "title": "Race calendar 2027",
-      "description": "Where Prolog Audare Cycling Team races in 2027: nine starts in Germany and Czechia, from the Bundesliga to the Black Forest."
+      "description": "See where Prolog Audare Cycling Team races in 2027, in Germany and Czechia, with dates and places."
     },
     "ourPartners": {
       "title": "Our partners",
-      "description": "The brands behind Prolog Audare Cycling Team: Audare, our main sponsor, and the partners on our 2027 kit."
+      "description": "Meet the partners of Prolog Audare Cycling Team: our main sponsor Audare and the brands on our 2027 kit."
     },
     "join": {
       "title": "Join the waiting list",
-      "description": "The 2027 squad is full. Join the Prolog Audare Cycling Team waiting list, the first place we look for 2028."
+      "description": "Our 2027 squad is full. Join the waiting list of Prolog Audare Cycling Team, it's the first place we look for 2028."
     },
     "imprint": {
       "title": "Imprint",
@@ -105,11 +105,11 @@
     "data": [
       {
         "title": "Open",
-        "body": "Riders come in through open recruitment, not connections."
+        "body": "Anyone can apply. You don't need to know someone on the team."
       },
       {
         "title": "Numbers",
-        "body": "Selection, training and race decisions are based on data."
+        "body": "We use data to choose riders, plan training and decide which races to do."
       },
       {
         "title": "Testing",
@@ -117,7 +117,7 @@
       },
       {
         "title": "In public",
-        "body": "We share the journey on social media while it happens."
+        "body": "We show how it goes on social media, while it happens."
       }
     ],
     "staffHeading": "The people behind them",
@@ -125,7 +125,7 @@
     "portrait": "Portrait",
     "newsHeading": "News from the team",
     "allNews": "All news",
-    "roadmapHeading": "Six years. One breakaway.",
+    "roadmapHeading": "Our plan for the next six years",
     "weAreHere": "We are here",
     "roadmap": [
       {
@@ -141,7 +141,7 @@
       {
         "year": "2029",
         "stage": "UCI Continental",
-        "text": "Into the UCI system."
+        "text": "We join the UCI system."
       },
       {
         "year": "2030",
@@ -151,11 +151,11 @@
       {
         "year": "2032",
         "stage": "UCI ProTeam",
-        "text": "WorldTour access opens."
+        "text": "We can get into the WorldTour from here."
       }
     ],
     "jerseyHeading": "There's still room on the jersey",
-    "jerseyText": "Seven brands and one main sponsor are in before the first race. See who they are and where you could fit.",
+    "jerseyText": "We have a main sponsor and seven more brands with us before the first race. See who they are and where you could fit.",
     "becomePartner": "Become a partner",
     "instagramHeading": "@prologcycling",
     "followUs": "Follow us",
@@ -165,7 +165,7 @@
   "partners": {
     "hero": {
       "eyebrow": "Partner With Us",
-      "title": "Building Germany's most-watched women's racing team.",
+      "title": "We're building Germany's most-watched women's racing team.",
       "subtitle": "Our roadmap from club team to the Women's WorldTour, 2027 to 2032.",
       "seeRoadmap": "See the roadmap",
       "becomePartner": "Become a partner"
@@ -176,8 +176,8 @@
       "chartCaption": "Source: UCI 2026 team budget figures.",
       "stats": {
         "growth": "growth in 3 seasons",
-        "worldTeams": "WorldTeams exist worldwide",
-        "proTeams": "ProTeams exist worldwide"
+        "worldTeams": "WorldTeams in the world",
+        "proTeams": "ProTeams in the world"
       }
     },
     "problem": {
@@ -186,36 +186,36 @@
       "items": {
         "paidSocial": {
           "title": "Paid social costs more every year",
-          "body": "CPMs rise, campaigns end and you own nothing afterwards. The spend leaves no asset behind."
+          "body": "CPMs go up, and when the campaign ends you have nothing left from it."
         },
         "passiveSponsorship": {
-          "title": "Traditional team sponsorship is passive",
-          "body": "A logo on a jersey is unmeasurable and undifferentiated. You are one of fifteen."
+          "title": "With normal team sponsorship, you just wait",
+          "body": "It's hard to measure what a logo on a jersey does, and yours is one of fifteen."
         },
         "topTier": {
-          "title": "The top tier is priced out of reach",
-          "body": "A men's WorldTour team costs €5–15m a year and still buys you a logo."
+          "title": "The top teams are too expensive for most brands",
+          "body": "A men's WorldTour team costs €5–15m a year, and what you get is still mostly a logo."
         }
       },
-      "callout": "You need attention, attribution and a story. A jersey logo delivers none of them."
+      "callout": "You want people to notice you, a story to tell, and a way to see what it brought. A jersey logo alone won't give you that."
     },
     "whatWeAre": {
       "eyebrow": "What We Are",
       "headingLine1": "A media company",
       "headingLine2": "that races bikes.",
-      "body": "Every other team races first and hopes coverage follows. We invert it: we build the audience, and the audience funds the racing.",
-      "emphasis": "It is the business model.",
+      "body": "Other teams race first and hope the coverage follows. We do it the other way round: we build the audience first, and the audience pays for the racing.",
+      "emphasis": "That's our business model.",
       "statLabel": "of our first-year budget goes to content production",
-      "statNote": "No team at our level does this."
+      "statNote": "We don't know another team at our level that does this."
     },
     "roadmap": {
       "eyebrow": "The Roadmap",
-      "heading": "Six years to the ProTeam tier",
-      "caption": "Continental registration in 2029 is the point at which we enter the UCI system. Everything before it is preparation; everything after it is progression.",
+      "heading": "Six years to become a ProTeam",
+      "caption": "In 2029 we register as a Continental team and enter the UCI system. Until then we prepare for it, and from there we work our way up.",
       "steps": {
         "2027": {
           "stage": "Club team",
-          "detail": "10.000 followers on Instagram. Foundation built in public."
+          "detail": "10,000 followers on Instagram. We build the team in public."
         },
         "2028": {
           "stage": "Frauen-Bundesliga",
@@ -231,71 +231,71 @@
         },
         "2032": {
           "stage": "UCI ProTeam",
-          "detail": "WorldTour access route opens."
+          "detail": "We can get into the WorldTour from here."
         }
       }
     },
     "whyUs": {
       "eyebrow": "Why Us",
-      "heading": "Four things no other team at this level has",
+      "heading": "Four things that make us different",
       "items": {
         "audience": {
           "title": "An audience before the first race",
-          "body": "Content production starts before racing does. The story is already being filmed."
+          "body": "We started making content before we started racing. We're already filming the story."
         },
         "performance": {
-          "title": "In-house performance department",
-          "body": "Individual training plans with testing and metabolic profiling. We invest in every rider."
+          "title": "Our own performance department",
+          "body": "Every rider gets testing, metabolic profiling and her own training plan."
         },
         "technical": {
-          "title": "Technical capability built-in",
-          "body": "Our founder builds and maintains the software. Data, analytics and content infrastructure, developed in-house at zero cost."
+          "title": "We build our own software",
+          "body": "Our founder writes and maintains it: data, analytics and the tools for our content. It costs the team nothing."
         },
         "vision": {
-          "title": "Modern vision on cycling and business",
-          "body": "Cycling has always worked as a B2B network, and we build that in deliberately: riders selected on data and numbers, not connections."
+          "title": "A modern view of cycling and business",
+          "body": "Cycling has always been a good place to meet business partners, and we plan for that from the start. We choose riders on data and numbers, not connections."
         }
       }
     },
     "engine": {
       "eyebrow": "The Engine",
-      "heading": "Three layers, running continuously",
+      "heading": "Three things we do all the time",
       "items": {
         "document": {
-          "title": "Document a journey",
-          "body": "Ongoing story of development from zero to hero. The asset your brand attaches to, and the reason people come back."
+          "title": "Tell the story",
+          "body": "We show how the team grows from zero. That's why people come back, and it's the story your brand is part of."
         },
         "daily": {
           "title": "Daily content",
-          "body": "5–7 Reels/Posts/Stories per week. Reach at the top of the funnel, produced at near-zero marginal cost."
+          "body": "5–7 Reels/Posts/Stories per week. They bring in new people and cost us almost nothing extra to make."
         },
         "channels": {
           "title": "Rider channels",
-          "body": "Every rider contract includes content obligations. Eight distribution points, not one."
+          "body": "Every rider contract includes content, so you get eleven distribution points instead of one."
         }
       },
-      "calloutStrong": "Building a professional cycling team from nothing.",
-      "calloutBody": "Your brand is in the story from season one. That position cannot be bought later."
+      "calloutStrong": "We're building a professional cycling team from nothing.",
+      "calloutBody": "Your brand can be there from season one. Nobody can buy that later."
     },
     "package": {
       "eyebrow": "The Package",
-      "heading": "Not a logo. A measurable media package.",
+      "heading": "A media package you can measure",
       "items": [
-        "Guaranteed monthly impressions and watch-time, reported to you.",
-        "Product integrated into content, not pasted onto it.",
-        "Content we produce is yours to use.",
-        "Athlete access for your own campaigns.",
+        "Guaranteed monthly impressions and watch-time, and we report them to you.",
+        "Your product as a natural part of our content.",
+        "You can use the content we produce.",
+        "Our athletes for your own campaigns.",
         "Community events and rider appearances.",
-        "A named position in a growth story you can tell internally for a decade."
+        "Your name in a story you can tell inside your company for the next ten years."
       ],
-      "callout": "We contract on media delivered, not on exposure hoped for."
+      "callout": "The contract says how much media we deliver, so you don't have to hope for exposure."
     },
     "tiers": {
       "eyebrow": "Partnership Tiers",
-      "heading": "Three levels. One founding position.",
+      "heading": "Three ways to join us",
       "badgeOnlyOne": "Only 1 available",
       "enquire": "Enquire",
-      "footerCaption": "One founding partner. Ever. The position cannot be created again.",
+      "footerCaption": "There will only ever be one founding partner.",
       "rowLabels": {
         "namingRights": "Naming rights",
         "jerseyPlacement": "Jersey placement",
@@ -346,28 +346,28 @@
       "items": {
         "monthly": {
           "title": "Monthly reporting",
-          "body": "Impressions, watch-time minutes, engagement rate and audience demographics, delivered every month."
+          "body": "Every month you get impressions, watch-time minutes, engagement rate and audience demographics."
         },
         "benchmarked": {
           "title": "Benchmarked value",
-          "body": "Earned media value measured against equivalent paid social spend."
+          "body": "We compare our earned media value with what the same reach would cost in paid social."
         },
         "attribution": {
           "title": "Direct attribution",
-          "body": "Trackable links and discount codes so revenue can be traced, not estimated."
+          "body": "Trackable links and discount codes, so you can see which sales came from us."
         },
         "targets": {
           "title": "Contracted targets",
-          "body": "Media targets written into the agreement. Quarterly review."
+          "body": "The media targets are written into the agreement, and we review them together every quarter."
         }
       },
-      "calloutStrong": "Year one is priced on risk we carry, not risk you carry.",
-      "calloutBody": "We take a reduced fee in year one, escalating only against delivered metrics. If we miss the numbers, you pay less."
+      "calloutStrong": "In year one, we carry the risk.",
+      "calloutBody": "You pay a reduced fee in year one, and it only goes up when we deliver the numbers. If we miss them, you pay less."
     },
     "people": {
       "eyebrow": "The People",
       "heading": "Who is building this",
-      "footerCaption": "Sponsors fund people before they fund plans.",
+      "footerCaption": "You're backing people first, so here is who we are.",
       "kg": {
         "role": "Sports Director",
         "bio": ""
@@ -380,12 +380,12 @@
     "closing": {
       "headingLine1": "In 2032 this team will start",
       "headingLine2": "a Women's WorldTour race.",
-      "subtitle": "The only question is whose name is on the jersey."
+      "subtitle": "Your name could be on the jersey."
     }
   },
   "contacts": {
     "heading": "Contacts",
-    "intro": "Get in touch with the PROLOG Cycling team.",
+    "intro": "Do you have a question? Write to us.",
     "email": "Email",
     "phone": "Phone",
     "address": "Address",
@@ -399,16 +399,16 @@
       "subject": "Subject",
       "message": "Message",
       "captchaLabel": "Quick check: what is {{a}} + {{b}}?",
-      "captchaError": "That answer doesn't look right — please try the new sum below.",
+      "captchaError": "That answer doesn't look right. Please try the new sum below.",
       "submit": "Send message",
       "submitting": "Sending…",
-      "success": "Thanks — your message has been sent. We'll get back to you soon.",
+      "success": "Thanks, your message has been sent. We'll get back to you soon.",
       "error": "Something went wrong sending your message. Please try again or email us directly."
     }
   },
   "news": {
     "heading": "News",
-    "intro": "Squad updates, race reports and announcements from PROLOG Cycling.",
+    "intro": "What's new with the squad, our races and our partners.",
     "empty": "No news yet. Check back soon.",
     "readMore": "Read More",
     "backToNews": "Back to News",
@@ -434,8 +434,8 @@
     "ridersHeading": "The start list",
     "ridersIntro": "A prologue sends riders down the ramp one at a time. This is ours.",
     "photoToCome": "Photo to come",
-    "joinHeading": "Picked on data. Not on connections.",
-    "joinText": "The 2027 squad is full. The waiting list is open, and it's the first place we look for 2028.",
+    "joinHeading": "We pick riders on data, not connections",
+    "joinText": "The 2027 squad is full, but you can join the waiting list. It's the first place we look for 2028.",
     "joinButton": "Join the waiting list",
     "staffHeading": "The people behind them",
     "groups": {
@@ -477,17 +477,17 @@
     "daysToGo_other": "{{count}} days to go",
     "raceDay": "Race day",
     "finished": "Finished",
-    "listHeading": "Every start",
-    "listIntro": "Provisional calendar. Results and race reports land on the same line after the finish.",
+    "listHeading": "All our races",
+    "listIntro": "The calendar is still provisional. After each race you'll find the result and the report here.",
     "addToCalendar": "Add to my calendar",
     "orbitLabel": "The 2027 season, April to September",
     "backToSeason": "Back to the season"
   },
   "ourPartners": {
     "title": "They backed us before the first race",
-    "intro": "No results yet, no trophies. A plan, the people behind it, and {{brands}} brands that said yes.",
+    "intro": "We have no results and no trophies yet. We have a plan, good people, and {{brands}} brands that said yes.",
     "sponsorHeading": "Audare is in our name",
-    "sponsorText": "Main sponsor since November 2026 and with us from day one. Audare is a German IT company that plans and builds digital systems for retailers. They stand for equality and women's rights, and they want to help women's cycling grow.",
+    "sponsorText": "Audare has been with us from day one, and has been our main sponsor since November 2026. It's a German IT company that plans and builds digital systems for retailers. They stand for equality and women's rights, and they want to help women's cycling grow.",
     "visitSponsor": "Visit Audare",
     "readStory": "Read the story",
     "kitHeading": "Find them on the kit",
@@ -497,14 +497,14 @@
     "backAlt": "Team jersey, back",
     "selectedNote": "{{name}}: {{placement}}",
     "joinHeading": "There's still room on the jersey",
-    "joinText": "We contract on media delivered, not on exposure hoped for. The partner page has the roadmap, the tiers and what we report every month.",
+    "joinText": "We agree on how much media we deliver and put it in the contract. The partner page has the roadmap, the tiers and what we report every month.",
     "seeOptions": "See partnership options",
     "talkToSimon": "Talk to Simon"
   },
   "join": {
     "titleLine1": "Join the",
     "titleLine2": "waiting list",
-    "intro": "The 2027 squad is full. The waiting list is open, and it's the first place we look for 2028.",
+    "intro": "The 2027 squad is full, but you can join the waiting list. It's the first place we look for 2028.",
     "formButton": "Open the sign-up form",
     "opensNewTab": "(opens in a new tab)",
     "meetSquad": "Meet the 2027 squad",
@@ -521,10 +521,10 @@
       },
       {
         "title": "Picked on data",
-        "body": "Riders come in through open recruitment, not connections. Selection is based on data and test results."
+        "body": "We choose riders on data and test results, so you don't need any connections."
       }
     ],
     "whoHeading": "Who it's for",
-    "whoText": "Women riders of every level. No experience required, just the drive to race."
+    "whoText": "Women riders of every level. You don't need experience, you just need to really want to race."
   }
 }

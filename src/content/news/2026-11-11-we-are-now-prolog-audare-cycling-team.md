@@ -10,9 +10,9 @@ Audare is our main sponsor, and from today the partnership is part of our name. 
 
 ## A Partner From Day One
 
-The strongest partnerships start before the first result. Audare has been with us from day one, believing in the people, the structure and the long-term vision behind the team.
+Audare has been with us from day one. They believed in the people and in the long-term plan before there was any result.
 
-That matters to us. We have not raced yet: 2027 is our first season, and we will start it as a club team across Germany. Audare chose to back the team at the point where there was a plan and the people behind it, and nothing else to show.
+That means a lot to us. We have not raced yet: 2027 is our first season, and we will start it as a club team across Germany. When Audare decided to back us, we had a plan and the people behind it, and nothing else to show.
 
 ## Our New Logo
 
@@ -20,8 +20,8 @@ The new logo brings both names together. The Prolog mark and wordmark stay as th
 
 ## Building What Comes Next
 
-We are not building for one season. Our roadmap runs from the Frauen-Bundesliga in 2028 to UCI Continental in 2029, Elite Continental in 2030 and UCI ProTeam in 2032. A plan like that needs partners who think in years, and Audare is one of them.
+We are planning for more than one season. Our roadmap runs from the Frauen-Bundesliga in 2028 to UCI Continental in 2029, Elite Continental in 2030 and UCI ProTeam in 2032. For a plan like that we need partners who stay with us for years, and Audare is one of them.
 
-Thank you, Audare, for being there from the start.
+Thank you, Audare, for being with us from the start.
 
 If you would like to join us on the way, you can [partner with us](/en/partners/join).

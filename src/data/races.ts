@@ -48,7 +48,7 @@ export const BUILT_IN_RACES: Race[] = [
     place: 'Ittersdorf, Saargau, Germany',
     type: 'Frauen-Bundesliga',
     facts: '100 km, 1,700 m up',
-    note: 'Our first start line. Riders enter individually in 2027. The team itself joins the Bundesliga in 2028.',
+    note: 'Our first race. In 2027 our riders enter individually, and in 2028 we join the Bundesliga as a team.',
   },
   {
     slug: 'sudety-tour',
@@ -83,7 +83,7 @@ export const BUILT_IN_RACES: Race[] = [
     place: 'Nové Město na Moravě, Czechia',
     type: 'Time trial and road race',
     facts: '100 km, 1,600 m up',
-    note: 'Friday night opens with a pair time trial under lights. It is called the Prolog. We did not plan that.',
+    note: 'Friday night opens with a pair time trial under lights. It is called the Prolog, and no, we did not plan that.',
   },
   {
     slug: 'rad-am-ring',
@@ -105,7 +105,7 @@ export const BUILT_IN_RACES: Race[] = [
     place: 'Offenbach, Germany',
     type: 'Criterium',
     facts: '[Distance]',
-    note: 'First half of a criterium weekend in Hesse.',
+    note: 'The first of two criteriums in Hesse that weekend.',
   },
   {
     slug: 'giessen-crit',
@@ -116,7 +116,7 @@ export const BUILT_IN_RACES: Race[] = [
     place: 'Giessen, Germany',
     type: 'Criterium',
     facts: '[Distance]',
-    note: 'Second half, one day later.',
+    note: 'The second criterium, one day later.',
   },
   {
     slug: 'silva-nigra-230',

@@ -21,14 +21,14 @@ export const STAFF: StaffMember[] = [
     name: 'Kostiantyn Garbar',
     role: 'Sports Director',
     group: 'directors',
-    bio: 'Co-founder. Sport scientist, INSCYD certified, TrainingPeaks Coach Level 2. Also writes the software the team runs on.',
+    bio: 'Co-founder and sport scientist, INSCYD certified, TrainingPeaks Coach Level 2. Also writes the software we use in the team.',
     photo: 'staff/kostiantyn-garbar.webp',
   },
   {
     name: 'Simon Schulz',
     role: 'Director of Strategic Partnerships',
     group: 'partnerships',
-    bio: 'Co-founder. Experienced entrepreneur in various businesses, including real estate. Your first call if you want to back the team.',
+    bio: 'Co-founder and an experienced entrepreneur in various businesses, including real estate. If you want to support the team, talk to Simon first.',
     photo: 'staff/simon-schulz.webp',
   },
   {
@@ -43,7 +43,7 @@ export const STAFF: StaffMember[] = [
     name: 'Anastasia',
     role: 'Graphic Designer',
     group: 'social',
-    bio: 'Designs our posts, graphics and the look of the team.',
+    bio: 'Designs our posts and graphics, and how the team looks.',
     photo: 'staff/anastasia.webp',
   },
   {
