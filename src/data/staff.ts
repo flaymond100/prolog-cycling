@@ -25,16 +25,10 @@ export const STAFF: StaffMember[] = [
     photo: 'staff/kostiantyn-garbar.webp',
   },
   {
-    name: '[Name]',
-    role: 'Sports Director',
-    group: 'directors',
-    bio: '[One line. Races they have directed, or raced.]',
-  },
-  {
     name: 'Simon Schulz',
     role: 'Director of Strategic Partnerships',
     group: 'partnerships',
-    bio: 'Co-founder. [One line on his background.] Your first call if you want to back the team.',
+    bio: 'Co-founder. Experienced entrepreneur in various businesses, including real estate. Your first call if you want to back the team.',
     photo: 'staff/simon-schulz.webp',
   },
   {

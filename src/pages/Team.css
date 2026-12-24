@@ -295,21 +295,20 @@ a.team-rider:hover {
 }
 
 .team-groups {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: var(--space-8) var(--space-5);
 }
 
 .team-group {
-  flex: 1 1 280px;
-  min-width: min(280px, 100%);
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
 }
 
 .team-group--wide {
-  flex: 2 1 560px;
+  grid-column: span 2;
 }
 
 .team-group__title {
@@ -383,6 +382,10 @@ a.team-rider:hover {
 
 /* ---------- Phones ---------- */
 @media (max-width: 720px) {
+  .team-group--wide {
+    grid-column: auto;
+  }
+
   .team-hero__photo {
     /* The whole photo, so nobody at the edges is cut off. */
     min-height: 0;

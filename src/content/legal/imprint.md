@@ -4,12 +4,12 @@
 
 ## Information under § 5 DDG
 
-[Legal name of the team, e.g. club or company name]
+Prolog Cycling e.V.
 [Street and number]
 [Postcode] Leipzig
 Germany
 
-**Represented by:** [Name(s) of the board members or managing directors]
+**Represented by:** Kostiantyn Garbar, Simon Schulz
 
 ## Contact
 
@@ -28,11 +28,6 @@ Phone: [Phone number]
 [VAT identification number under § 27a UStG]
 
 [Delete this section if the team has no VAT ID.]
-
-## Responsible for content under § 18 (2) MStV
-
-[Name]
-[Address]
 
 ## Links to other websites
 

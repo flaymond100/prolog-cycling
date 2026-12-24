@@ -117,7 +117,7 @@ export const PARTNERS: Partner[] = [
     name: 'athleteXhub',
     logo: 'partners/athletexhub.png',
     height: 18,
-    about: '[What they do]',
+    about: 'Connects athletes and brands for sponsorship',
     placement: 'Chest',
     marks: [{ piece: 'front', left: 30.52, top: 24.7, width: 16.88, height: 4.14 }],
   },
