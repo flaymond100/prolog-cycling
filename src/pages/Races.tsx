@@ -2,6 +2,8 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type
 import { useSearchParams } from 'react-router-dom'
 import { useLangT } from '../i18n/useLangT'
 import Seo from '../components/Seo'
+import { raceSchema } from '../data/seo'
+import { localizedPath } from '../i18n/routing'
 import PartnerBand from '../components/PartnerBand'
 import type { OrbitHover } from '../components/RaceOrbit3D'
 import { KICKOFF_PHOTO, photoProps } from '../data/photos'
@@ -17,7 +19,7 @@ const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 /** True while the window is wide enough for the 3D scene. */
 function useWide() {
-  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches)
+  const [wide, setWide] = useState(() => !import.meta.env.SSR && window.matchMedia(WIDE).matches)
   useEffect(() => {
     const query = window.matchMedia(WIDE)
     const onChange = () => setWide(query.matches)
@@ -142,7 +144,12 @@ function RacesView({ races }: { races: Race[] }) {
 
   return (
     <div className="page-races">
-      <Seo title={t('seo.races.title')} description={t('seo.races.description')} lang={lang} />
+      <Seo
+        title={t('seo.races.title')}
+        description={t('seo.races.description')}
+        lang={lang}
+        schema={races.map((r) => raceSchema(r, localizedPath(lang, '/races')))}
+      />
 
       {/* ---------- Featured race + the 3D season road ----------
           On wide screens the Three.js scene fills the whole hero; the title and
