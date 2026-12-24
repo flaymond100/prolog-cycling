@@ -21,7 +21,7 @@ export const STAFF: StaffMember[] = [
     name: 'Kostiantyn Garbar',
     role: 'Sports Director',
     group: 'directors',
-    bio: 'Co-founder and sport scientist, INSCYD certified, TrainingPeaks Coach Level 2. Also writes the software we use in the team.',
+    bio: 'Co-founder, sport scientist and INSCYD certified coach. Also writes the software we use in the team.',
     photo: 'staff/kostiantyn-garbar.webp',
   },
   {
