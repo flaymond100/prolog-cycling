@@ -14,7 +14,7 @@ import { riderName, type Rider } from './riders'
 export const SITE_NAME = 'PROLOG Cycling'
 export const TEAM_NAME = 'Prolog Audare Cycling Team'
 export const SITE_URL = 'https://prolog-cycling.com'
-const DEFAULT_IMAGE = 'og-image.png'
+const DEFAULT_IMAGE = 'og-image-audare.png'
 
 const OG_LOCALES: Record<SupportedLanguage, string> = { en: 'en_US', de: 'de_DE' }
 
