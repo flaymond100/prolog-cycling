@@ -24,6 +24,17 @@ export const KICKOFF_PHOTO: Photo = {
   otherWidths: [1280, 3200, 4537],
 }
 
+/**
+ * The same photo for the top of Home, zoomed out: plain wall was added left and
+ * right (the original has none to spare), the riders are untouched.
+ */
+export const HOME_PHOTO: Photo = {
+  src: 'home/kickoff-wide.webp',
+  width: 2080,
+  height: 870,
+  otherWidths: [1280, 2800, 3600, 5120],
+}
+
 export const TEAM_PHOTO: Photo = {
   src: 'home/team-group.webp',
   width: 2080,

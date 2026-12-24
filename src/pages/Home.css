@@ -117,19 +117,19 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2080 / 1202;
-  /* Leaves room for the headline on the first screen. Never below 40vw, or the
+  aspect-ratio: 2080 / 870;
+  /* Leaves room for the headline on the first screen. Never below 35vw, or the
      crop would cut into faces. Hotspots are placed on the uncropped photo:
      revisit this before setting any in riders.ts. */
-  max-height: max(40vw, calc(100svh - var(--header-h) - 48px));
+  max-height: max(35vw, calc(100svh - var(--header-h) - 100px));
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 30%;
 }
 
 .home-hero__fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--color-espresso) 96%, transparent) 93%);
+  background: linear-gradient(180deg, transparent 72%, var(--color-espresso) 100%);
 }
 
 .home-hero__hotspot {
@@ -166,7 +166,7 @@
 .home-hero__copy {
   position: relative;
   z-index: 5;
-  margin-top: clamp(-150px, -9.6vw, 0px);
+  margin-top: clamp(-90px, -4.8vw, 0px);
   padding: 0 var(--home-gutter) 36px;
   pointer-events: none;
 }

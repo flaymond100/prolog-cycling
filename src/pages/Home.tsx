@@ -8,7 +8,7 @@ import NewsCard from '../components/NewsCard'
 import PartnerBand from '../components/PartnerBand'
 import InstagramFeed from '../components/InstagramFeed'
 import { NEWS } from '../data/news'
-import { KICKOFF_PHOTO, photoProps } from '../data/photos'
+import { HOME_PHOTO, photoProps } from '../data/photos'
 import { RIDERS, riderName } from '../data/riders'
 import { upcomingRaces } from '../data/races'
 import { useRaces } from '../hooks/useRaces'
@@ -37,9 +37,9 @@ function Home() {
       <section className="home-hero">
         <div className="home-hero__photo">
           <img
-            {...photoProps(KICKOFF_PHOTO)}
-            // At least 460px: phones crop the sides to a fixed height.
-            sizes="max(100vw, 460px)"
+            {...photoProps(HOME_PHOTO)}
+            // At least 630px: phones crop the sides to a fixed height.
+            sizes="max(100vw, 630px)"
             alt={t('home.heroPhotoAlt')}
             fetchPriority="high"
           />
