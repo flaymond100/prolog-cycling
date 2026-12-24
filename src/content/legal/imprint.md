@@ -13,6 +13,7 @@ Postal address on request
 ## Contact
 
 Email: [info@prolog-cycling.com](mailto:info@prolog-cycling.com)
+Contact form: [Send us a message](/en/contacts)
 
 ## Links to other websites
 

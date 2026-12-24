@@ -295,9 +295,9 @@ a.team-rider:hover {
 }
 
 .team-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: var(--space-8) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
 }
 
 .team-group {
@@ -305,10 +305,6 @@ a.team-rider:hover {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-}
-
-.team-group--wide {
-  grid-column: span 2;
 }
 
 .team-group__title {
@@ -320,17 +316,21 @@ a.team-rider:hover {
 
 .team-group__people {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 40px;
 }
 
+/* Portrait beside the text, so the three rows stay short. */
 .team-person {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-4);
 }
 
 .team-person__photo {
+  flex: none;
+  width: 150px;
+  box-sizing: border-box;
   position: relative;
   display: block;
   aspect-ratio: 1 / 1;
@@ -348,6 +348,7 @@ a.team-rider:hover {
 }
 
 .team-person__text {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -368,6 +369,13 @@ a.team-rider:hover {
   text-wrap: pretty;
 }
 
+/* Too narrow for three people side by side. */
+@media (max-width: 1100px) {
+  .team-group__people {
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  }
+}
+
 /* ---------- Scroll reveal (Reveal component) ---------- */
 .reveal {
   opacity: 0;
@@ -385,10 +393,6 @@ a.team-rider:hover {
   /* The whole photo, so nobody at the edges is cut off. */
   .team-hero__photo {
     aspect-ratio: 2080 / 1271;
-  }
-
-  .team-group--wide {
-    grid-column: auto;
   }
 
   .team-hero__fade {
@@ -480,14 +484,7 @@ a.team-rider:hover {
     gap: var(--space-7);
   }
 
-  /* Portrait beside the text, so six people don't take six screens. */
-  .team-person {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-
   .team-person__photo {
-    flex: none;
     width: 112px;
   }
 

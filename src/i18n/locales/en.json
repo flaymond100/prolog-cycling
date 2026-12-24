@@ -103,7 +103,7 @@
     "allRaces": "All {{count}} races",
     "staffHeading": "The people behind them",
     "meetStaff": "Meet the staff",
-    "portrait": "Portrait",
+    "portrait": "Photo to come",
     "newsHeading": "News from the team",
     "allNews": "All news",
     "roadmapHeading": "Our plan for the next six years",
@@ -420,12 +420,11 @@
     "joinButton": "Join the waiting list",
     "staffHeading": "The people behind them",
     "groups": {
-      "directors": "Sports director",
-      "partnerships": "Partnerships",
-      "social": "Social media team",
+      "directors": "Directors",
+      "social": "Social media",
       "medical": "Medical"
     },
-    "portrait": "Portrait",
+    "portrait": "Photo to come",
     "statRiders": "riders",
     "statSeason": "first season"
   },

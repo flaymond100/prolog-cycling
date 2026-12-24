@@ -159,7 +159,7 @@ function Team() {
             {STAFF_GROUPS.map((group) => {
               const people = STAFF.filter((person) => person.group === group)
               return (
-                <div key={group} className={`team-group${people.length > 1 ? ' team-group--wide' : ''}`}>
+                <div key={group} className="team-group">
                   <h3 className="team-group__title">{t(`team.groups.${group}`)}</h3>
                   <div className="team-group__people">
                     {people.map((person, i) => (

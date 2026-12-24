@@ -1,5 +1,5 @@
 /** Staff on Home ("The people behind them") and the Team page, grouped by role there. */
-export type StaffGroup = 'directors' | 'partnerships' | 'social' | 'medical'
+export type StaffGroup = 'directors' | 'social' | 'medical'
 
 export interface StaffMember {
   name: string
@@ -13,8 +13,8 @@ export interface StaffMember {
   focus?: string
 }
 
-/** Team page order of the groups. */
-export const STAFF_GROUPS: StaffGroup[] = ['directors', 'partnerships', 'social', 'medical']
+/** The groups on the Team page, one row each. */
+export const STAFF_GROUPS: StaffGroup[] = ['directors', 'social', 'medical']
 
 export const STAFF: StaffMember[] = [
   {
@@ -27,7 +27,7 @@ export const STAFF: StaffMember[] = [
   {
     name: 'Simon Schulz',
     role: 'Director of Strategic Partnerships',
-    group: 'partnerships',
+    group: 'directors',
     bio: 'Co-founder and an experienced entrepreneur in various businesses, including real estate. If you want to support the team, talk to Simon first.',
     photo: 'staff/simon-schulz.webp',
   },
@@ -45,6 +45,13 @@ export const STAFF: StaffMember[] = [
     group: 'social',
     bio: 'Designs our posts and graphics, and how the team looks.',
     photo: 'staff/anastasia.webp',
+  },
+  {
+    name: 'Tim Firsche',
+    role: 'Videographer & Race Support',
+    group: 'social',
+    bio: 'Makes our videos and helps the team on race days.',
+    photo: 'staff/tim-firsche.webp',
   },
   {
     name: 'Dr. Martin Deile',
