@@ -132,3 +132,10 @@
   border: 2px solid var(--color-border-strong);
   box-sizing: border-box;
 }
+
+/* Two images on neighbouring lines in the Markdown sit side by side. */
+.news-prose p:has(> img + img) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
