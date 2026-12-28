@@ -28,7 +28,7 @@ function Join() {
               {t('join.formButton')}
               <span className="visually-hidden"> {t('join.opensNewTab')}</span>
             </a>
-            <Link to={localizedPath(lang, '/team')} className="btn join-btn--light">
+            <Link to={localizedPath(lang, '/team')} className="btn btn--light">
               {t('join.meetSquad')}
             </Link>
           </div>

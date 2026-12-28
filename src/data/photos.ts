@@ -61,6 +61,17 @@ export const riderPhoto = (name: string): Photo => ({
   otherWidths: [640, 1920],
 })
 
+/**
+ * Her portrait without its background and with the gold outline drawn around
+ * her, framed like the 4:5 original, saved as public/riders/<name>-cutout.webp (960px) and -cutout-640.webp.
+ */
+export const riderCutout = (name: string): Photo => ({
+  src: `riders/${name}-cutout.webp`,
+  width: 960,
+  height: 1200,
+  otherWidths: [640],
+})
+
 export function photoProps(photo: Photo) {
   const src = `${import.meta.env.BASE_URL}${photo.src}`
   const versions = photo.otherWidths.map((w) => `${src.replace('.webp', `-${w}.webp`)} ${w}w`)

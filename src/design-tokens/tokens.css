@@ -78,7 +78,7 @@
   --color-border: #DBD6C8;
   --color-border-strong: #000000;
   --color-ink: #000000;
-  --color-ink-muted: #555555;
+  --color-ink-muted: #433A32;   /* espresso at 85% on cream */
   --color-primary: #000000;
   --color-primary-deep: #4D4D4D;
   --color-bold-bg: #000000;
@@ -125,9 +125,10 @@
   --space-8: 56px;
   --space-9: 96px;
 
-  /* Radius — straight-line system: keep near 0 */
+  /* Radius — straight-line system: keep near 0, except buttons */
   --radius-none: 0px;
   --radius-sm: 2px;
+  --radius-md: 8px;  /* every button */
 
   /* Shadow */
   --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.12);

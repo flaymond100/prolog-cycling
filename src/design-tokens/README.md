@@ -27,7 +27,7 @@ These are **high-fidelity design references** (colors, type, spacing are final c
 | `--color-border` | #DBD6C8 | hairline rules, dividers |
 | `--color-border-strong` | #000000 | bordered boxes (logo, inputs), focus rules |
 | `--color-ink` | #000000 | headlines, primary text |
-| `--color-ink-muted` | #555555 | body copy, secondary labels |
+| `--color-ink-muted` | #433A32 | body copy, secondary labels (espresso at 85% on cream) |
 | `--color-primary` | #000000 | links, CTAs |
 | `--color-primary-deep` | #4D4D4D | link/nav hover |
 | `--color-bold-bg` | #000000 | bold hero background (alternate style) |
@@ -51,7 +51,7 @@ Palette stays to these values — don't introduce new accents; add a token here 
 Scale in `tokens.css` under `--text-*`.
 
 ## Spacing & shape
-8px base spacing scale (`--space-1` = 4px … `--space-9` = 96px). Straight lines over rounding: default radius is 0–2px (`--radius-sm`); avoid large border-radius and soft blob shapes. Bold 2px black borders (`--color-border-strong`) box off key elements (logo, hero) instead of shadows or color.
+8px base spacing scale (`--space-1` = 4px … `--space-9` = 96px). Straight lines over rounding: default radius is 0–2px (`--radius-sm`), except buttons, which are slightly rounded (`--radius-md`, 8px); avoid large border-radius and soft blob shapes. Bold 2px black borders (`--color-border-strong`) box off key elements (logo, hero) instead of shadows or color.
 
 ## Source designs
 See `Cycling Team Landing Concepts.dc.html` in the parent project for the full explored options (2A/2B/2C font pairings, 3A bold hero).

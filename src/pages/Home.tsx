@@ -9,7 +9,7 @@ import PartnerBand from '../components/PartnerBand'
 import InstagramFeed from '../components/InstagramFeed'
 import { NEWS } from '../data/news'
 import { HOME_PHOTO, photoProps } from '../data/photos'
-import { RIDERS, riderName } from '../data/riders'
+import { PHOTO_DAY, RIDERS, riderName } from '../data/riders'
 import { upcomingRaces } from '../data/races'
 import { useRaces } from '../hooks/useRaces'
 import { STAFF } from '../data/staff'
@@ -88,7 +88,7 @@ function Home() {
                   {rider.photo ? (
                     <img {...photoProps(rider.photo)} sizes="34vw" alt="" loading="lazy" />
                   ) : (
-                    <span className="home-slot">{t('home.photoToCome')}</span>
+                    <span className="home-slot">{t(PHOTO_DAY ? 'home.photoComing' : 'home.photoToCome', { date: PHOTO_DAY })}</span>
                   )}
                 </span>
                 <span className="home-rider__first">{rider.first}</span>

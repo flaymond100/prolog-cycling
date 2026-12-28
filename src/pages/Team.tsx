@@ -6,7 +6,7 @@ import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import PartnerBand from '../components/PartnerBand'
 import { TEAM_HERO_PHOTO, photoProps } from '../data/photos'
-import { RIDERS } from '../data/riders'
+import { PHOTO_DAY, RIDERS } from '../data/riders'
 import { STAFF, STAFF_GROUPS } from '../data/staff'
 import { PAGE_READY } from '../data/site'
 import './Team.css'
@@ -105,7 +105,7 @@ function Team() {
                     {rider.photo ? (
                       <img {...photoProps(rider.photo)} sizes="(max-width: 720px) 50vw, 400px" alt="" loading="lazy" />
                     ) : (
-                      <span className="team-slot">{t('team.photoToCome')}</span>
+                      <span className="team-slot">{t(PHOTO_DAY ? 'team.photoComing' : 'team.photoToCome', { date: PHOTO_DAY })}</span>
                     )}
                   </span>
                   <span className="team-rider__body">
@@ -171,7 +171,6 @@ function Team() {
                                 src={asset(person.photo)}
                                 alt={person.name}
                                 loading="lazy"
-                                style={person.focus ? { objectPosition: person.focus } : undefined}
                               />
                             ) : (
                               <span className="team-slot">{t('team.portrait')}</span>

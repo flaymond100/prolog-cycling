@@ -1,16 +1,16 @@
 /* Full-bleed bands, like the other redesigned pages. */
 .page-races {
-  --races-gutter: clamp(16px, 4vw, 56px);
+  --races-gutter: var(--shell-gutter);
   --races-rule: color-mix(in srgb, var(--color-on-dark-muted) 70%, var(--color-espresso));
 
   display: flex;
   flex-direction: column;
-  margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-7));
+  margin: calc(-1 * var(--space-8)) calc(-1 * var(--shell-gutter));
   color: var(--color-ink);
 }
 
 .races-wrap {
-  max-width: 1240px;
+  max-width: var(--shell-max);
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
@@ -86,6 +86,7 @@
   padding: 0;
   box-sizing: border-box;
   border: 2px solid var(--color-white);
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-white);
   cursor: pointer;
@@ -93,8 +94,9 @@
 }
 
 .races-hero__arrows button:hover {
-  background: var(--color-white);
-  color: var(--color-espresso);
+  border-color: var(--color-gold);
+  background: var(--color-espresso);
+  color: var(--color-white);
 }
 
 .races-feature {
@@ -310,7 +312,7 @@
   z-index: 3;
   top: var(--space-6);
   bottom: var(--space-5);
-  right: max(var(--races-gutter), calc((100% - 1240px) / 2));
+  right: max(var(--races-gutter), calc((100% - var(--shell-max)) / 2));
   width: min(440px, 38%);
   display: flex;
   flex-direction: column;
@@ -346,6 +348,7 @@
   min-height: 48px;
   padding: 0 14px 0 8px;
   border: 2px solid var(--color-white);
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-white);
   font: 600 15px/1 var(--font-body);
@@ -367,6 +370,7 @@
   padding: 0;
   box-sizing: border-box;
   border: 2px solid var(--color-white);
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-white);
   cursor: pointer;
@@ -375,8 +379,9 @@
 
 .races-detail__back:hover,
 .races-detail__arrows button:hover {
-  background: var(--color-white);
-  color: var(--color-espresso);
+  border-color: var(--color-gold);
+  background: var(--color-espresso);
+  color: var(--color-white);
 }
 
 .races-detail__body {
@@ -570,7 +575,7 @@
 
 @media (max-width: 720px) {
   .races-hero {
-    padding: var(--space-5) var(--space-4) 20px;
+    padding: var(--space-5) var(--races-gutter) 20px;
   }
 
   .races-hero__inner {
@@ -635,7 +640,7 @@
   }
 
   .races-band {
-    padding: var(--space-6) var(--space-4) 56px;
+    padding: var(--space-6) var(--races-gutter) 56px;
   }
 
   .races-stack {
