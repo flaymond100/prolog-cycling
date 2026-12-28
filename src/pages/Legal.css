@@ -1,7 +1,8 @@
-/* Imprint and Privacy: a narrow column of running text on the page surface. */
+/* Imprint and Privacy: a narrow column of running text on the page surface,
+   starting at the same left edge as every other page. */
 .page-legal {
-  display: flex;
-  justify-content: center;
+  max-width: var(--shell-max);
+  margin: 0 auto;
   padding: var(--space-6) 0 var(--space-8);
 }
 

@@ -1,15 +1,15 @@
 /* Full-bleed bands, like Home: cancel .site-content's padding. */
 .page-team {
-  --team-gutter: clamp(16px, 4vw, 56px);
+  --team-gutter: var(--shell-gutter);
 
   display: flex;
   flex-direction: column;
-  margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-7));
+  margin: calc(-1 * var(--space-8)) calc(-1 * var(--shell-gutter));
   color: var(--color-ink);
 }
 
 .team-wrap {
-  max-width: 1240px;
+  max-width: var(--shell-max);
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
@@ -107,7 +107,9 @@
   color: var(--color-white);
 }
 
+/* Bigger, so "squad" is exactly as wide as "The 2027" above it. */
 .team-hero__title span {
+  font-size: 1.32em;
   color: var(--color-gold);
 }
 
@@ -267,16 +269,15 @@ a.team-rider:hover {
   padding-block: 56px;
 }
 
+/* The button comes right after the message, on the same left edge. */
 .team-cta {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5) 48px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
 }
 
 .team-cta__text {
-  flex: 1 1 420px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -316,11 +317,11 @@ a.team-rider:hover {
 
 .team-group__people {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
   gap: var(--space-6) var(--space-5);
 }
 
-/* Big portrait on top; name, role and description underneath. */
+/* Same card size and portrait shape as the riders; name, role and description underneath. */
 .team-person {
   display: flex;
   flex-direction: column;
@@ -330,8 +331,7 @@ a.team-rider:hover {
 .team-person__photo {
   position: relative;
   display: block;
-  aspect-ratio: 1 / 1;
-  border: 2px solid var(--color-black);
+  aspect-ratio: 4 / 5;
   overflow: hidden;
 }
 
@@ -365,13 +365,6 @@ a.team-rider:hover {
   text-wrap: pretty;
 }
 
-/* Too narrow for three people side by side. */
-@media (max-width: 760px) {
-  .team-group__people {
-    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  }
-}
-
 /* ---------- Scroll reveal (Reveal component) ---------- */
 .reveal {
   opacity: 0;
@@ -397,7 +390,7 @@ a.team-rider:hover {
 
   .team-hero__copy {
     margin-top: -12px;
-    padding: 0 var(--space-4) 18px;
+    padding: 0 var(--team-gutter) 18px;
   }
 
   .team-hero__title {
@@ -433,7 +426,7 @@ a.team-rider:hover {
   }
 
   .team-band {
-    padding: 56px var(--space-4);
+    padding: 56px var(--team-gutter);
   }
 
   .team-band--riders {
@@ -482,6 +475,11 @@ a.team-rider:hover {
 
   .team-group__title {
     font-size: 20px;
+  }
+
+  .team-group__people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-3);
   }
 
   .team-person h4 {

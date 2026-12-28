@@ -3,11 +3,11 @@
 .page-partners {
   display: flex;
   flex-direction: column;
-  margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-7));
+  margin: calc(-1 * var(--space-8)) calc(-1 * var(--shell-gutter));
 }
 
 .pp-band {
-  padding: var(--space-9) var(--space-7);
+  padding: var(--space-9) var(--shell-gutter);
   background: var(--color-surface);
 }
 
@@ -21,7 +21,7 @@
 }
 
 .pp-container {
-  max-width: 1100px;
+  max-width: var(--shell-max);
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
@@ -156,61 +156,13 @@
 .pp-callout {
   margin-top: var(--space-7);
   padding: var(--space-5) var(--space-6);
-  background: var(--color-ink);
-  color: var(--color-white);
+  background: var(--color-gold);
+  color: var(--color-espresso);
   font: var(--text-body-lg);
-  border: 2px solid var(--color-border-strong);
 }
 
 .pp-callout--dark {
   background: var(--color-deep-blue);
-  border-color: var(--color-deep-blue);
-}
-
-/* Buttons */
-.pp-button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-5);
-  border: 2px solid var(--color-border-strong);
-  font: 600 14px var(--font-body);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  cursor: pointer;
-}
-
-.pp-button--gold {
-  background: var(--color-gold);
-  border-color: var(--color-gold);
-  color: var(--color-espresso);
-}
-
-.pp-button--gold:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(226, 187, 122, 0.35);
-}
-
-.pp-button--ghost {
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.4);
-  color: var(--color-white);
-}
-
-.pp-button--ghost:hover {
-  border-color: var(--color-white);
-}
-
-.pp-button--outline {
-  background: transparent;
-  border-color: var(--color-border-strong);
-  color: var(--color-ink);
-}
-
-.pp-button--outline:hover {
-  background: var(--color-ink);
   color: var(--color-white);
 }
 
@@ -219,7 +171,8 @@
   padding-top: var(--space-9);
   padding-bottom: var(--space-9);
   position: relative;
-  border-left: var(--space-2) solid var(--color-gold);
+  /* Drawn inside, so it doesn't push the text off the shared left edge. */
+  box-shadow: inset var(--space-2) 0 0 var(--color-gold);
 }
 
 .pp-hero-title {
@@ -245,16 +198,22 @@
 /* Opportunity */
 .pp-opportunity {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: var(--space-8);
-  align-items: start;
+}
+
+/* The bars grow to the height of the numbers beside them. */
+.pp-chart {
+  display: flex;
+  flex-direction: column;
 }
 
 .pp-chart-bars {
   display: flex;
   align-items: flex-end;
   gap: var(--space-5);
-  height: 220px;
+  flex: 1;
+  min-height: 260px;
   padding-bottom: var(--space-3);
   border-bottom: 2px solid var(--color-border-strong);
 }
@@ -292,13 +251,22 @@
   color: var(--color-ink-muted);
 }
 
+/* Two numbers stacked, the third one tall beside them. */
 .pp-stat-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: repeat(2, minmax(190px, 1fr));
   gap: var(--space-5);
 }
 
 .pp-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+  border-radius: var(--radius-md);
   padding: var(--space-5);
   background: var(--color-surface-alt);
   border: 1px solid var(--color-border);
@@ -316,9 +284,17 @@
   filter: none;
 }
 
+.pp-stat--tall {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.pp-stat--tall .counter-value {
+  font-size: clamp(110px, 13vw, 190px);
+}
+
 .pp-stat-label {
-  display: block;
-  margin-top: var(--space-2);
+  max-width: 9em;
   font: var(--text-body-sm);
   color: var(--color-ink-muted);
 }
@@ -352,6 +328,8 @@
   flex: none;
   width: 36px;
   height: 36px;
+  /* Centres the circle on the first line of the heading beside it. */
+  margin-top: -5px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -361,10 +339,11 @@
   font: 600 15px var(--font-body);
 }
 
-.pp-num--outline {
-  background: transparent;
-  border: 2px solid var(--color-border-strong);
-  color: var(--color-ink);
+/* Cards numbered like the list in "The Problem": circle left, text right. */
+.pp-card--numbered {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
 }
 
 .pp-num--gold {
@@ -375,7 +354,7 @@
   font: 600 28px var(--font-hero);
   width: auto;
   height: auto;
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-3);
 }
 
 /* Split layout (What We Are) */
@@ -490,6 +469,7 @@
 }
 
 .pp-card h3 {
+  color: var(--color-ink);
   font: 600 22px var(--font-body);
   margin: 0 0 var(--space-2);
 }
@@ -498,6 +478,10 @@
   margin: 0;
   font: var(--text-body-md);
   color: var(--color-ink-muted);
+}
+
+.pp-card--dark h3 {
+  color: var(--color-white);
 }
 
 .pp-card--dark p {
@@ -581,8 +565,18 @@
 }
 
 .pp-tier h3 {
+  color: var(--color-ink);
   font: 600 22px var(--font-body);
   margin: 0 0 var(--space-1);
+}
+
+.pp-tier-rows strong {
+  color: var(--color-ink);
+}
+
+.pp-tier--highlight h3,
+.pp-tier--highlight .pp-tier-rows strong {
+  color: var(--color-white);
 }
 
 .pp-tier-commitment {
@@ -622,12 +616,12 @@
 }
 
 .pp-tier--highlight .pp-tier-rows span {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-on-dark-muted);
 }
 
 .pp-tier-slots {
-  font: 600 13px var(--font-body);
-  color: var(--color-primary-deep);
+  font: 600 16px var(--font-body);
+  color: var(--color-ink-muted);
   margin: 0 0 var(--space-5);
 }
 
@@ -635,7 +629,7 @@
   color: var(--color-gold);
 }
 
-.pp-tier .pp-button {
+.pp-tier .btn {
   align-self: flex-start;
 }
 
@@ -739,11 +733,11 @@
 
 @media (max-width: 640px) {
   .pp-band {
-    padding: var(--space-7) var(--space-4);
+    padding: var(--space-7) var(--shell-gutter);
   }
 
   .pp-hero {
-    border-left-width: var(--space-1);
+    box-shadow: inset var(--space-1) 0 0 var(--color-gold);
   }
 
   .pp-grid-2,

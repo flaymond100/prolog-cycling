@@ -1,17 +1,14 @@
 /* Shared by the /news list (News.tsx) and the article page
    (NewsArticle.tsx). Card styles live with the card in NewsCard.css. */
 
-/* The list needs more room than the 720px reading column for a 3-up grid. */
-.page-news {
-  max-width: 1160px;
-}
-
 .news-intro {
   max-width: 620px;
   font: var(--text-body-md);
 }
 
-.news-list {
+/* The list needs more room than the 720px reading column for a 3-up grid. */
+.page > .news-list {
+  max-width: none;
   justify-content: start;
   margin-top: var(--space-7);
 }

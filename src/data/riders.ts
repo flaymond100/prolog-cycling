@@ -1,4 +1,4 @@
-import { riderPhoto, type Photo } from './photos'
+import { riderCutout, riderPhoto, type Photo } from './photos'
 
 /**
  * The 2027 squad. Shown in surname order (there are no jersey numbers).
@@ -30,6 +30,8 @@ export interface Rider {
   story: { team: string; season?: string; funFact: string; more?: string }
   /** Her portrait: rider cards and the top of her profile. */
   photo?: Photo
+  /** Her portrait cut out of its background, for the cover of her profile. */
+  cutout?: Photo
   /** A second picture, beside the story on her profile. */
   storyPhoto?: Photo
   /**
@@ -40,8 +42,21 @@ export interface Rider {
   hotspot?: { area: { left: number; top: number }; label: { left: number; top: number }; front?: boolean }
 }
 
+/**
+ * When the riders without a picture get theirs, e.g. '15 Jan': shown as "Photo
+ * coming 15 Jan". Empty until the team has a date ("Photo coming soon").
+ */
+export const PHOTO_DAY = ''
+
 /** Both of her pictures, saved as <slug> and <slug>-2 under public/riders/. */
-const photos = (slug: string) => ({ photo: riderPhoto(slug), storyPhoto: riderPhoto(`${slug}-2`) })
+const photos = (slug: string) => ({
+  photo: riderPhoto(slug),
+  storyPhoto: riderPhoto(`${slug}-2`),
+  cutout: riderCutout(slug),
+})
+
+/** The cover is cut from her second picture, so the first one goes beside the story. */
+const photosCoverFromSecond = (slug: string) => ({ ...photos(slug), storyPhoto: riderPhoto(slug) })
 
 const SQUAD: Rider[] = [
   {
@@ -75,7 +90,7 @@ const SQUAD: Rider[] = [
       funFact: 'I would ride the same route three times a week just to see donkeys. They are my favourite animals.',
       more: 'I also fit the cyclist stereotype: if I don’t get my coffee in the morning, it’s going to be a tough day.',
     },
-    ...photos('greta-roehrs'),
+    ...photosCoverFromSecond('greta-roehrs'),
   },
   {
     slug: 'hanna-baehr',
@@ -123,7 +138,7 @@ const SQUAD: Rider[] = [
       season: 'To learn a lot through structured training and gain experience racing as part of a team.',
       funFact: 'I’ve been a lifeguard for many years and teach kids to swim from the age of five. Casual cycling, on the other hand, was something I never really liked, until I tried road cycling. After that, I was hooked.',
     },
-    ...photos('jasmin-brosius'),
+    ...photosCoverFromSecond('jasmin-brosius'),
   },
   {
     slug: 'fiona-klinner',
@@ -217,7 +232,7 @@ const SQUAD: Rider[] = [
       season: 'To grow both as an individual and as a team. To keep improving, get stronger and faster, and push my limits.',
       funFact: 'I used to do ballet and danced for around 15 years. I’m also really good at solving sudokus.',
     },
-    ...photos('hannah-luisa-liepert'),
+    ...photosCoverFromSecond('hannah-luisa-liepert'),
   },
 ]
 

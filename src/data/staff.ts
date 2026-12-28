@@ -7,10 +7,11 @@ export interface StaffMember {
   group: StaffGroup
   /** One or two lines for the Team page. */
   bio: string
-  /** Square-cropped portrait under public/; none shows a branded placeholder. */
+  /**
+   * 4:5 portrait under public/, everyone on the same grey backdrop and at the
+   * same size; none shows a branded placeholder.
+   */
   photo?: string
-  /** CSS object-position for the square crop (default "50% 10%"). */
-  focus?: string
 }
 
 /** The groups on the Team page, one row each. */
@@ -37,7 +38,6 @@ export const STAFF: StaffMember[] = [
     group: 'social',
     bio: 'Plans and publishes everything you see on our channels.',
     photo: 'staff/karyna.webp',
-    focus: '50% 30%',
   },
   {
     name: 'Anastasia',

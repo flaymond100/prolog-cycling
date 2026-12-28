@@ -130,7 +130,7 @@ function ContactForm({ className }: { className?: string }) {
         </p>
       )}
 
-      <button type="submit" className="contact-form-submit" disabled={status === 'submitting'}>
+      <button type="submit" className="btn btn--dark contact-form-submit" disabled={status === 'submitting'}>
         {status === 'submitting' ? t('contacts.form.submitting') : t('contacts.form.submit')}
       </button>
     </form>

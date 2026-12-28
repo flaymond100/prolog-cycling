@@ -68,10 +68,16 @@ code {
   background: var(--color-surface-alt);
 }
 
+/* Text pages share the shell's grid: the left edge lines up with the logo, and
+   the text keeps a readable width. */
 .page {
-  max-width: 720px;
+  max-width: var(--shell-max);
   margin: 0 auto;
   text-align: left;
+}
+
+.page > * {
+  max-width: 720px;
 }
 
 .contact-list {

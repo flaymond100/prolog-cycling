@@ -65,10 +65,10 @@ function Partners() {
           <h1 className="pp-hero-title">{t('partners.hero.title')}</h1>
           <p className="pp-hero-sub">{t('partners.hero.subtitle')}</p>
           <div className="pp-hero-actions">
-            <a href="#roadmap" className="pp-button pp-button--ghost">
+            <a href="#roadmap" className="btn btn--light">
               {t('partners.hero.seeRoadmap')}
             </a>
-            <Link to={localizedPath(lang, '/contacts')} className="pp-button pp-button--gold">
+            <Link to={localizedPath(lang, '/contacts')} className="btn btn--gold">
               {t('partners.hero.becomePartner')} <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
@@ -106,7 +106,7 @@ function Partners() {
                 <Counter to={15} />
                 <span className="pp-stat-label">{t('partners.opportunity.stats.worldTeams')}</span>
               </Reveal>
-              <Reveal className="pp-stat" delay={320}>
+              <Reveal className="pp-stat pp-stat--tall" delay={320}>
                 <Counter to={7} />
                 <span className="pp-stat-label">{t('partners.opportunity.stats.proTeams')}</span>
               </Reveal>
@@ -198,10 +198,12 @@ function Partners() {
 
           <div className="pp-grid-2">
             {WHY_US_IDS.map((id, i) => (
-              <Reveal key={id} delay={i * 90} className="pp-card">
-                <span className="pp-num pp-num--outline">{i + 1}</span>
-                <h3>{t(`partners.whyUs.items.${id}.title`)}</h3>
-                <p>{t(`partners.whyUs.items.${id}.body`)}</p>
+              <Reveal key={id} delay={i * 90} className="pp-card pp-card--numbered">
+                <span className="pp-num">{i + 1}</span>
+                <div>
+                  <h3>{t(`partners.whyUs.items.${id}.title`)}</h3>
+                  <p>{t(`partners.whyUs.items.${id}.body`)}</p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -287,7 +289,7 @@ function Partners() {
                   ))}
                 </ul>
                 <p className="pp-tier-slots">{t(`partners.tiers.${tier.id}.slots`)}</p>
-                <a href={MAILTO} className={`pp-button ${tier.highlight ? 'pp-button--gold' : 'pp-button--outline'}`}>
+                <a href={MAILTO} className={`btn${tier.highlight ? ' btn--gold' : ''}`}>
                   {t('partners.tiers.enquire')} <span aria-hidden="true">&rarr;</span>
                 </a>
               </Reveal>
@@ -365,7 +367,7 @@ function Partners() {
             </h2>
             <p className="pp-closing-sub">{t('partners.closing.subtitle')}</p>
             <div className="pp-hero-actions">
-              <a href={MAILTO} className="pp-button pp-button--gold">
+              <a href={MAILTO} className="btn btn--gold">
                 {CONTACT_EMAIL}
               </a>
             </div>

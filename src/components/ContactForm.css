@@ -67,30 +67,7 @@
 }
 
 .contact-form-submit {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
   align-self: flex-start;
-  padding: var(--space-3) var(--space-5);
-  border: 2px solid var(--color-border-strong);
-  background: var(--color-ink);
-  color: var(--color-white);
-  font: 600 14px var(--font-body);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.contact-form-submit:hover:not(:disabled) {
-  background: var(--color-white);
-  color: var(--color-ink);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
-}
-
-.contact-form-submit:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 @media (max-width: 640px) {

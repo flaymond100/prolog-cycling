@@ -98,7 +98,8 @@
     "heroTitleLine2": "Season one.",
     "heroPhotoAlt": "Nine of our riders at the kick-off in Leipzig",
     "ridersLabel": "All {{count}} riders",
-    "photoToCome": "Photo to come",
+    "photoToCome": "Photo coming soon",
+    "photoComing": "Photo coming {{date}}",
     "racesHeading": "Where we race in 2027",
     "allRaces": "All {{count}} races",
     "staffHeading": "The people behind them",
@@ -140,7 +141,8 @@
     "becomePartner": "Become a partner",
     "instagramHeading": "@prologcycling",
     "followUs": "Follow us",
-    "loadInstagram": "Load Instagram posts",
+    "loadInstagram": "Load the latest posts",
+    "instagramTileLabel": "See more on our Instagram",
     "loadInstagramNote": "This connects your browser to Behold and Instagram, which receive your IP address."
   },
   "partners": {
@@ -263,11 +265,11 @@
       "heading": "A media package you can measure",
       "items": [
         "Guaranteed monthly impressions and watch-time, and we report them to you.",
-        "Your product as a natural part of our content.",
+        "Your name in a story you can tell inside your company for the next ten years.",
         "You can use the content we produce.",
-        "Our athletes for your own campaigns.",
+        "Your product as a natural part of our content.",
         "Community events and rider appearances.",
-        "Your name in a story you can tell inside your company for the next ten years."
+        "Our athletes for your own campaigns."
       ],
       "callout": "The contract says how much media we deliver, so you don't have to hope for exposure."
     },
@@ -401,6 +403,7 @@
     "backHome": "Back to home"
   },
   "partnerBand": {
+    "newTab": "(opens in a new tab)",
     "label": "Our partners"
   },
   "team": {
@@ -414,7 +417,8 @@
     },
     "ridersHeading": "The start list",
     "ridersIntro": "These are the 11 riders racing for us in 2027. Pick one to read her story.",
-    "photoToCome": "Photo to come",
+    "photoToCome": "Photo coming soon",
+    "photoComing": "Photo coming {{date}}",
     "joinHeading": "We pick riders on data, not connections",
     "joinText": "The 2027 squad is full, but you can join the waiting list. It's the first place we look for 2028.",
     "joinButton": "Join the waiting list",
@@ -431,7 +435,8 @@
   "rider": {
     "back": "Back to the start list",
     "photoAlt": "{{name}} in the team sweater",
-    "photoToCome": "Photo to come",
+    "photoToCome": "Photo coming soon",
+    "photoComing": "Photo coming {{date}}",
     "from": "From",
     "livesIn": "Lives in",
     "born": "Born",
@@ -471,7 +476,7 @@
     "visitSponsor": "Visit Audare",
     "readStory": "Read the story",
     "kitHeading": "Find them on the kit",
-    "kitIntro": "Here you can see where each partner is on our kit.",
+    "kitIntro": "Pick a partner, or a logo on the kit, to see where they ride with us.",
     "helmetAlt": "Team helmet by Limar",
     "frontAlt": "Team jersey, front",
     "backAlt": "Team jersey, back",

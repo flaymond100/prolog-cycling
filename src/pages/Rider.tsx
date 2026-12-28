@@ -6,7 +6,7 @@ import { breadcrumbs, riderSchema } from '../data/seo'
 import PartnerBand from '../components/PartnerBand'
 import NotFound from './NotFound'
 import { TEAM_PHOTO, photoProps } from '../data/photos'
-import { RIDERS, findRider, riderName } from '../data/riders'
+import { PHOTO_DAY, RIDERS, findRider, riderName } from '../data/riders'
 import './Rider.css'
 
 const STORY_QUESTIONS = ['team', 'season', 'funFact', 'more'] as const
@@ -60,15 +60,17 @@ function Rider() {
             </div>
           </div>
           <div className="rider-hero__photo">
-            {rider.photo ? (
+            {rider.cutout ? (
               <img
-                {...photoProps(rider.photo)}
-                sizes="(max-width: 1100px) 100vw, 560px"
+                {...photoProps(rider.cutout)}
+                sizes="(max-width: 720px) 90vw, 520px"
                 alt={t('rider.photoAlt', { name })}
                 fetchPriority="high"
               />
             ) : (
-              <span className="rider-slot">{t('rider.photoToCome')}</span>
+              <div className="rider-hero__mark">
+                <span>{t(PHOTO_DAY ? 'rider.photoComing' : 'rider.photoToCome', { date: PHOTO_DAY })}</span>
+              </div>
             )}
           </div>
         </div>
