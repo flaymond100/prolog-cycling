@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLangT } from '../i18n/useLangT'
 import { INSTAGRAM_URL } from '../data/site'
 import './InstagramFeed.css'
@@ -30,45 +30,51 @@ function loadBehold() {
 }
 
 /**
- * A still preview of our own photos linking to Instagram. The real latest posts
- * load only when the visitor asks for them: nothing is requested from Behold or Instagram before the click (privacy).
+ * The latest Instagram posts, loaded from Behold as soon as the page opens. Our
+ * own photos hold the place until the posts are drawn, and stay when a content
+ * blocker or an outage keeps them away.
  */
 function InstagramFeed() {
   const { t } = useLangT()
-  const [loaded, setLoaded] = useState(false)
+  const feedRef = useRef<HTMLElement>(null)
+  const [shown, setShown] = useState(false)
 
-  if (loaded) return <behold-widget feed-id={BEHOLD_FEED_ID} />
+  useEffect(() => {
+    loadBehold()
+    const feed = feedRef.current
+    if (!feed) return
+    // The widget reports nothing when it is ready, so watch it grow. A real
+    // feed is far taller than an error line.
+    const observer = new ResizeObserver(() => {
+      if (feed.offsetHeight < 120) return
+      setShown(true)
+      observer.disconnect()
+    })
+    observer.observe(feed)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <div className="insta">
+      <behold-widget ref={feedRef} feed-id={BEHOLD_FEED_ID} />
       {/* One link for screen readers and the keyboard; the other tiles repeat it. */}
-      <ul className="insta__tiles">
-        {TILES.map((tile, i) => (
-          <li key={tile.src} aria-hidden={i > 0 || undefined}>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" tabIndex={i > 0 ? -1 : undefined}>
-              <img
-                src={asset(tile.src)}
-                alt={i === 0 ? t('home.instagramTileLabel') : ''}
-                loading="lazy"
-                style={tile.focus ? { objectPosition: tile.focus } : undefined}
-              />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div className="insta__load">
-        <button
-          type="button"
-          className="btn"
-          onClick={() => {
-            loadBehold()
-            setLoaded(true)
-          }}
-        >
-          {t('home.loadInstagram')}
-        </button>
-        <p>{t('home.loadInstagramNote')}</p>
-      </div>
+      {!shown && (
+        <ul className="insta__tiles">
+          {TILES.map((tile, i) => (
+            <li key={tile.src} aria-hidden={i > 0 || undefined}>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" tabIndex={i > 0 ? -1 : undefined}>
+                <img
+                  src={asset(tile.src)}
+                  alt={i === 0 ? t('home.instagramTileLabel') : ''}
+                  loading="lazy"
+                  style={tile.focus ? { objectPosition: tile.focus } : undefined}
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="insta__note">{t('home.instagramNote')}</p>
     </div>
   )
 }

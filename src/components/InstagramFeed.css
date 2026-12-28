@@ -2,10 +2,10 @@ behold-widget {
   display: block;
 }
 
+/* No gap here: the widget is empty until its posts are drawn. */
 .insta {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
 }
 
 .insta__tiles {
@@ -32,16 +32,8 @@ behold-widget {
   transform: scale(1.03);
 }
 
-.insta__load {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-5);
-}
-
-.insta__load p {
-  flex: 1 1 280px;
-  max-width: 460px;
+.insta__note {
+  margin: var(--space-4) 0 0;
   font: 400 16px/1.5 var(--font-body);
   color: var(--color-ink-muted);
 }

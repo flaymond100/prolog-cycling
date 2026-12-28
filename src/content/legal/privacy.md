@@ -2,7 +2,7 @@
 
 *Datenschutzerklärung*
 
-This page explains what personal data is processed when you visit prolog-cycling.com, and what your rights are. Last updated: 26 December 2026.
+This page explains what personal data is processed when you visit prolog-cycling.com, and what your rights are. Last updated: 28 December 2026.
 
 ## Who is responsible
 
@@ -39,9 +39,9 @@ All fonts on this website are hosted on our own server. No data is sent to font 
 
 ## Instagram feed
 
-Our home page can show recent posts from our Instagram account through a widget by Behold. The posts load only when you click "Load Instagram posts". Your browser then loads data from Behold's servers and images from Instagram's servers (Meta Platforms Ireland Limited), which receive your IP address. Until you click, no data is sent to either.
+Our home page shows recent posts from our Instagram account through a widget by Behold. When you open the home page, your browser loads data from Behold's servers and images from Instagram's servers (Meta Platforms Ireland Limited), which receive your IP address.
 
-Legal basis: your consent, Art. 6 (1) (a) GDPR and § 25 (1) TDDDG, given by clicking the button. It applies to that visit only.
+Legal basis: Art. 6 (1) (f) GDPR, our legitimate interest in showing current posts from the team.
 
 ## Contact form
 
@@ -59,7 +59,7 @@ Legal basis: Art. 6 (1) (b) GDPR, steps taken at your request before a possible 
 
 ## Links to social media
 
-Links to Instagram and other sites are plain links. No data is sent to those services until you click one.
+Apart from the Instagram feed on our home page, links to Instagram and other sites are plain links. No data is sent to those services until you click one.
 
 ## Your rights
 

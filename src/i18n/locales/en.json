@@ -141,9 +141,8 @@
     "becomePartner": "Become a partner",
     "instagramHeading": "@prologcycling",
     "followUs": "Follow us",
-    "loadInstagram": "Load the latest posts",
     "instagramTileLabel": "See more on our Instagram",
-    "loadInstagramNote": "This connects your browser to Behold and Instagram, which receive your IP address."
+    "instagramNote": "The posts are loaded from Behold and Instagram, which receive your IP address."
   },
   "partners": {
     "hero": {
