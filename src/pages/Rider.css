@@ -105,9 +105,8 @@
 
 /* Her cut-out portrait stands on the bottom edge of the panel. */
 .rider-hero__photo {
-  flex: 0 1 480px;
+  flex: 0 1 460px;
   align-self: flex-end;
-  padding-top: var(--space-6);
 }
 
 .rider-hero__photo img {
@@ -121,7 +120,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  aspect-ratio: 960 / 1080;
+  aspect-ratio: 4 / 5;
   padding-bottom: var(--space-5);
   box-sizing: border-box;
   position: relative;

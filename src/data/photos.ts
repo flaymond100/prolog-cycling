@@ -63,12 +63,12 @@ export const riderPhoto = (name: string): Photo => ({
 
 /**
  * Her portrait without its background and with the gold outline drawn around
- * her, saved as public/riders/<name>-cutout.webp (960px) and -cutout-640.webp.
+ * her, framed like the 4:5 original, saved as public/riders/<name>-cutout.webp (960px) and -cutout-640.webp.
  */
 export const riderCutout = (name: string): Photo => ({
   src: `riders/${name}-cutout.webp`,
   width: 960,
-  height: 1080,
+  height: 1200,
   otherWidths: [640],
 })
 

@@ -63,7 +63,7 @@ function Rider() {
             {rider.cutout ? (
               <img
                 {...photoProps(rider.cutout)}
-                sizes="(max-width: 720px) 90vw, 520px"
+                sizes="(max-width: 720px) 90vw, 460px"
                 alt={t('rider.photoAlt', { name })}
                 fetchPriority="high"
               />
