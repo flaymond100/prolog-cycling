@@ -33,8 +33,8 @@ behold-widget {
 }
 
 .insta__note {
-  margin: var(--space-4) 0 0;
-  font: 400 16px/1.5 var(--font-body);
+  margin: var(--space-3) 0 0;
+  font: 400 11px/1.4 var(--font-body);
   color: var(--color-ink-muted);
 }
 
