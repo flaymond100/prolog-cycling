@@ -10,6 +10,7 @@ import './Partners.css'
 
 const CONTACT_EMAIL = 'info@prolog-cycling.com'
 const MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Prolog Cycling partnership inquiry')}`
+const WAITING_LIST_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Founding Partner waiting list 2028')}`
 
 function barStyle(percent: number): CSSProperties {
   return { '--h': `${percent}%` } as CSSProperties
@@ -42,8 +43,9 @@ const ENGINE: { id: string; n: string; dark?: boolean }[] = [
 
 const TIER_ROW_KEYS = ['namingRights','contentLicence', 'jerseyPlacement', 'contentSeries', 'athleteDays', ] as const
 
-const TIERS: { id: string; highlight?: boolean }[] = [
-  { id: 'founding', highlight: true },
+/** `unavailable`: no place left this season, so the button offers the waiting list. */
+const TIERS: { id: string; unavailable?: boolean }[] = [
+  { id: 'founding', unavailable: true },
   { id: 'performance' },
   { id: 'supplier' },
 ]
@@ -275,9 +277,9 @@ function Partners() {
               <Reveal
                 key={tier.id}
                 delay={i * 110}
-                className={`pp-tier${tier.highlight ? ' pp-tier--highlight' : ''}`}
+                className={`pp-tier${tier.unavailable ? ' pp-tier--unavailable' : ''}`}
               >
-                {tier.highlight && <span className="pp-tier-badge">{t('partners.tiers.badgeOnlyOne')}</span>}
+                {tier.unavailable && <span className="pp-tier-badge">{t('partners.tiers.badgeUnavailable')}</span>}
                 <h3>{t(`partners.tiers.${tier.id}.name`)}</h3>
                 {/* <p className="pp-tier-commitment">{t(`partners.tiers.${tier.id}.commitment`)}</p> */}
                 <ul className="pp-tier-rows">
@@ -289,8 +291,8 @@ function Partners() {
                   ))}
                 </ul>
                 <p className="pp-tier-slots">{t(`partners.tiers.${tier.id}.slots`)}</p>
-                <a href={MAILTO} className={`btn${tier.highlight ? ' btn--gold' : ''}`}>
-                  {t('partners.tiers.enquire')} <span aria-hidden="true">&rarr;</span>
+                <a href={tier.unavailable ? WAITING_LIST_MAILTO : MAILTO} className={`btn${tier.unavailable ? ' btn--gold' : ''}`}>
+                  {t(tier.unavailable ? 'partners.tiers.waitingList' : 'partners.tiers.enquire')} <span aria-hidden="true">&rarr;</span>
                 </a>
               </Reveal>
             ))}
