@@ -5,7 +5,7 @@ import Seo from '../components/Seo'
 import { breadcrumbs, riderSchema } from '../data/seo'
 import PartnerBand from '../components/PartnerBand'
 import NotFound from './NotFound'
-import { TEAM_PHOTO, photoProps } from '../data/photos'
+import { KICKOFF_PHOTO, photoProps } from '../data/photos'
 import { PHOTO_DAY, RIDERS, findRider, riderName } from '../data/riders'
 import './Rider.css'
 
@@ -100,7 +100,7 @@ function Rider() {
               </div>
             ))}
           </div>
-          {/* Her second picture, or the whole team while she has none. */}
+          {/* Her second picture, or the riders' group photo from Home while she has none. */}
           <div className={`rider-story__photo${rider.storyPhoto ? ' rider-story__photo--own' : ''}`}>
             {rider.storyPhoto ? (
               <img
@@ -111,9 +111,8 @@ function Rider() {
               />
             ) : (
               <img
-                {...photoProps(TEAM_PHOTO)}
-                // Wider than its box: the photo fills the height and the sides are cropped.
-                sizes="(max-width: 720px) 720px, 1300px"
+                {...photoProps(KICKOFF_PHOTO)}
+                sizes="(max-width: 1100px) 100vw, 640px"
                 alt={t('rider.teamPhotoAlt')}
                 loading="lazy"
               />
